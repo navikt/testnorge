@@ -1,21 +1,12 @@
 import { Link as RouterLink } from 'react-router'
 import styled from 'styled-components'
-import {
-	BodyShort,
-	Box,
-	Button,
-	Detail,
-	ErrorMessage,
-	Heading,
-	HStack,
-	Skeleton,
-	VStack,
-} from '@navikt/ds-react'
+import { BodyShort, Button, Detail, ErrorMessage, Skeleton, VStack } from '@navikt/ds-react'
 import { ChevronRightIcon, PersonGroupIcon, PlusIcon } from '@navikt/aksel-icons'
 import { useCurrentBruker } from '@/utils/hooks/useBruker'
 import { Gruppe, useGrupper } from '@/utils/hooks/useGruppe'
 import useBoolean from '@/utils/hooks/useBoolean'
 import { OpprettGruppeDialog } from '@/pages/hjem/OpprettGruppeDialog'
+import { HjemBoks } from '@/pages/hjem/HjemBoks'
 
 const ANTALL_GRUPPER = 3
 
@@ -108,42 +99,33 @@ export const MineGrupperBoks = () => {
 	const [visOpprettGruppe, apneOpprettGruppe, lukkOpprettGruppe] = useBoolean(false)
 
 	return (
-		<Box
-			as="section"
-			aria-labelledby="mine-grupper-tittel"
-			background="default"
-			padding="space-20"
-			borderRadius="8"
-			borderWidth="1"
-			borderColor="neutral-subtle"
-		>
-			<VStack gap="space-16" height="100%">
-				<HStack gap="space-8" align="center">
-					<PersonGroupIcon aria-hidden fontSize="1.75rem" />
-					<Heading level="2" size="small" id="mine-grupper-tittel">
-						Mine grupper
-					</Heading>
-				</HStack>
+		<>
+			<HjemBoks
+				tittel="Mine grupper"
+				ikon={<PersonGroupIcon aria-hidden fontSize="1.75rem" />}
+				handlinger={
+					<>
+						<Button as={RouterLink} to="/gruppe" variant="secondary" size="small">
+							Se alle grupper
+						</Button>
+						<Button
+							variant="primary"
+							size="small"
+							icon={<PlusIcon aria-hidden />}
+							onClick={apneOpprettGruppe}
+						>
+							Opprett ny gruppe
+						</Button>
+					</>
+				}
+			>
 				<BodyShort>
 					Grupper samler testpersonene du oppretter eller importerer, slik at du holder orden på
 					dem.
 				</BodyShort>
 				<SisteGrupper />
-				<HStack gap="space-8" marginBlock="auto space-0" paddingBlock="space-8 space-0">
-					<Button as={RouterLink} to="/gruppe" variant="secondary" size="small">
-						Se alle grupper
-					</Button>
-					<Button
-						variant="primary"
-						size="small"
-						icon={<PlusIcon aria-hidden />}
-						onClick={apneOpprettGruppe}
-					>
-						Opprett ny gruppe
-					</Button>
-				</HStack>
-			</VStack>
+			</HjemBoks>
 			{visOpprettGruppe && <OpprettGruppeDialog onClose={lukkOpprettGruppe} />}
-		</Box>
+		</>
 	)
 }
