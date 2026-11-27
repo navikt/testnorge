@@ -82,7 +82,7 @@ test.describe('Navigering', () => {
 	})
 
 	test('til bestilling fra søkeresultat', async ({ page }) => {
-		await page.goto('/')
+		await page.goto('gruppe')
 
 		const input = searchInput(page)
 		await input.fill('test')
@@ -96,7 +96,7 @@ test.describe('Navigering', () => {
 	})
 
 	test('til gruppe fra søkeresultat', async ({ page }) => {
-		await page.goto('/')
+		await page.goto('gruppe')
 
 		const input = searchInput(page)
 		await input.fill('test')
@@ -110,7 +110,7 @@ test.describe('Navigering', () => {
 	})
 
 	test('til gruppe fra søkeresultat med gruppe-id', async ({ page }) => {
-		await page.goto('/')
+		await page.goto('gruppe')
 
 		const input = searchInput(page)
 		await input.fill('Min test')
@@ -124,7 +124,7 @@ test.describe('Navigering', () => {
 	})
 
 	test('høyreklikk i søkefeltet treffer inputfeltet', async ({ page }) => {
-		await page.goto('/')
+		await page.goto('gruppe')
 
 		const input = searchInput(page)
 		const valueContainer = page.locator('.person-search__value-container')

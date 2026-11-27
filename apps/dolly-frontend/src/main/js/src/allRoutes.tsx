@@ -7,6 +7,7 @@ import { Bestillingsveileder } from '@/components/bestillingsveileder/Bestilling
 const OrganisasjonTenorSoekPage = lazyWithPreload(
 	() => import('@/pages/organisasjoner/OrganisasjonTenorSoek/OrganisasjonTenorSoekPage'),
 )
+const HjemPage = lazyWithPreload(() => import('@/pages/hjem/HjemPage'))
 const NyansettelserPage = lazyWithPreload(() => import('@/pages/nyansettelser/NyansettelserPage'))
 const GruppeOversikt = lazyWithPreload(() => import('@/pages/gruppeOversikt/GruppeOversikt'))
 const Organisasjon = lazyWithPreload(() => import('@/pages/organisasjoner/Organisasjoner'))
@@ -40,7 +41,7 @@ const allRoutes = [
 		handle: {
 			crumb: () => 'Hjem',
 		},
-		element: () => <Navigate to="/gruppe" />,
+		element: HjemPage,
 	},
 	{
 		path: '/gruppe',
