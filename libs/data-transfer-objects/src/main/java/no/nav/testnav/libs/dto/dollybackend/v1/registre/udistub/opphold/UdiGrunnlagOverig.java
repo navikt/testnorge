@@ -1,0 +1,6 @@
+package no.nav.testnav.libs.dto.dollybackend.v1.registre.udistub.opphold;
+
+public enum UdiGrunnlagOverig {
+
+    PERMANENT, BESKYTTELSE, STERKE_MENNESKELIGE_HENSYN_ELLER_SAERLIG_TILKNYTNING_TIL_NORGE, ARBEID, UTDANNING, FAMILIE, SELVSTENDIG_NAERINGSVIRKSOMHET, ANNET, UAVKLART
+}

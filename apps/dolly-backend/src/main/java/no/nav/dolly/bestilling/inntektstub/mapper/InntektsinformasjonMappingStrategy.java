@@ -5,10 +5,9 @@ import ma.glasnost.orika.MapperFactory;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.inntektstub.domain.Inntekt;
 import no.nav.dolly.bestilling.inntektstub.domain.Inntektsinformasjon;
-import no.nav.dolly.domain.resultset.inntektstub.RsInntekt;
-import no.nav.dolly.domain.resultset.inntektstub.RsInntekter;
-import no.nav.dolly.domain.resultset.inntektstub.RsInntektsinformasjon;
 import no.nav.dolly.mapper.MappingStrategy;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.RsInntekt;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.RsInntektsinformasjon;
 import org.springframework.stereotype.Component;
 
 import java.time.YearMonth;
@@ -26,10 +25,10 @@ public class InntektsinformasjonMappingStrategy implements MappingStrategy {
 
     @Override
     public void register(MapperFactory factory) {
-        factory.classMap(RsInntekter.class, Inntektsinformasjon.class)
+        factory.classMap(no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.RsInntekter.class, Inntektsinformasjon.class)
                 .customize(new CustomMapper<>() {
                     @Override
-                    public void mapAtoB(RsInntekter kilde, Inntektsinformasjon resultat, MappingContext context) {
+                    public void mapAtoB(no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.RsInntekter kilde, Inntektsinformasjon resultat, MappingContext context) {
 
                         var yearMonth = (YearMonth) context.getProperty(PERIODE);
                         resultat.setAarMaaned(yearMonth.format(YEAR_MONTH_FORMAT));

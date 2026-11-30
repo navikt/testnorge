@@ -11,11 +11,11 @@ import no.nav.dolly.bestilling.service.OpprettPersonerFraIdenterMedKriterierServ
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.jpa.Testident;
 import no.nav.dolly.domain.projection.GruppeFragment;
-import no.nav.dolly.domain.resultset.RsDollyBestillingFraIdenterRequest;
-import no.nav.dolly.domain.resultset.RsDollyBestillingLeggTilPaaGruppe;
-import no.nav.dolly.domain.resultset.RsDollyBestillingRequest;
-import no.nav.dolly.domain.resultset.RsDollyImportFraPdlRequest;
-import no.nav.dolly.domain.resultset.entity.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingFraIdenterRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingLeggTilPaaGruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsIdentMaster;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsLockTestgruppe;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsOpprettEndreTestgruppe;

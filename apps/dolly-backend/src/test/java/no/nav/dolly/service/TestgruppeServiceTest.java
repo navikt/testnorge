@@ -18,6 +18,7 @@ import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.dolly.repository.TransaksjonMappingRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -152,7 +153,7 @@ class TestgruppeServiceTest {
         var bruker = Bruker.builder()
                 .id(123L)
                 .brukerId(BRUKERID)
-                .brukertype(Bruker.Brukertype.BANKID)
+                .brukertype(BrukerType.BANKID)
                 .build();
         when(brukerService.fetchOrCreateBruker()).thenReturn(Mono.just(bruker));
         when(brukerServiceConsumer.getKollegaerIOrganisasjon(BRUKERID))
@@ -176,7 +177,7 @@ class TestgruppeServiceTest {
         var bruker = Bruker.builder()
                 .id(123L)
                 .brukerId(BRUKERID)
-                .brukertype(Bruker.Brukertype.BANKID)
+                .brukertype(BrukerType.BANKID)
                 .build();
         when(brukerService.fetchOrCreateBruker()).thenReturn(Mono.just(bruker));
         when(brukerServiceConsumer.getKollegaerIOrganisasjon(BRUKERID))
@@ -376,7 +377,7 @@ class TestgruppeServiceTest {
     @Test
     void getTestgrupperAzureBruker_OK() {
 
-        var bruker = Bruker.builder().id(123L).brukerId(BRUKERID).brukertype(Bruker.Brukertype.AZURE).build();
+        var bruker = Bruker.builder().id(123L).brukerId(BRUKERID).brukertype(BrukerType.AZURE).build();
         var testgruppe = Testgruppe.builder()
                 .id(GROUP_ID)
                 .hensikt("test")
@@ -414,7 +415,7 @@ class TestgruppeServiceTest {
     @Test
     void getTestgrupperBankIdBruker_OK() {
 
-        var bruker = Bruker.builder().id(123L).brukerId(BRUKERID).brukertype(Bruker.Brukertype.BANKID).build();
+        var bruker = Bruker.builder().id(123L).brukerId(BRUKERID).brukertype(BrukerType.BANKID).build();
         var testgruppe = Testgruppe.builder()
                 .id(GROUP_ID)
                 .hensikt("test")
@@ -586,7 +587,7 @@ class TestgruppeServiceTest {
         return Bruker.builder()
                 .id(123L)
                 .brukerId(BRUKERID)
-                .brukertype(Bruker.Brukertype.BANKID)
+                .brukertype(BrukerType.BANKID)
                 .build();
     }
 

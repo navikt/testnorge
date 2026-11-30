@@ -9,7 +9,7 @@ import no.nav.dolly.domain.jpa.Team;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.resultset.entity.bruker.RsBruker;
 import no.nav.dolly.domain.resultset.entity.bruker.RsBrukerUpdateFavoritterReq;
-import no.nav.dolly.domain.resultset.entity.bruker.RsBrukerUtenFavoritter;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBrukerUtenFavoritter;
 import no.nav.dolly.domain.resultset.entity.team.RsTeamWithBrukere;
 import no.nav.dolly.repository.BrukerFavoritterRepository;
 import no.nav.dolly.repository.BrukerRepository;
@@ -21,6 +21,7 @@ import no.nav.dolly.service.BrukerService;
 import no.nav.dolly.service.TeamService;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
 import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -118,7 +119,7 @@ class BrukerControllerTest {
                 .brukerId(BRUKERID)
                 .id(1L)
                 .brukernavn("brukernavn")
-                .brukertype(Bruker.Brukertype.AZURE)
+                .brukertype(BrukerType.AZURE)
                 .build();
         var brukerAndClaims = RsBruker.builder()
                 .brukerId(BRUKERID)

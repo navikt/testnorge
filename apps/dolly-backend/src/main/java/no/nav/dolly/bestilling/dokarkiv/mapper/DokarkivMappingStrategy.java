@@ -8,8 +8,8 @@ import no.nav.dolly.bestilling.dokarkiv.domain.DokarkivRequest;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
 import no.nav.dolly.domain.jpa.Dokument;
-import no.nav.dolly.domain.resultset.dokarkiv.RsDokarkiv;
 import no.nav.dolly.mapper.MappingStrategy;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.dokarkiv.RsDokarkiv;
 import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
@@ -19,7 +19,6 @@ import java.util.UUID;
 import static java.util.Objects.isNull;
 import static no.nav.dolly.bestilling.dokarkiv.domain.DokarkivRequest.IdType.FNR;
 import static no.nav.dolly.bestilling.dokarkiv.mapper.PdfVedlegg.PDF_VEDLEGG;
-import static no.nav.dolly.domain.resultset.dokarkiv.RsDokarkiv.JournalPostType.INNGAAENDE;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Slf4j
@@ -47,7 +46,7 @@ public class DokarkivMappingStrategy implements MappingStrategy {
                         dokarkivRequest.setTema(rsDokarkiv.getTema());
 
                         dokarkivRequest.setKanal(isBlank(rsDokarkiv.getKanal()) ? KANAL : rsDokarkiv.getKanal());
-                        dokarkivRequest.setJournalpostType(isNull(rsDokarkiv.getJournalpostType()) ? INNGAAENDE : rsDokarkiv.getJournalpostType());
+                        dokarkivRequest.setJournalpostType(isNull(rsDokarkiv.getJournalpostType()) ? RsDokarkiv.JournalPostType.INNGAAENDE : rsDokarkiv.getJournalpostType());
                         dokarkivRequest.setBehandlingstema(rsDokarkiv.getBehandlingstema());
 
                         dokarkivRequest.setAvsenderMottaker(mapperFacade.map(rsDokarkiv.getAvsenderMottaker(),

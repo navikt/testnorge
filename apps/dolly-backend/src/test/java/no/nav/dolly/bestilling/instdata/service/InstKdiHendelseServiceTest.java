@@ -1,7 +1,7 @@
 package no.nav.dolly.bestilling.instdata.service;
 
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
-import no.nav.dolly.domain.resultset.inst.RsInstdataKdi;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inst.RsInstdataKdi;
 import no.nav.dolly.service.TransactionHelperService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

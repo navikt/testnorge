@@ -9,12 +9,12 @@ import no.nav.dolly.bestilling.sykemelding.domain.dto.SykemeldingRequestDTO;
 import no.nav.dolly.bestilling.sykemelding.domain.dto.SykemeldingResponseDTO;
 import no.nav.dolly.config.ApplicationConfig;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
-import no.nav.dolly.domain.resultset.sykemelding.RsSykemelding;
-import no.nav.dolly.domain.resultset.sykemelding.SykmeldingType;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.service.TransactionHelperService;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.sykemelding.RsSykemelding;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.sykemelding.SykmeldingType;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
@@ -41,7 +41,7 @@ public class SykemeldingClient implements ClientRegister {
                                                 DollyPerson dollyPerson,
                                                 BestillingProgress progress) {
 
-        RsSykemelding sykemelding = bestilling.getSykemelding();
+        var sykemelding = bestilling.getSykemelding();
 
         if (isNull(sykemelding) || !sykemelding.hasNySykemelding()) {
             return Mono.just(progress);

@@ -8,7 +8,6 @@ import no.nav.dolly.consumer.brukerservice.BrukerServiceConsumer;
 import no.nav.dolly.consumer.brukerservice.dto.BrukereDTO;
 import no.nav.dolly.domain.dto.TestidentDTO;
 import no.nav.dolly.domain.jpa.Bruker;
-import no.nav.dolly.domain.jpa.Bruker.Brukertype;
 import no.nav.dolly.domain.jpa.BrukerFavoritter;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.jpa.Testident;
@@ -27,6 +26,7 @@ import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.dolly.repository.TransaksjonMappingRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -134,7 +134,7 @@ public class TestgruppeService {
     private Mono<Boolean> harTilgang(Long gruppeId) {
 
         return brukerService.fetchOrCreateBruker()
-                .filter(bruker -> Brukertype.BANKID == bruker.getBrukertype())
+                .filter(bruker -> BrukerType.BANKID == bruker.getBrukertype())
                 .flatMap(bruker -> brukerServiceConsumer.getKollegaerIOrganisasjon(bruker.getBrukerId())
                         .map(BrukereDTO::getBrukere)
                         .map(TestgruppeService::getGyldigeBrukere)
@@ -156,7 +156,7 @@ public class TestgruppeService {
 
         return brukerService.fetchOrCreateBruker()
                 .flatMap(bruker ->
-                        (bruker.getBrukertype() == Brukertype.BANKID
+                        (bruker.getBrukertype() == BrukerType.BANKID
                                 ? brukerServiceConsumer.getKollegaerIOrganisasjon(bruker.getBrukerId())
                                 .map(BrukereDTO::getBrukere)
                                 .map(TestgruppeService::getGyldigeBrukere)
@@ -225,8 +225,8 @@ public class TestgruppeService {
                                         .collectList(),
                                 testgruppeRepository.countByOpprettetAvId(bruker.getId()));
 
-                    } else if (bruker.getBrukertype() == Brukertype.AZURE ||
-                               bruker.getBrukertype() == Brukertype.TEAM) {
+                    } else if (bruker.getBrukertype() == BrukerType.AZURE ||
+                               bruker.getBrukertype() == BrukerType.TEAM) {
 
                         return Mono.zip(Mono.just(bruker),
                                 testgruppeRepository.findByOrderByIdDesc(PageRequest.of(pageNo, pageSize, Sort.by("id").descending()))

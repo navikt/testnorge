@@ -3,7 +3,7 @@ package no.nav.dolly.bestilling.pensjonforvalter.domain;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import no.nav.dolly.domain.resultset.pensjon.PensjonData;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.pensjon.PensjonData;
 
 import java.time.LocalDate;
 import java.util.Set;

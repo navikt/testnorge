@@ -9,6 +9,7 @@ import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.TeamBrukerRepository;
 import no.nav.dolly.repository.TeamRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -141,7 +142,7 @@ class TeamServiceTest {
         var teamBruker1 = Bruker.builder()
                 .id(2L)
                 .brukernavn("New Team")
-                .brukertype(Bruker.Brukertype.TEAM)
+                .brukertype(BrukerType.TEAM)
                 .build();
 
         when(brukerService.fetchBrukerWithoutTeam()).thenReturn(Mono.just(currentBruker));

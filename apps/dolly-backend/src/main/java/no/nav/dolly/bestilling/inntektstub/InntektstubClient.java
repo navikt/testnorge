@@ -6,13 +6,12 @@ import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.bestilling.ClientRegister;
 import no.nav.dolly.bestilling.inntektstub.domain.Inntektsinformasjon;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
-import no.nav.dolly.domain.resultset.inntektstub.InntektMultiplierWrapper;
-import no.nav.dolly.domain.resultset.inntektstub.RsInntekter;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.service.TransactionHelperService;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.InntektMultiplierWrapper;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
@@ -26,7 +25,7 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 import static java.util.Objects.nonNull;
-import static no.nav.dolly.domain.resultset.SystemTyper.INNTK;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.INNTK;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.getInfoVenter;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.truncate;
@@ -82,7 +81,7 @@ public class InntektstubClient implements ClientRegister {
                 .flatMap(status -> status.length() > 1 ? oppdaterStatus(progress, status) : Mono.empty());
     }
 
-    private Mono<String> mapInntekterData(List<RsInntekter> inntekter, DollyPerson dollyPerson) {
+    private Mono<String> mapInntekterData(List<no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.RsInntekter> inntekter, DollyPerson dollyPerson) {
 
         var nyeInntekter = inntekter.stream()
                 .flatMap(inntekt -> inntekt.getPerioder().stream()

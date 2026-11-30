@@ -1,8 +1,8 @@
 package no.nav.dolly.mapper;
 
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsStatusRapport;
-import no.nav.dolly.domain.resultset.SystemTyper;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper;
 import org.junit.jupiter.api.Test;
 
 import static java.util.Collections.singletonList;

@@ -8,9 +8,7 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import no.nav.dolly.domain.resultset.dokarkiv.Fagsaksystem;
-import no.nav.dolly.domain.resultset.dokarkiv.RsDokarkiv;
-import no.nav.dolly.domain.resultset.dokarkiv.Sakstype;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.dokarkiv.RsDokarkiv.JournalPostType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +22,7 @@ import static java.util.Objects.isNull;
 public class DokarkivRequest {
 
     private String tittel;
-    private RsDokarkiv.JournalPostType journalpostType;
+    private JournalPostType journalpostType;
     private String tema;
     private String behandlingstema;
     private String kanal;
@@ -135,7 +133,7 @@ public class DokarkivRequest {
     public static class Sak {
 
         private String fagsakId;
-        private Fagsaksystem fagsaksystem;
-        private Sakstype sakstype;
+        private no.nav.testnav.libs.dto.dollybackend.v1.registre.dokarkiv.Fagsaksystem fagsaksystem;
+        private no.nav.testnav.libs.dto.dollybackend.v1.registre.dokarkiv.Sakstype sakstype;
     }
 }

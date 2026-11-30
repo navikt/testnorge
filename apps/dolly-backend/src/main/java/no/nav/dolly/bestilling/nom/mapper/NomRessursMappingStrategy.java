@@ -5,8 +5,8 @@ import ma.glasnost.orika.MapperFactory;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.nom.domain.NomRessursRequest;
 import no.nav.dolly.domain.PdlPerson;
-import no.nav.dolly.domain.resultset.RsNomData;
 import no.nav.dolly.mapper.MappingStrategy;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.nomdata.RsNomData;
 import org.springframework.stereotype.Component;
 
 import static java.util.Objects.nonNull;

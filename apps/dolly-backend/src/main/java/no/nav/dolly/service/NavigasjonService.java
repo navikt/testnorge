@@ -16,6 +16,7 @@ import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.ForeldreansvarDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.FullPersonDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.FullmaktDTO;
@@ -124,9 +125,9 @@ public class NavigasjonService {
                 });
     }
 
-    private boolean filterOnBrukertype(String ident, Bruker.Brukertype brukertype) {
+    private boolean filterOnBrukertype(String ident, BrukerType brukertype) {
 
-        if (brukertype == Bruker.Brukertype.BANKID) {
+        if (brukertype == BrukerType.BANKID) {
             return isTenorIdent(ident);
         }
         return true;

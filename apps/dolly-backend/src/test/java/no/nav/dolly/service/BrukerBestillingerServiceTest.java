@@ -8,6 +8,7 @@ import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.TeamRepository;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
 import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -157,7 +158,7 @@ class BrukerBestillingerServiceTest {
         var teamBruker = Bruker.builder()
                 .id(TEAM_BRUKER_DATABASE_ID)
                 .brukerId(TEAM_BRUKER_ID)
-                .brukertype(Bruker.Brukertype.TEAM)
+                .brukertype(BrukerType.TEAM)
                 .build();
 
         when(getUserInfo.call()).thenReturn(Mono.just(userInfo));

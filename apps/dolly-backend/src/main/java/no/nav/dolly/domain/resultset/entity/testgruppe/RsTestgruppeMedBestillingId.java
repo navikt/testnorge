@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.resultset.entity.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 
 import java.util.ArrayList;
 import java.util.List;

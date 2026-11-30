@@ -3,7 +3,7 @@ package no.nav.dolly.mapper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsStatusRapport;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 import static java.util.Collections.emptyList;
-import static no.nav.dolly.domain.resultset.SystemTyper.INNTK;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.INNTK;
 import static no.nav.dolly.mapper.StatusMiljoeIdentForholdUtility.decodeMsg;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 

@@ -3,6 +3,7 @@ package no.nav.dolly.integration;
 import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.domain.resultset.entity.team.RsTeam;
 import no.nav.dolly.domain.resultset.entity.team.RsTeamUpdate;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,7 +27,7 @@ class TeamIntegrationTest extends AbstractIntegrasjonTest {
 
         var bruker = saveBruker(Bruker.builder()
                 .brukerId(UUID.randomUUID().toString())
-                .brukertype(Bruker.Brukertype.AZURE)
+                .brukertype(BrukerType.AZURE)
                 .brukernavn("personlig bruker")
                 .build()).block();
         assertNotNull(bruker);
@@ -147,7 +148,7 @@ class TeamIntegrationTest extends AbstractIntegrasjonTest {
 
         var bruker2 = saveBruker(Bruker.builder()
                 .brukerId(UUID.randomUUID().toString())
-                .brukertype(Bruker.Brukertype.AZURE)
+                .brukertype(BrukerType.AZURE)
                 .brukernavn("personlig bruker 2")
                 .build()).block();
         assertNotNull(bruker2);

@@ -8,14 +8,15 @@ import no.nav.dolly.consumer.brukerservice.dto.BrukereDTO;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingMal;
 import no.nav.dolly.domain.projection.MalBestillingFragment;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.entity.bestilling.RsMalBestilling;
 import no.nav.dolly.domain.resultset.entity.bestilling.RsMalBestillingSimple;
 import no.nav.dolly.domain.resultset.entity.bestilling.RsMalBestillingSimple.MalBruker;
-import no.nav.dolly.domain.resultset.entity.bruker.RsBrukerUtenFavoritter;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBrukerUtenFavoritter;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BestillingMalRepository;
 import no.nav.dolly.repository.BestillingRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.cache.CacheManager;
 import org.springframework.http.HttpStatus;
@@ -40,7 +41,6 @@ import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import static no.nav.dolly.config.CachingConfig.CACHE_BESTILLING_MAL;
 import static no.nav.dolly.config.CachingConfig.CACHE_LEGACY_BESTILLING_MAL;
-import static no.nav.dolly.domain.jpa.Bruker.Brukertype.AZURE;
 
 @Service
 @Slf4j
@@ -209,7 +209,7 @@ public class MalBestillingService {
 
         return brukerService.fetchOrCreateBruker()
                 .flatMap(bruker -> {
-                    if (bruker.getBrukertype() == AZURE) {
+                    if (bruker.getBrukertype() == BrukerType.AZURE) {
                         return bestillingMalRepository.findAllByBrukertypeAzureOrTeam()
                                 .collectList()
                                 .flatMap(bestillingMalFragments -> Mono.just(RsMalBestillingSimple.builder()

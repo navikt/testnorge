@@ -5,9 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import no.nav.dolly.domain.jpa.Bruker.Brukertype;
 import no.nav.dolly.domain.resultset.entity.team.RsTeamWithBrukere;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 
 import java.util.List;
 
@@ -20,7 +20,7 @@ public class RsBruker {
 
     private String brukerId;
     private String brukernavn;
-    private Brukertype brukertype;
+    private BrukerType brukertype;
     private String epost;
     private String navIdent;
     private RsTeamWithBrukere representererTeam;

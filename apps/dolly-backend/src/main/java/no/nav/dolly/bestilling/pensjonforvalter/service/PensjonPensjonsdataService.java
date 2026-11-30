@@ -13,9 +13,9 @@ import no.nav.dolly.bestilling.pensjonforvalter.domain.PensjonTpYtelseRequest;
 import no.nav.dolly.bestilling.pensjonforvalter.domain.PensjonforvalterResponse;
 import no.nav.dolly.bestilling.pensjonforvalter.domain.PensjonsavtaleRequest;
 import no.nav.dolly.bestilling.pensjonforvalter.utils.PensjonforvalterHelper;
-import no.nav.dolly.domain.resultset.RsDollyBestilling;
-import no.nav.dolly.domain.resultset.pensjon.PensjonData;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestilling;
 import no.nav.dolly.mapper.MappingContextUtils;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.pensjon.PensjonData;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -68,7 +68,7 @@ public class PensjonPensjonsdataService {
 
 
     private Flux<PensjonforvalterResponse> lagreInntekt(PensjonData pensjonData, String ident,
-                                                       Set<String> miljoer) {
+                                                        Set<String> miljoer) {
 
         return Flux.just(pensjonData)
                 .filter(PensjonData::hasInntekt)
@@ -84,7 +84,7 @@ public class PensjonPensjonsdataService {
     }
 
     private Flux<PensjonforvalterResponse> lagreGenerertInntekt(PensjonData pensjonData, String ident,
-                                                               Set<String> miljoer) {
+                                                                Set<String> miljoer) {
 
         return Flux.just(pensjonData)
                 .filter(PensjonData::hasGenerertInntekt)

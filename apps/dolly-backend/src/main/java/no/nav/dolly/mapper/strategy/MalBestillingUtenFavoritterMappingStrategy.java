@@ -7,7 +7,7 @@ import ma.glasnost.orika.MapperFactory;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.domain.jpa.BestillingMal;
 import no.nav.dolly.domain.resultset.entity.bestilling.RsMalBestillingUtenFavoritter;
-import no.nav.dolly.domain.resultset.entity.bruker.RsBrukerUtenFavoritter;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBrukerUtenFavoritter;
 import no.nav.dolly.mapper.MappingStrategy;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;

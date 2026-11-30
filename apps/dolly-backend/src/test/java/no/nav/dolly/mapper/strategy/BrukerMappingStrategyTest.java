@@ -7,6 +7,7 @@ import no.nav.dolly.domain.resultset.entity.bruker.RsBruker;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.mapper.utils.MapperTestUtils;
 import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
+import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -33,7 +34,7 @@ class BrukerMappingStrategyTest {
                 .brukerId("123")
                 .brukernavn("<brukernavn>")
                 .epost("<email>")
-                .brukertype(Bruker.Brukertype.AZURE)
+                .brukertype(BrukerType.AZURE)
                 .build();
         var testgruppe1 = Testgruppe.builder().id(1L).build();
         var testgruppe2 = Testgruppe.builder().id(2L).build();
@@ -41,7 +42,7 @@ class BrukerMappingStrategyTest {
         var brukerfavoritter = List.of(testgruppe1, testgruppe2);
         var brukerInfo = new UserInfoExtended(bruker.getBrukerId(), "567", "hvem der?",
                 bruker.getBrukernavn(), bruker.getEpost(),
-                bruker.getBrukertype() == Bruker.Brukertype.BANKID, List.of("claim1", "claim2"));
+                bruker.getBrukertype() == BrukerType.BANKID, List.of("claim1", "claim2"));
 
         var context = MappingContextUtils.getMappingContext();
         context.setProperty("brukerInfo", brukerInfo);
@@ -52,7 +53,7 @@ class BrukerMappingStrategyTest {
         assertThat(rsBruker.getBrukerId(), is("123"));
         assertThat(rsBruker.getBrukernavn(), is("<brukernavn>"));
         assertThat(rsBruker.getEpost(), is("<email>"));
-        assertThat(rsBruker.getBrukertype(), is(Bruker.Brukertype.AZURE));
+        assertThat(rsBruker.getBrukertype(), is(BrukerType.AZURE));
         assertThat(rsBruker.getFavoritter().getFirst().getId(), is(testgruppe1.getId()));
         assertThat(rsBruker.getFavoritter().getLast().getId(), is(testgruppe2.getId()));
         assertThat(rsBruker.getGrupper(), containsInAnyOrder("claim1", "claim2"));
