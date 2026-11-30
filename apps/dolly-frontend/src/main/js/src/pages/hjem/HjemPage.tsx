@@ -12,7 +12,7 @@ import {
 
 export default () => {
 	return (
-		<VStack gap="space-24">
+		<VStack gap="space-24" style={{ marginBottom: 'var(--ax-space-24)' }}>
 			<Velkomstboks />
 			<NyhetBoks />
 			<HGrid columns={{ xs: 1, md: 2 }} gap="space-24">
@@ -24,7 +24,7 @@ export default () => {
 				<SoekITenorBoks />
 			</HGrid>
 			<StatistikkBoks />
-			<DokumentasjonLenke />
+			{/*<DokumentasjonLenke />*/}
 		</VStack>
 	)
 }

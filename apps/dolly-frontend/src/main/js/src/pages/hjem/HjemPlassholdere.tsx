@@ -7,16 +7,14 @@ import {
 	SilhouetteIcon,
 	SparklesIcon,
 } from '@navikt/aksel-icons'
-import { HjemBoks } from '@/pages/hjem/HjemBoks'
-
-const IKON_STOERRELSE = '3rem'
+import { HJEM_IKON_STOERRELSE, HjemBoks } from '@/pages/hjem/HjemBoks'
 
 export const NyhetBoks = () => (
 	<ExpansionCard aria-label="Nyhet fra Team Dolly" data-color="meta-purple">
 		<ExpansionCard.Header>
 			<HStack gap="space-16" align="center" wrap={false}>
 				<Show>
-					<SparklesIcon aria-hidden fontSize={IKON_STOERRELSE} />
+					<SparklesIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />
 				</Show>
 				<div>
 					<ExpansionCard.Title as="h2">Nyhet: Statistikk over bruk av Dolly</ExpansionCard.Title>
@@ -40,7 +38,10 @@ export const NyhetBoks = () => (
 )
 
 export const MinePersonerBoks = () => (
-	<HjemBoks tittel="Mine personer" ikon={<SilhouetteIcon aria-hidden fontSize={IKON_STOERRELSE} />}>
+	<HjemBoks
+		tittel="Mine personer"
+		ikon={<SilhouetteIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
+	>
 		<BodyShort textColor="subtle">Innhold kommer.</BodyShort>
 	</HjemBoks>
 )
@@ -48,35 +49,43 @@ export const MinePersonerBoks = () => (
 export const SoekIDollyBoks = () => (
 	<HjemBoks
 		tittel="Søk i Dolly"
-		ikon={<MagnifyingGlassIcon aria-hidden fontSize={IKON_STOERRELSE} />}
+		ikon={<MagnifyingGlassIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
 		handlinger={
 			<Button as={RouterLink} to="/dollysoek" variant="secondary" size="small">
 				Gå til søk i Dolly
 			</Button>
 		}
 	>
-		<BodyShort textColor="subtle">Forklaring kommer.</BodyShort>
+		<BodyShort textColor="subtle">
+			Du har tilgang på alle personer som er opprettet i Dolly. Ser du etter en person med
+			spesifikke egenskaper som kan gjenbrukes, kan du søke etter den her.
+		</BodyShort>
 	</HjemBoks>
 )
 
 export const SoekITenorBoks = () => (
 	<HjemBoks
-		tittel="Søk i Tenor"
-		ikon={<MagnifyingGlassIcon aria-hidden fontSize={IKON_STOERRELSE} />}
+		tittel="Søk i Tenor (Test-Norge)"
+		ikon={<MagnifyingGlassIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
 		handlinger={
 			<Button as={RouterLink} to="/tenorpersoner" variant="secondary" size="small">
 				Gå til søk i Tenor
 			</Button>
 		}
 	>
-		<BodyShort textColor="subtle">Forklaring kommer.</BodyShort>
+		<BodyShort textColor="subtle">
+			Du kan importere personer fra Test-Norge til gruppene dine i Dolly. Søk etter personer med de
+			egenskapene du er ute etter, og legg evt. til ekstra egenskaper når personen importeres.
+		</BodyShort>
 	</HjemBoks>
 )
 
 export const StatistikkBoks = () => (
 	<HjemBoks
 		tittel="Min statistikk"
-		ikon={<BarChartIcon aria-hidden fontSize={IKON_STOERRELSE} />}
+		ikon={<BarChartIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
+		background={'accent-soft'}
+		borderColor={'accent-subtle'}
 		handlinger={
 			<Button as={RouterLink} to="/statistikk" variant="secondary" size="small">
 				Se all statistikk

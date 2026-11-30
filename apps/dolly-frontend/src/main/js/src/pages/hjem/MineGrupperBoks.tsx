@@ -6,7 +6,7 @@ import { useCurrentBruker } from '@/utils/hooks/useBruker'
 import { Gruppe, useGrupper } from '@/utils/hooks/useGruppe'
 import useBoolean from '@/utils/hooks/useBoolean'
 import { OpprettGruppeDialog } from '@/pages/hjem/OpprettGruppeDialog'
-import { HjemBoks } from '@/pages/hjem/HjemBoks'
+import { HJEM_IKON_STOERRELSE, HjemBoks } from '@/pages/hjem/HjemBoks'
 
 const ANTALL_GRUPPER = 3
 
@@ -102,7 +102,7 @@ export const MineGrupperBoks = () => {
 		<>
 			<HjemBoks
 				tittel="Mine grupper"
-				ikon={<PersonGroupIcon aria-hidden fontSize="1.75rem" />}
+				ikon={<PersonGroupIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
 				handlinger={
 					<>
 						<Button as={RouterLink} to="/gruppe" variant="secondary" size="small">

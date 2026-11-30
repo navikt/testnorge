@@ -1,31 +1,42 @@
 import { ReactNode, useId } from 'react'
 import { Box, Heading, HStack, VStack } from '@navikt/ds-react'
 
+export const HJEM_IKON_STOERRELSE = '2.5rem'
+
 interface HjemBoksProps {
 	tittel: string
 	ikon: ReactNode
 	children?: ReactNode
 	handlinger?: ReactNode
+	background?: string
+	borderColor?: string
 }
 
-export const HjemBoks = ({ tittel, ikon, children, handlinger }: HjemBoksProps) => {
+export const HjemBoks = ({
+	tittel,
+	ikon,
+	children,
+	handlinger,
+	background = 'default',
+	borderColor = 'neutral-subtle',
+}: HjemBoksProps) => {
 	const tittelId = useId()
 
 	return (
 		<Box
 			as="section"
 			aria-labelledby={tittelId}
-			background="default"
+			background={background}
 			padding="space-20"
 			borderRadius="8"
 			borderWidth="1"
-			borderColor="neutral-subtle"
+			borderColor={borderColor}
 			minWidth="0"
 		>
 			<VStack gap="space-16" height="100%">
-				<HStack gap="space-8" align="center" wrap={false}>
+				<HStack gap="space-16" align="center" wrap={false}>
 					{ikon}
-					<Heading level="2" size="small" id={tittelId}>
+					<Heading level="2" size="medium" id={tittelId}>
 						{tittel}
 					</Heading>
 				</HStack>
