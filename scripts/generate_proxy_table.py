@@ -238,6 +238,8 @@ def main():
             continue
         config_path = os.path.join(p, 'config.yml')
         app_path = os.path.join(p, 'src/main/resources/application.yml')
+        if not os.path.isfile(config_path) and not os.path.isfile(app_path):
+            continue
         config_text = read_file(config_path)
         app_text = read_file(app_path)
         ingresses = extract_ingresses(config_text)
