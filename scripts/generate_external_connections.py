@@ -41,6 +41,8 @@ NOT_NAIS_APPLICATIONS = {
     'www.nav.no',
 }
 PLACEHOLDER_PATTERN = re.compile(r'\{[^}]+}|%s')
+DEFAULT_ENVIRONMENT = 'q2'
+DEFAULT_ENVIRONMENT_PATTERN = re.compile(r'-(\{[^}]+}|%s)')
 HEADERS = ['Applikasjon', 'Cluster', 'Namespace', 'Navn', 'Miljø', 'Kalles fra', 'URL']
 COLUMN_WIDTHS = [55, 10, 22, 35, 10, 45, 70]
 
@@ -107,6 +109,12 @@ def find_environment(*candidates: str | None) -> str | None:
         if match:
             return match.group(1)
     return None
+
+
+def template_url(url: str, environment: str) -> str:
+    if environment == DEFAULT_ENVIRONMENT:
+        return DEFAULT_ENVIRONMENT_PATTERN.sub('', url)
+    return PLACEHOLDER_PATTERN.sub(environment, url)
 
 
 def url_host(url: str | None) -> str | None:
@@ -257,19 +265,35 @@ class Collector:
             if template['namespace'] in OWN_NAMESPACES:
                 continue
             name_pattern = re.compile(
-                '^' + '.+'.join(re.escape(part) for part in PLACEHOLDER_PATTERN.split(template['name'])) + '$'
+                '^' + '(.+)'.join(re.escape(part) for part in PLACEHOLDER_PATTERN.split(template['name'])) + '$'
             )
+            default_name = DEFAULT_ENVIRONMENT_PATTERN.sub('', template['name'])
+            has_default_name = default_name != template['name']
             matches = [
-                connection for connection in self.connections.values()
+                (connection, name_pattern.match(connection.name).group(1))
+                for connection in list(self.connections.values())
                 if connection.cluster == template['cluster']
                    and connection.namespace == template['namespace']
                    and name_pattern.match(connection.name)
             ]
-            if not matches:
+            if not matches and not has_default_name:
                 self.warnings.append(f"{template['source']} har mal-navnet {template['name']} uten kjente miljøer")
                 continue
-            for connection in matches:
+            for connection, environment in matches:
+                if environment == DEFAULT_ENVIRONMENT and has_default_name:
+                    continue
                 connection.callers.add(template['caller'])
+                if template['url']:
+                    connection.urls.add(template_url(template['url'], environment))
+            if has_default_name:
+                self.add(
+                    cluster=template['cluster'],
+                    namespace=template['namespace'],
+                    name=default_name,
+                    caller=template['caller'],
+                    environment=DEFAULT_ENVIRONMENT,
+                    url=template['url'] and template_url(template['url'], DEFAULT_ENVIRONMENT),
+                )
 
     def is_own_host(self, host: str) -> bool:
         if host in self.own_hosts:
