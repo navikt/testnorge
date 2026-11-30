@@ -1,6 +1,6 @@
 import { HGrid, VStack } from '@navikt/ds-react'
-import Navigering from '@/pages/gruppeOversikt/Navigering'
 import { MineGrupperBoks } from '@/pages/hjem/MineGrupperBoks'
+import { Velkomstboks } from '@/pages/hjem/Velkomstboks'
 import {
 	DokumentasjonLenke,
 	MinePersonerBoks,
@@ -13,8 +13,7 @@ import {
 export default () => {
 	return (
 		<VStack gap="space-24">
-			<h1>Hjem</h1>
-			<Navigering stor />
+			<Velkomstboks />
 			<NyhetBoks />
 			<HGrid columns={{ xs: 1, md: 2 }} gap="space-24">
 				<MineGrupperBoks />

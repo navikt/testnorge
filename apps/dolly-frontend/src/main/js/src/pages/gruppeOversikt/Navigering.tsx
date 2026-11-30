@@ -57,21 +57,6 @@ const customAsyncSelectStyles = {
 	}),
 }
 
-const storSelectStyles = {
-	...customAsyncSelectStyles,
-	control: (provided: any) => ({
-		...provided,
-		minHeight: '3.5rem',
-		fontSize: '1.125rem',
-		border: 0,
-		boxShadow: 'none',
-	}),
-	container: (provided: any) => ({
-		...provided,
-		width: '100%',
-	}),
-}
-
 const formatGroupLabel = (data: GroupedOption) => {
 	const getIconKind = () => {
 		if (data.label === 'Bestillinger') return 'bestilling'
@@ -155,11 +140,7 @@ export const mergePersonOptions = (
 	return Array.from(options.values())
 }
 
-interface NavigeringProps {
-	stor?: boolean
-}
-
-const Navigering = ({ stor = false }: NavigeringProps) => {
+const Navigering = () => {
 	const dispatch = useReduxDispatch()
 	const searchInputRef = useRef(null)
 	const shortcutKey = useSearchHotkey(searchInputRef)
@@ -370,7 +351,7 @@ const Navigering = ({ stor = false }: NavigeringProps) => {
 	return (
 		<ErrorBoundary>
 			<NavigeringContext.Provider value={contextValue}>
-				<div className={stor ? 'navigering navigering--stor' : 'navigering'}>
+				<div className="navigering">
 					<div
 						data-testid={TestComponentSelectors.CONTAINER_FINN_PERSON_BESTILLING}
 						className="finnperson-container skjemaelement"
@@ -379,7 +360,7 @@ const Navigering = ({ stor = false }: NavigeringProps) => {
 							ref={searchInputRef}
 							data-testid={TestComponentSelectors.SELECT_PERSON_SEARCH}
 							classNamePrefix={'person-search'}
-							styles={stor ? storSelectStyles : customAsyncSelectStyles}
+							styles={customAsyncSelectStyles}
 							inputValue={fragment}
 							options={options}
 							isLoading={isLoading || isLoadingMore}
