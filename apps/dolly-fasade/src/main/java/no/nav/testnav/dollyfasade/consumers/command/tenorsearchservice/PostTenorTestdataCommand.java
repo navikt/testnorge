@@ -1,4 +1,4 @@
-package no.nav.testnav.dollyfasade.consumers.command;
+package no.nav.testnav.dollyfasade.consumers.command.tenorsearchservice;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

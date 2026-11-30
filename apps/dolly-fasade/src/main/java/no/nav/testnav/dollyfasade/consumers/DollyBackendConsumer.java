@@ -1,0 +1,75 @@
+package no.nav.testnav.dollyfasade.consumers;
+
+import no.nav.testnav.dollyfasade.config.Consumers;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.DeleteBestillingCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.GetBestillingStatusCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostBestillingFraKriterierCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostBestillingFraIdenterCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostImportFraPdlBestillingCommand;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingFraIdenterRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.reactivesecurity.exchange.TokenExchange;
+import no.nav.testnav.libs.securitycore.domain.ServerProperties;
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+
+@Service
+public class DollyBackendConsumer {
+
+    private final WebClient webClient;
+    private final TokenExchange tokenService;
+    private final ServerProperties serverProperties;
+
+    public DollyBackendConsumer(
+            TokenExchange tokenService,
+            Consumers consumers,
+            WebClient webClient) {
+
+        this.tokenService = tokenService;
+        serverProperties = consumers.getDollyBackend();
+        this.webClient = webClient
+                .mutate()
+                .baseUrl(serverProperties.getUrl())
+                .build();
+    }
+
+
+    public Mono<RsBestillingStatus> bestillingFraKriterier(Long gruppeId, RsDollyBestillingRequest request) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PostBestillingFraKriterierCommand(webClient, gruppeId, request, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsBestillingStatus> opprettFraIdenterBestilling(Long gruppeId, RsDollyBestillingFraIdenterRequest request)
+    {
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PostBestillingFraIdenterCommand(webClient, gruppeId, request, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsBestillingStatus> importFraPdlBestilling(Long gruppeId, RsDollyImportFraPdlRequest request) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PostImportFraPdlBestillingCommand(webClient, gruppeId, request, token.getTokenValue())
+                        .call());
+    }
+
+
+    public Mono<RsBestillingStatus> getBestillingStatus(Long bestillingId) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new GetBestillingStatusCommand(webClient, bestillingId, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<Void> deleteBestilling(Long bestillingId) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new DeleteBestillingCommand(webClient, bestillingId, token.getTokenValue())
+                        .call());
+    }
+}

@@ -1,38 +1,35 @@
-package no.nav.testnav.dollyfasade.consumers.command;
+package no.nav.testnav.dollyfasade.consumers.command.dollybackend;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
 import no.nav.testnav.libs.reactivecore.web.WebClientHeader;
 import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Flux;
-import tools.jackson.databind.JsonNode;
+import reactor.core.publisher.Mono;
 
-import java.util.List;
 import java.util.concurrent.Callable;
 
-@RequiredArgsConstructor
 @Slf4j
-public class PdlPersonerGetCommand implements Callable<Flux<JsonNode>> {
+@RequiredArgsConstructor
+public class GetBestillingStatusCommand implements Callable<Mono<RsBestillingStatus>> {
 
-    private static final String PERSON_SERVICE_URL = "/api/v2/personer/identer";
+    private static final String DOLLY_BESTILLING_STATUS_QUERY_URL = "/api/v1/bestilling/{bestillingId}";
 
     private final WebClient webClient;
-    private final List<String> identer;
+    private final Long bestillingId;
     private final String token;
 
     @Override
-    public Flux<JsonNode> call() {
-
+    public Mono<RsBestillingStatus> call() {
         return webClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path(PERSON_SERVICE_URL)
-                        .queryParam("identer", identer)
-                        .build())
+                        .path(DOLLY_BESTILLING_STATUS_QUERY_URL)
+                        .build(bestillingId))
                 .headers(WebClientHeader.bearer(token))
                 .retrieve()
-                .bodyToFlux(JsonNode.class)
+                .bodyToMono(RsBestillingStatus.class)
                 .retryWhen(WebClientError.is5xxException())
                 .doOnError(WebClientError.logTo(log));
     }

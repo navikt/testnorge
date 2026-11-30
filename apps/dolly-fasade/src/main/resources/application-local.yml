@@ -6,3 +6,7 @@ consumers:
     url: https://testnav-person-service.intern.dev.nav.no
   tenor-search-service:
     url: https://testnav-tenor-search-service.intern.dev.nav.no
+  dolly-backend:
+    url: https://dolly-backend.intern.dev.nav.no
+  pdl-forvalter:
+    url: https://testnav-pdl-forvalter.intern.dev.nav.no

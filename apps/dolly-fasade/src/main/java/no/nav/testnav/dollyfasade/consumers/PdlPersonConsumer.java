@@ -2,8 +2,8 @@ package no.nav.testnav.dollyfasade.consumers;
 
 import lombok.extern.slf4j.Slf4j;
 import no.nav.testnav.dollyfasade.config.Consumers;
-import no.nav.testnav.dollyfasade.consumers.command.PdlPersoneMiljoeGetCommand;
-import no.nav.testnav.dollyfasade.consumers.command.PdlPersonerGetCommand;
+import no.nav.testnav.dollyfasade.consumers.command.personservice.PdlPersoneMiljoeGetCommand;
+import no.nav.testnav.dollyfasade.consumers.command.personservice.PdlPersonerGetCommand;
 import no.nav.testnav.libs.dto.personservice.v1.PdlMiljoer;
 import no.nav.testnav.libs.reactivesecurity.exchange.TokenExchange;
 import no.nav.testnav.libs.securitycore.domain.AccessToken;

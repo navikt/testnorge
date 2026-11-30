@@ -1,4 +1,4 @@
-package no.nav.testnav.dollyfasade.consumers.command;
+package no.nav.testnav.dollyfasade.consumers.command.tenorsearchservice;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,6 +38,13 @@ public class PostTenorTestdataOversiktCommand implements Callable<Mono<TenorOver
                 .retrieve()
                 .bodyToMono(TenorOversiktResponse.class)
                 .retryWhen(WebClientError.is5xxException())
-                .doOnError(WebClientError.logTo(log));
+                .doOnError(WebClientError.logTo(log))
+                .onErrorResume(throwable -> {
+                    var description = WebClientError.describe(throwable);
+                    return Mono.just(TenorOversiktResponse.builder()
+                                    .status(description.getStatus())
+                                    .error(description.getMessage())
+                            .build());
+                });
     }
 }

@@ -1,9 +1,9 @@
 package no.nav.testnav.dollyfasade.consumers;
 
 import no.nav.testnav.dollyfasade.config.Consumers;
-import no.nav.testnav.dollyfasade.consumers.command.GetTenorTestdataDomainCommand;
-import no.nav.testnav.dollyfasade.consumers.command.PostTenorTestdataCommand;
-import no.nav.testnav.dollyfasade.consumers.command.PostTenorTestdataOversiktCommand;
+import no.nav.testnav.dollyfasade.consumers.command.tenorsearchservice.GetTenorTestdataDomainCommand;
+import no.nav.testnav.dollyfasade.consumers.command.tenorsearchservice.PostTenorTestdataCommand;
+import no.nav.testnav.dollyfasade.consumers.command.tenorsearchservice.PostTenorTestdataOversiktCommand;
 import no.nav.testnav.dollyfasade.dto.TenorRequestDTO;
 import no.nav.testnav.libs.dto.tenorsearchservice.v1.InfoType;
 import no.nav.testnav.libs.dto.tenorsearchservice.v1.Lookups;
@@ -47,6 +47,11 @@ public class TenorSearchConsumer {
 
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new GetTenorTestdataDomainCommand(webClient, lookup.name(), token.getTokenValue()).call());
+    }
+
+    public Mono<TenorOversiktResponse> getTestdataOversikt(TenorRequest searchData) {
+
+        return getTestdataOversikt(searchData,null, null, null, null);
     }
 
     public Mono<TenorOversiktResponse> getTestdataOversikt(TenorRequest searchData, Integer antall, Integer side, Integer seed, Boolean ikkeFiltrer) {

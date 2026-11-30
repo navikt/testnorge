@@ -16,7 +16,9 @@ import static lombok.AccessLevel.PACKAGE;
 @Setter(PACKAGE)
 public class Consumers {
 
+    private ServerProperties dollyBackend;
     private ServerProperties identPool;
     private ServerProperties personService;
+    private ServerProperties pdlForvalter;
     private ServerProperties tenorSearchService;
 }
