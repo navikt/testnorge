@@ -5,8 +5,7 @@ import {
 	DokumentasjonLenke,
 	MinePersonerBoks,
 	NyhetBoks,
-	SoekIDollyBoks,
-	SoekITenorBoks,
+	SoekEtterPersonerBoks,
 	StatistikkBoks,
 } from '@/pages/hjem/HjemPlassholdere'
 
@@ -19,10 +18,7 @@ export default () => {
 				<MineGrupperBoks />
 				<MinePersonerBoks />
 			</HGrid>
-			<HGrid columns={{ xs: 1, md: 2 }} gap="space-24">
-				<SoekIDollyBoks />
-				<SoekITenorBoks />
-			</HGrid>
+			<SoekEtterPersonerBoks />
 			<StatistikkBoks />
 			{/*<DokumentasjonLenke />*/}
 		</VStack>

@@ -1,5 +1,15 @@
 import { Link as RouterLink } from 'react-router'
-import { BodyLong, BodyShort, Button, ExpansionCard, HStack, Link, Show } from '@navikt/ds-react'
+import {
+	BodyLong,
+	BodyShort,
+	Button,
+	ExpansionCard,
+	HGrid,
+	HStack,
+	Link,
+	LinkCard,
+	Show,
+} from '@navikt/ds-react'
 import {
 	BarChartIcon,
 	BookIcon,
@@ -46,37 +56,35 @@ export const MinePersonerBoks = () => (
 	</HjemBoks>
 )
 
-export const SoekIDollyBoks = () => (
+export const SoekEtterPersonerBoks = () => (
 	<HjemBoks
-		tittel="Søk i Dolly"
+		tittel="Søk etter personer"
 		ikon={<MagnifyingGlassIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
-		handlinger={
-			<Button as={RouterLink} to="/dollysoek" variant="secondary" size="small">
-				Gå til søk i Dolly
-			</Button>
-		}
 	>
-		<BodyShort textColor="subtle">
-			Du har tilgang på alle personer som er opprettet i Dolly. Ser du etter en person med
-			spesifikke egenskaper som kan gjenbrukes, kan du søke etter den her.
-		</BodyShort>
-	</HjemBoks>
-)
-
-export const SoekITenorBoks = () => (
-	<HjemBoks
-		tittel="Søk i Tenor (Test-Norge)"
-		ikon={<MagnifyingGlassIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
-		handlinger={
-			<Button as={RouterLink} to="/tenorpersoner" variant="secondary" size="small">
-				Gå til søk i Tenor
-			</Button>
-		}
-	>
-		<BodyShort textColor="subtle">
-			Du kan importere personer fra Test-Norge til gruppene dine i Dolly. Søk etter personer med de
-			egenskapene du er ute etter, og legg evt. til ekstra egenskaper når personen importeres.
-		</BodyShort>
+		<HGrid columns={{ xs: 1, md: 2 }} gap="space-16">
+			<LinkCard size="small">
+				<LinkCard.Title as="h3">
+					<LinkCard.Anchor asChild>
+						<RouterLink to="/dollysoek">Søk i Dolly</RouterLink>
+					</LinkCard.Anchor>
+				</LinkCard.Title>
+				<LinkCard.Description>
+					Du har tilgang på alle personer som er opprettet i Dolly. Ser du etter en person med
+					spesifikke egenskaper som kan gjenbrukes, kan du søke etter den her.
+				</LinkCard.Description>
+			</LinkCard>
+			<LinkCard size="small">
+				<LinkCard.Title as="h3">
+					<LinkCard.Anchor asChild>
+						<RouterLink to="/tenorpersoner">Søk i Tenor (Test-Norge)</RouterLink>
+					</LinkCard.Anchor>
+				</LinkCard.Title>
+				<LinkCard.Description>
+					Du kan importere personer fra Test-Norge til gruppene dine i Dolly. Søk etter personer med
+					de egenskapene du er ute etter, og legg evt. til ekstra egenskaper.
+				</LinkCard.Description>
+			</LinkCard>
+		</HGrid>
 	</HjemBoks>
 )
 
