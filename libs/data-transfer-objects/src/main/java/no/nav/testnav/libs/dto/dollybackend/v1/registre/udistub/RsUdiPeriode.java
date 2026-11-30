@@ -1,4 +1,4 @@
-package no.nav.dolly.domain.resultset.udistub.model;
+package no.nav.testnav.libs.dto.dollybackend.v1.registre.udistub;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
