@@ -228,3 +228,44 @@ export const createFagsystemDetaljerChartOptions = (
 		categories: detaljer.map((detalj) => detalj.label),
 		data: detaljer.map((detalj) => detalj.antall),
 	})
+
+export const createSammendragChartOptions = (punkter: MaanedPunkt[]): Options => ({
+	...withBaseChart(
+		'Søylediagram med nye personer per måned de siste 12 månedene, fordelt på personer opprettet i Dolly og personer importert fra Testnorge.',
+		{ type: 'column', height: 200, spacing: [8, 0, 0, 0] },
+	),
+	xAxis: {
+		categories: punkter.map((punkt) => punkt.visning),
+		labels: { style: { fontSize: '11px' } },
+	},
+	yAxis: {
+		title: { text: undefined },
+		allowDecimals: false,
+		min: 0,
+	},
+	legend: {
+		enabled: true,
+		align: 'left',
+		verticalAlign: 'top',
+		itemStyle: { fontSize: '12px' },
+	},
+	tooltip: { ...TOOLTIP_OPTIONS, shared: true },
+	plotOptions: {
+		column: {
+			...BAR_COLUMN_PLOT_OPTIONS,
+			stacking: 'normal',
+		},
+	},
+	series: [
+		{
+			type: 'column',
+			name: 'Opprettet i Dolly',
+			data: punkter.map((punkt) => punkt.dollyPersoner),
+		},
+		{
+			type: 'column',
+			name: 'Importert fra Testnorge',
+			data: punkter.map((punkt) => punkt.testnorgePersoner),
+		},
+	],
+})

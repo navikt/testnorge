@@ -2,7 +2,6 @@ import { Link as RouterLink } from 'react-router'
 import {
 	BodyLong,
 	BodyShort,
-	Button,
 	ExpansionCard,
 	HGrid,
 	HStack,
@@ -10,13 +9,7 @@ import {
 	LinkCard,
 	Show,
 } from '@navikt/ds-react'
-import {
-	BarChartIcon,
-	BookIcon,
-	MagnifyingGlassIcon,
-	SilhouetteIcon,
-	SparklesIcon,
-} from '@navikt/aksel-icons'
+import { BookIcon, MagnifyingGlassIcon, SilhouetteIcon, SparklesIcon } from '@navikt/aksel-icons'
 import { HJEM_IKON_STOERRELSE, HjemBoks } from '@/pages/hjem/HjemBoks'
 
 export const NyhetBoks = () => (
@@ -85,22 +78,6 @@ export const SoekEtterPersonerBoks = () => (
 				</LinkCard.Description>
 			</LinkCard>
 		</HGrid>
-	</HjemBoks>
-)
-
-export const StatistikkBoks = () => (
-	<HjemBoks
-		tittel="Min statistikk"
-		ikon={<BarChartIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
-		background={'accent-soft'}
-		borderColor={'accent-subtle'}
-		handlinger={
-			<Button as={RouterLink} to="/statistikk" variant="secondary" size="small">
-				Se all statistikk
-			</Button>
-		}
-	>
-		<BodyShort textColor="subtle">Utdrag fra statistikken kommer.</BodyShort>
 	</HjemBoks>
 )
 

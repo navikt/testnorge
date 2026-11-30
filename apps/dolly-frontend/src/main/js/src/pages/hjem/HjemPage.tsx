@@ -6,8 +6,8 @@ import {
 	MinePersonerBoks,
 	NyhetBoks,
 	SoekEtterPersonerBoks,
-	StatistikkBoks,
 } from '@/pages/hjem/HjemPlassholdere'
+import { StatistikkBoks } from '@/pages/hjem/StatistikkBoks'
 
 export default () => {
 	return (
