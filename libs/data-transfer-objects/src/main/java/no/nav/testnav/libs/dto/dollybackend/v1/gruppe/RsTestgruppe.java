@@ -27,7 +27,7 @@ public class RsTestgruppe {
     private Integer antallBestillinger;
     private Integer antallIBruk;
 
-    private boolean erEierAvGruppe;
+    private Boolean erEierAvGruppe;
     private Boolean erLaast;
     private String laastBeskrivelse;
 }

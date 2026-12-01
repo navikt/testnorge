@@ -18,6 +18,7 @@ import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsIdentMaster;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsLockTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppePage;
 import no.nav.dolly.mapper.MappingContextUtils;
@@ -87,10 +88,15 @@ public class TestgruppeController extends AbstractJwtClaimsExtractor {
     @Transactional
     @PutMapping(value = "/{gruppeId}")
     @Operation(description = "Oppdater testgruppe")
-    public Mono<Testgruppe> oppdaterTestgruppe(@PathVariable("gruppeId") Long gruppeId,
-                                               @RequestBody RsOpprettEndreTestgruppe testgruppe) {
+    public Mono<RsTestgruppe> oppdaterTestgruppe(@PathVariable("gruppeId") Long gruppeId,
+                                                 @RequestBody RsOpprettEndreTestgruppe testgruppe) {
 
-        return testgruppeService.oppdaterTestgruppe(gruppeId, testgruppe);
+        return testgruppeService.oppdaterTestgruppe(gruppeId, testgruppe)
+                .map(testgruppe1 -> {
+                    var context = MappingContextUtils.getMappingContext();
+                    context.setProperty("bruker", testgruppe1.getSistEndretAv());
+                    return mapperFacade.map(testgruppe1, RsTestgruppe.class, context);
+                });
     }
 
     @CacheEvict(value = CACHE_GRUPPE, allEntries = true)
@@ -129,13 +135,13 @@ public class TestgruppeController extends AbstractJwtClaimsExtractor {
     @Transactional
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(description = "Opprett testgruppe")
-    public Mono<RsTestgruppeMedBestillingId> opprettTestgruppe(@RequestBody RsOpprettEndreTestgruppe createTestgruppeRequest) {
+    public Mono<RsTestgruppe> opprettTestgruppe(@RequestBody RsOpprettEndreTestgruppe createTestgruppeRequest) {
 
         return testgruppeService.opprettTestgruppe(createTestgruppeRequest)
                 .map(testgruppe -> {
                     var context = MappingContextUtils.getMappingContext();
                     context.setProperty("bruker", testgruppe.getOpprettetAv());
-                    return mapperFacade.map(testgruppe, RsTestgruppeMedBestillingId.class, context);
+                    return mapperFacade.map(testgruppe, RsTestgruppe.class, context);
                 });
     }
 

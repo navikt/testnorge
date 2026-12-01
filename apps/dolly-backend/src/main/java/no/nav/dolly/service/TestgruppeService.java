@@ -13,7 +13,6 @@ import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.jpa.Testident;
 import no.nav.dolly.domain.projection.GruppeFragment;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsLockTestgruppe;
-import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.dolly.exceptions.DollyFunctionalException;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.mapper.MappingContextUtils;
@@ -24,6 +23,7 @@ import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppePage;
@@ -207,10 +207,15 @@ public class TestgruppeService {
                 .map(tuple -> {
                     tuple.getT1().setHensikt(endreGruppe.getHensikt());
                     tuple.getT1().setNavn(endreGruppe.getNavn());
-                    tuple.getT1().setSistEndretAvId(tuple.getT2().getId());
                     tuple.getT1().setSistEndretAv(tuple.getT2());
                     tuple.getT1().setDatoEndret(LocalDate.now());
                     return tuple.getT1();
+                })
+                .flatMap(testgruppe -> brukerRepository.findById(testgruppe.getOpprettetAvId())
+                        .zipWith(Mono.just(testgruppe)))
+                .map(tuple -> {
+                    tuple.getT2().setOpprettetAv(tuple.getT1());
+                    return tuple.getT2();
                 })
                 .flatMap(testgruppeRepository::save);
     }
