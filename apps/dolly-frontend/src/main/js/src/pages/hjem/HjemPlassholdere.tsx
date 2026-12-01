@@ -9,7 +9,7 @@ import {
 	LinkCard,
 	Show,
 } from '@navikt/ds-react'
-import { BookIcon, MagnifyingGlassIcon, SilhouetteIcon, SparklesIcon } from '@navikt/aksel-icons'
+import { BookIcon, MagnifyingGlassIcon, SparklesIcon } from '@navikt/aksel-icons'
 import { HJEM_IKON_STOERRELSE, HjemBoks } from '@/pages/hjem/HjemBoks'
 
 export const NyhetBoks = () => (
@@ -38,15 +38,6 @@ export const NyhetBoks = () => (
 			</BodyLong>
 		</ExpansionCard.Content>
 	</ExpansionCard>
-)
-
-export const MinePersonerBoks = () => (
-	<HjemBoks
-		tittel="Mine personer"
-		ikon={<SilhouetteIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
-	>
-		<BodyShort textColor="subtle">Innhold kommer.</BodyShort>
-	</HjemBoks>
 )
 
 export const SoekEtterPersonerBoks = () => (

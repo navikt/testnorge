@@ -1,12 +1,8 @@
 import { HGrid, VStack } from '@navikt/ds-react'
 import { MineGrupperBoks } from '@/pages/hjem/MineGrupperBoks'
 import { Velkomstboks } from '@/pages/hjem/Velkomstboks'
-import {
-	DokumentasjonLenke,
-	MinePersonerBoks,
-	NyhetBoks,
-	SoekEtterPersonerBoks,
-} from '@/pages/hjem/HjemPlassholdere'
+import { DokumentasjonLenke, NyhetBoks, SoekEtterPersonerBoks } from '@/pages/hjem/HjemPlassholdere'
+import { MinePersonerBoks } from '@/pages/hjem/MinePersonerBoks'
 import { StatistikkBoks } from '@/pages/hjem/StatistikkBoks'
 
 export default () => {
