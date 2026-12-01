@@ -6,13 +6,14 @@
   "scripts": {
     "generate:proxies": "python3 ../scripts/generate_proxy_table.py",
     "generate:nav": "python3 ../scripts/generate_nav.py",
-    "build": "pnpm run generate:proxies && pnpm run generate:nav && pnpm exec antora antora-playbook.yml",
+    "generate:connections": "python3 ../scripts/generate_external_connections.py",
+    "build": "pnpm run generate:proxies && pnpm run generate:connections && pnpm run generate:nav && pnpm exec antora antora-playbook.yml",
     "clean": "rm -rf public build/site build/docs .antora-cache ui-bundle.zip",
     "build:clean": "pnpm run clean && pnpm run build"
   },
   "dependencies": {
-    "@antora/cli": "^3.2.1",
-    "@antora/site-generator": "^3.2.1"
+    "@antora/cli": "^3.2.3",
+    "@antora/site-generator": "^3.2.3"
   },
   "engines": {
     "node": ">=18",
