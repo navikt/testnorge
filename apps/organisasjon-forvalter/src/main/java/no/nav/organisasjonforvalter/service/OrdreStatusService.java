@@ -17,9 +17,12 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BinaryOperator;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.nonNull;
@@ -50,7 +53,7 @@ public class OrdreStatusService {
                 .distinct()
                 .collect(Collectors.toMap(orgnr -> orgnr, orgnr -> slaaOpp(orgnr, miljoer)));
 
-        var statusMap = statusRepository.findAllByOrganisasjonsnummerIn(orgnumre);
+        var statusMap = nyesteStatusPerMiljoe(statusRepository.findAllByOrganisasjonsnummerIn(orgnumre));
 
         var orgStatus = new ArrayList<BestillingStatus>();
 
@@ -99,6 +102,18 @@ public class OrdreStatusService {
                                         .build())
                                 .toList())))
                 .build();
+    }
+
+    private static List<Status> nyesteStatusPerMiljoe(List<Status> statuser) {
+
+        return List.copyOf(statuser.stream()
+                .collect(Collectors.toMap(
+                        status -> status.getOrganisasjonsnummer() + ":" + status.getMiljoe(),
+                        status -> status,
+                        BinaryOperator.maxBy(Comparator.comparing(Status::getCreatedAt,
+                                Comparator.nullsFirst(Comparator.naturalOrder()))),
+                        LinkedHashMap::new))
+                .values());
     }
 
     private Map<String, OrganisasjonDTO> slaaOpp(String orgnr, Set<String> miljoer) {

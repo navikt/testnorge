@@ -61,6 +61,8 @@ public class OrganisasjonMottakListener {
             OrganisasjonTopic.ORGANISASJON_ENDRE_ORGANISASJON
     })
     public void listen(List<ConsumerRecord<String, SpecificRecord>> records) {
+        log.info("Mottok {} dokument(er) fra Kafka med uuid {}.", records.size(),
+                records.stream().map(ConsumerRecord::key).toList());
         Flux.fromIterable(records.stream()
                         .map(ConsumerRecord::value)
                         .map(OrganisasjonMottakListener::tilDokument)

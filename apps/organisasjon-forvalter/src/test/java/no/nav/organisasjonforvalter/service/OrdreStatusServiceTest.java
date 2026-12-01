@@ -108,6 +108,20 @@ class OrdreStatusServiceTest {
     }
 
     @Test
+    void shouldUseNewestStatusWhenOrganisasjonIsOrderedAgainInSameMiljoe() {
+        oppslag(Flux.just(Map.of()));
+        when(statusRepository.findAllByOrganisasjonsnummerIn(List.of(ORGNR)))
+                .thenReturn(List.of(
+                        status(LocalDateTime.now().minusDays(3)),
+                        status(null),
+                        status(LocalDateTime.now().minusMinutes(2))));
+
+        assertThat(statusFor())
+                .singleElement()
+                .satisfies(status -> assertThat(status.getStatus()).isEqualTo(RUNNING));
+    }
+
+    @Test
     void shouldReturnRunningWhenOppslagFailsInMiljoeAfterTidsavbrudd() {
         oppslag(Flux.just(Map.of("q2", OrganisasjonDTO.builder().error("503 Service Unavailable").build())));
         when(statusRepository.findAllByOrganisasjonsnummerIn(List.of(ORGNR)))
