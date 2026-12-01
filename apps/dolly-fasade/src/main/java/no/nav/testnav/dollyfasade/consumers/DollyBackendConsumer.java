@@ -2,14 +2,23 @@ package no.nav.testnav.dollyfasade.consumers;
 
 import no.nav.testnav.dollyfasade.config.Consumers;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.DeleteBestillingCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.DeleteTestgruppeCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.GetAllTestgrupperCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.GetBestillingStatusCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.GetPaginertTestgruppeCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostBestillingFraKriterierCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostBestillingFraIdenterCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostImportFraPdlBestillingCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostTestgruppeCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PutTestgruppeCommand;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingFraIdenterRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppePage;
 import no.nav.testnav.libs.reactivesecurity.exchange.TokenExchange;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;
 import org.springframework.stereotype.Service;
@@ -70,6 +79,42 @@ public class DollyBackendConsumer {
 
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new DeleteBestillingCommand(webClient, bestillingId, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsTestgruppe> opprettTestgruppe(RsOpprettEndreTestgruppe createTestgruppeRequest) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PostTestgruppeCommand(webClient, createTestgruppeRequest, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsTestgruppe> oppdaterTestgruppe(Long gruppeId, RsOpprettEndreTestgruppe testgruppe) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PutTestgruppeCommand(webClient, gruppeId, testgruppe, token.getTokenValue())
+                        .call());
+    }
+
+
+    public Mono<Void> deleteTestgruppe(Long gruppeId) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new DeleteTestgruppeCommand(webClient, gruppeId, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsTestgruppePage> getAllTestgrupper(Integer pageNo, Integer pageSize, String brukerId) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new GetAllTestgrupperCommand(webClient, pageNo, pageSize, brukerId, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsTestgruppeMedBestillingId> getPaginertTestgruppe(Long gruppeId, Integer pageNo, Integer pageSize, String sortKolonne, String sortRetning) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new GetPaginertTestgruppeCommand(webClient, gruppeId, pageNo, pageSize, sortKolonne, sortRetning, token.getTokenValue())
                         .call());
     }
 }
