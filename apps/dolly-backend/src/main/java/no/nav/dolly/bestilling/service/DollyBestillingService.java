@@ -17,7 +17,8 @@ import no.nav.dolly.domain.projection.GruppeBestillingIdent;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestilling;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
-import no.nav.dolly.domain.resultset.Tags;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.metrics.CounterCustomRegistry;
@@ -52,8 +53,6 @@ import static java.util.Collections.emptyList;
 import static java.util.Collections.emptySet;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
-import static no.nav.dolly.domain.jpa.Testident.Master.PDL;
-import static no.nav.dolly.domain.jpa.Testident.Master.PDLF;
 import static no.nav.dolly.util.TestnorgeIdentUtility.isTestnorgeIdent;
 import static org.apache.commons.lang3.ObjectUtils.getIfNull;
 import static org.apache.commons.lang3.StringUtils.isBlank;
@@ -332,7 +331,7 @@ public class DollyBestillingService {
         return bestillingProgressRepository.save(BestillingProgress.builder()
                 .bestillingId(bestillingId)
                 .ident(ident)
-                .master(isTestnorgeIdent(ident) ? PDL : PDLF)
+                .master(isTestnorgeIdent(ident) ? Identmaster.PDL : Identmaster.PDLF)
                 .pdlImportStatus(isTestnorgeIdent(ident) ? "OK" : null)
                 .build());
     }

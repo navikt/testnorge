@@ -11,7 +11,7 @@ import no.nav.dolly.domain.jpa.OrganisasjonBestilling;
 import no.nav.dolly.domain.resultset.BestilteKriterier;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
-import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBrukerUtenFavoritter;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsBrukerUtenFavoritter;
 import no.nav.dolly.mapper.MappingStrategy;
 import no.nav.dolly.util.UtledFagsystemUtil;
 import org.springframework.http.HttpStatus;

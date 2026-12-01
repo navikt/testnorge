@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import no.nav.dolly.domain.jpa.Testident.Master;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -24,7 +24,7 @@ public class BestillingProgressDTO implements Serializable {
     private Long bestillingId;
 
     private String ident;
-    private Master master;
+    private Identmaster master;
 
     private String aaregStatus;
     private String arbeidsplassencvStatus;

@@ -1,4 +1,4 @@
-package no.nav.dolly.domain.resultset.entity.testgruppe;
+package no.nav.testnav.libs.dto.dollybackend.v1.gruppe;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

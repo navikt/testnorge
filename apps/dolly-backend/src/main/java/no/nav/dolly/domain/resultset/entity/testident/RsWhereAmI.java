@@ -2,7 +2,7 @@ package no.nav.dolly.domain.resultset.entity.testident;
 
 import lombok.Builder;
 import lombok.Data;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 
 @Data
 @Builder

@@ -5,7 +5,7 @@ import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAareg;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAnsettelsesPeriode;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsArbeidsavtale;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsOrganisasjon;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsOpprettEndreTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.AarsakTilInnsendingType;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.RsInntektsmelding;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.YtelseType;

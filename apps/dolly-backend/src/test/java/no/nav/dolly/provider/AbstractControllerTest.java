@@ -14,7 +14,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 import static no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType.AZURE;
-import static no.nav.dolly.domain.jpa.Testident.Master.PDL;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster.PDL;
 
 public abstract class AbstractControllerTest extends AbstractDollyTest {
 

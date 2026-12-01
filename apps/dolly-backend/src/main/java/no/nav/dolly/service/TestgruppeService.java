@@ -13,10 +13,7 @@ import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.jpa.Testident;
 import no.nav.dolly.domain.projection.GruppeFragment;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsLockTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsOpprettEndreTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppeMedBestillingId;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppePage;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.dolly.exceptions.DollyFunctionalException;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.mapper.MappingContextUtils;
@@ -27,6 +24,10 @@ import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppePage;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -321,7 +322,7 @@ public class TestgruppeService {
                 .flatMap(testgruppeRepository::save);
     }
 
-    public Mono<String> leggTilIdent(Long gruppeId, String ident, Testident.Master master) {
+    public Mono<String> leggTilIdent(Long gruppeId, String ident, Identmaster master) {
 
         return fetchTestgruppeById(gruppeId)
                 .flatMap(testgruppe -> identService.saveIdentTilGruppe(ident, testgruppe.getId(), master, null))

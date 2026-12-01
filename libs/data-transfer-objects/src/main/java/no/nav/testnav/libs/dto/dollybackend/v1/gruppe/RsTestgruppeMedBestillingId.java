@@ -1,4 +1,4 @@
-package no.nav.dolly.domain.resultset.entity.testgruppe;
+package no.nav.testnav.libs.dto.dollybackend.v1.gruppe;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
@@ -6,8 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import no.nav.dolly.domain.jpa.Testident;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +42,7 @@ public class RsTestgruppeMedBestillingId extends RsTestgruppe {
         private String beskrivelse;
         private List<Long> bestillingId;
         private List<RsBestillingStatus> bestillinger;
-        private Testident.Master master;
+        private Identmaster master;
 
         public List<Long> getBestillingId() {
 

@@ -1,6 +1,6 @@
 package no.nav.testnav.libs.dto.dollybackend.v1.bestilling;
 
-import tools.jackson.databind.JsonNode;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsBrukerUtenFavoritter;import tools.jackson.databind.JsonNode;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

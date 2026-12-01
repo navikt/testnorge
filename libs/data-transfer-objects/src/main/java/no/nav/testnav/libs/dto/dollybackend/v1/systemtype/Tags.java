@@ -1,4 +1,4 @@
-package no.nav.dolly.domain.resultset;
+package no.nav.testnav.libs.dto.dollybackend.v1.systemtype;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

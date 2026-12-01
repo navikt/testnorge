@@ -14,7 +14,7 @@ import no.nav.dolly.domain.dto.DashboardDollyTeamsDTO;
 import no.nav.dolly.domain.dto.DashboardOrganisasjonerDTO;
 import no.nav.dolly.domain.dto.DashboardTeamsDTO;
 import no.nav.dolly.domain.jpa.Bruker;
-import no.nav.dolly.domain.jpa.Testident.Master;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 import no.nav.dolly.domain.projection.AdferdFragment;
 import no.nav.dolly.domain.projection.BestillingerFragment;
 import no.nav.dolly.domain.projection.DollyTeam2Fragment;
@@ -794,12 +794,12 @@ class DashboardServiceTest {
     void shouldMapMasterToTypeInFeilstatusDetaljert() {
         var navIdent = BestillingProgressDTO.builder()
                 .ident("12345678901")
-                .master(Master.PDLF)
+                .master(Identmaster.PDLF)
                 .aaregStatus("FEIL")
                 .build();
         var testnorgeIdent = BestillingProgressDTO.builder()
                 .ident("12345678902")
-                .master(Master.PDL)
+                .master(Identmaster.PDL)
                 .aaregStatus("FEIL")
                 .build();
         setupFeilStatusMocks(Flux.just(navIdent, testnorgeIdent));

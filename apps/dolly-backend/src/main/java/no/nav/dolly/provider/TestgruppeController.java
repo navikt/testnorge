@@ -9,7 +9,6 @@ import no.nav.dolly.bestilling.service.LeggTilPaaGruppeService;
 import no.nav.dolly.bestilling.service.OpprettPersonerByKriterierService;
 import no.nav.dolly.bestilling.service.OpprettPersonerFraIdenterMedKriterierService;
 import no.nav.dolly.domain.jpa.Testgruppe;
-import no.nav.dolly.domain.jpa.Testident;
 import no.nav.dolly.domain.projection.GruppeFragment;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingFraIdenterRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingLeggTilPaaGruppe;
@@ -18,9 +17,9 @@ import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsIdentMaster;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsLockTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsOpprettEndreTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppeMedBestillingId;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppePage;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppePage;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.SplittGruppeService;
@@ -100,7 +99,7 @@ public class TestgruppeController extends AbstractJwtClaimsExtractor {
     @Operation(description = "Legg til ident paa gruppe")
     public Mono<String> leggTilIdent(@PathVariable("gruppeId") Long gruppeId,
                                      @PathVariable("ident") String ident,
-                                     @RequestParam Testident.Master master) {
+                                     @RequestParam no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster master) {
 
         return testgruppeService.leggTilIdent(gruppeId, ident, master);
     }

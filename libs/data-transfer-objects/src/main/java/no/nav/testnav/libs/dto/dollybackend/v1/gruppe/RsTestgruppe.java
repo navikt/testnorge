@@ -1,11 +1,10 @@
-package no.nav.dolly.domain.resultset.entity.testgruppe;
+package no.nav.testnav.libs.dto.dollybackend.v1.gruppe;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import no.nav.dolly.domain.resultset.Tags;
-import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBrukerUtenFavoritter;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
 
 import java.time.LocalDate;
 import java.util.List;

@@ -1,4 +1,4 @@
-package no.nav.testnav.libs.dto.dollybackend.v1.bestilling;
+package no.nav.testnav.libs.dto.dollybackend.v1.gruppe;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
