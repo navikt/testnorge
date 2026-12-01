@@ -50,4 +50,5 @@ class Targets {
     String skjermingsregister;
     String sykemelding;
     String udistub;
+    String batch;
 }

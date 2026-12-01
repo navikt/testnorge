@@ -114,8 +114,9 @@ class RouteLocatorConfigTest {
 
     @DynamicPropertySource
     static void setDynamicProperties(DynamicPropertyRegistry registry) {
-        registry.add("app.fakedings.url", () -> wireMockServer.baseUrl());
+        registry.add("consumers.fakedings.url", () -> wireMockServer.baseUrl());
 
+        registry.add("app.targets.batch", () -> wireMockServer.baseUrl());
         registry.add("app.targets.aareg-services", () -> wireMockServer.baseUrl());
         registry.add("app.targets.aareg-vedlikehold", () -> wireMockServer.baseUrl());
         registry.add("app.targets.arena-forvalteren", () -> wireMockServer.baseUrl());
@@ -846,7 +847,7 @@ class RouteLocatorConfigTest {
     void testPdl(Pdl.SpecialCase env) {
 
         var url = "/some/path";
-        var responseBody = "Success from mocked " + env.getName();
+        var responseBody = "Success from mocked " + env.name();
         switch (env) {
 
             case Pdl.SpecialCase.API -> {
