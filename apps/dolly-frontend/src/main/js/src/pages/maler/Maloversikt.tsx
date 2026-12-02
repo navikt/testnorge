@@ -16,11 +16,13 @@ import {
 } from '@navikt/aksel-icons'
 import { useSearchHotkey } from '@/utils/hooks/useSearchHotkey'
 import { useSoekMalerBruker } from '@/utils/hooks/useTemplateSearch'
+import { SoekMalTyper } from '@/components/ui/soekMaler/soekMalTyper'
 
 export enum MalType {
 	PERSON = 'person',
 	ORGANISASJON = 'organisasjon',
 	TENORSOEK = 'tenorsoek',
+	DOLLYSOEK = 'dollysoek',
 }
 
 export default ({ brukerId }: { brukerId?: string }) => {
@@ -41,12 +43,26 @@ export default ({ brukerId }: { brukerId?: string }) => {
 		maler: egneTenorsoekMaler,
 		loading: tenorsoekLoading,
 		mutate: tenorsoekMutate,
-	} = useSoekMalerBruker(brukerId)
+	} = useSoekMalerBruker(SoekMalTyper.TENOR, brukerId)
 
-	const isLoading = loading || orgLoading || tenorsoekLoading
+	const {
+		maler: egneDollysoekMaler,
+		loading: dollysoekLoading,
+		mutate: dollysoekMutate,
+	} = useSoekMalerBruker(SoekMalTyper.DOLLY, brukerId)
+
+	const isLoading = loading || orgLoading || tenorsoekLoading || dollysoekLoading
 	const antallEgneMaler = egneMaler?.length
 	const antallEgneOrgMaler = egneOrgMaler?.length
 	const antallEgneTenorsoekMaler = egneTenorsoekMaler?.length
+	const antallEgneDollysoekMaler = egneDollysoekMaler?.length
+
+	const mutateAlle = () => {
+		mutate()
+		orgMutate()
+		tenorsoekMutate()
+		dollysoekMutate()
+	}
 
 	return (
 		<VStack gap="space-16" className="maloversikt">
@@ -67,7 +83,10 @@ export default ({ brukerId }: { brukerId?: string }) => {
 			</HStack>
 			{isLoading ? (
 				<Loading label="Loading" />
-			) : antallEgneMaler === 0 && antallEgneOrgMaler === 0 && antallEgneTenorsoekMaler === 0 ? (
+			) : antallEgneMaler === 0 &&
+			  antallEgneOrgMaler === 0 &&
+			  antallEgneTenorsoekMaler === 0 &&
+			  antallEgneDollysoekMaler === 0 ? (
 				<InfoCard data-color="info" style={{ marginBottom: '20px' }}>
 					<InfoCard.Message icon={<InformationSquareFillIcon aria-hidden />}>
 						Du har ingen maler enda. Neste gang du oppretter en ny person kan du lagre bestillingen
@@ -94,6 +113,12 @@ export default ({ brukerId }: { brukerId?: string }) => {
 							label={'Tenor-søk'}
 							icon={<MagnifyingGlassIcon aria-hidden />}
 						/>
+						<Tabs.Tab
+							data-testid={TestComponentSelectors.TOGGLE_MALER_DOLLYSOEK}
+							value={MalType.DOLLYSOEK}
+							label={'Dolly-søk'}
+							icon={<MagnifyingGlassIcon aria-hidden />}
+						/>
 					</Tabs.List>
 					<Tabs.Panel value={MalType.PERSON}>
 						<MalPanel
@@ -101,11 +126,7 @@ export default ({ brukerId }: { brukerId?: string }) => {
 							malListe={egneMaler}
 							searchText={searchText}
 							type={MalType.PERSON}
-							mutate={() => {
-								mutate()
-								orgMutate()
-								tenorsoekMutate()
-							}}
+							mutate={mutateAlle}
 							underRedigering={underRedigering}
 							setUnderRedigering={setUnderRedigering}
 						/>
@@ -116,11 +137,7 @@ export default ({ brukerId }: { brukerId?: string }) => {
 							malListe={egneOrgMaler}
 							searchText={searchText}
 							type={MalType.ORGANISASJON}
-							mutate={() => {
-								mutate()
-								orgMutate()
-								tenorsoekMutate()
-							}}
+							mutate={mutateAlle}
 							underRedigering={underRedigering}
 							setUnderRedigering={setUnderRedigering}
 						/>
@@ -131,11 +148,18 @@ export default ({ brukerId }: { brukerId?: string }) => {
 							malListe={egneTenorsoekMaler}
 							searchText={searchText}
 							type={MalType.TENORSOEK}
-							mutate={() => {
-								mutate()
-								orgMutate()
-								tenorsoekMutate()
-							}}
+							mutate={mutateAlle}
+							underRedigering={underRedigering}
+							setUnderRedigering={setUnderRedigering}
+						/>
+					</Tabs.Panel>
+					<Tabs.Panel value={MalType.DOLLYSOEK}>
+						<MalPanel
+							antallEgneMaler={antallEgneDollysoekMaler}
+							malListe={egneDollysoekMaler}
+							searchText={searchText}
+							type={MalType.DOLLYSOEK}
+							mutate={mutateAlle}
 							underRedigering={underRedigering}
 							setUnderRedigering={setUnderRedigering}
 						/>

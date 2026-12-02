@@ -119,3 +119,11 @@ export const tabPaths = {
 	pensjon: Object.values(pensjonPaths).flat(),
 	virksomhet: Object.values(virksomhetPaths).flat(),
 }
+
+export const tenorSoekMalPathGroups = {
+	...folkeregisteretPaths,
+	...skattPaths,
+	...arbeidInntektPaths,
+	...pensjonPaths,
+	...virksomhetPaths,
+}

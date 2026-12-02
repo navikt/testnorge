@@ -54,3 +54,16 @@ export const AnnetPaths = [
 	'personRequest.harOpphold',
 	'personRequest.harKontaktinformasjonForDoedsbo',
 ]
+
+export const FagsystemerPaths = ['registreRequest', 'miljoer', 'kilde']
+
+export const dollySoekMalPathGroups = {
+	fagsystemer: FagsystemerPaths,
+	personinformasjon: PersoniformasjonPaths,
+	adresser: AdresserPaths,
+	familierelasjoner: FamilierelasjonerPaths,
+	identifikasjon: IdentifikasjonPaths,
+	annet: AnnetPaths,
+}
+
+export const dollySoekMalLabel = (path: string) => path.split('.').pop() ?? path

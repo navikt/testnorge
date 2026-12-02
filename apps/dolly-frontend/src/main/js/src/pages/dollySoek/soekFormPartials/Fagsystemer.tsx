@@ -18,7 +18,7 @@ export const Fagsystemer = ({ handleChangeList, handleChange }: any) => {
 					isMulti={true}
 					size="grow"
 					onChange={(val: SyntheticEvent) => {
-						handleChangeList(val, 'registreRequest', 'Fagsystem')
+						handleChangeList(val, 'registreRequest')
 					}}
 				/>
 			</div>
@@ -31,7 +31,7 @@ export const Fagsystemer = ({ handleChangeList, handleChange }: any) => {
 					isMulti={true}
 					size="large"
 					onChange={(val: SyntheticEvent) => {
-						handleChangeList(val, 'miljoer', 'Miljø')
+						handleChangeList(val, 'miljoer')
 					}}
 				/>
 				<FormSelect
@@ -40,7 +40,7 @@ export const Fagsystemer = ({ handleChangeList, handleChange }: any) => {
 					title="Kilde"
 					options={Options('kilde')}
 					onChange={(val: any) => {
-						handleChange(val?.value || null, 'kilde', `Kilde: ${val?.label}`)
+						handleChange(val?.value || null, 'kilde')
 					}}
 				/>
 			</div>

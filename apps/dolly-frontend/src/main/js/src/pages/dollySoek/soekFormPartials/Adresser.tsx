@@ -20,11 +20,7 @@ export const Adresser = ({ handleChange }: any) => {
 						size="large"
 						placeholder="Velg kommunenummer ..."
 						onChange={(val: SyntheticEvent) =>
-							handleChange(
-								val?.value || null,
-								`${adressePath}.kommunenummer`,
-								`Kommunenummer: ${val?.value}`,
-							)
+							handleChange(val?.value || null, `${adressePath}.kommunenummer`)
 						}
 					/>
 					<FormSelect
@@ -33,11 +29,7 @@ export const Adresser = ({ handleChange }: any) => {
 						size="large"
 						placeholder="Velg postnummer ..."
 						onChange={(val: SyntheticEvent) =>
-							handleChange(
-								val?.value || null,
-								`${adressePath}.postnummer`,
-								`Postnummer: ${val?.value}`,
-							)
+							handleChange(val?.value || null, `${adressePath}.postnummer`)
 						}
 					/>
 					<FormSelect
@@ -46,11 +38,7 @@ export const Adresser = ({ handleChange }: any) => {
 						size="large"
 						placeholder="Velg bydelsnummer ..."
 						onChange={(val: SyntheticEvent) =>
-							handleChange(
-								val?.value || null,
-								`${adressePath}.bydelsnummer`,
-								`Bydelsnummer: ${val?.value}`,
-							)
+							handleChange(val?.value || null, `${adressePath}.bydelsnummer`)
 						}
 					/>
 					<FormSelect
@@ -59,11 +47,7 @@ export const Adresser = ({ handleChange }: any) => {
 						size="xlarge"
 						placeholder="Velg adressebeskyttelse (kode 6/7) ..."
 						onChange={(val: SyntheticEvent) =>
-							handleChange(
-								val?.value || null,
-								`${adressePath}.addressebeskyttelse`,
-								`Adressebeskyttelse: ${codeToNorskLabel(val?.value)}`,
-							)
+							handleChange(val?.value || null, `${adressePath}.addressebeskyttelse`)
 						}
 					/>
 				</div>
@@ -76,7 +60,6 @@ export const Adresser = ({ handleChange }: any) => {
 							handleChange(
 								val?.target?.value || null,
 								`${adressePath}.adressehistorikk.antallBostedsadresser`,
-								`Antall bostedsadresser: ${val?.target?.value}`,
 							)
 						}
 					/>
@@ -88,7 +71,6 @@ export const Adresser = ({ handleChange }: any) => {
 							handleChange(
 								val?.target?.value || null,
 								`${adressePath}.adressehistorikk.antallKontaktadresser`,
-								`Antall kontaktadresser: ${val?.target?.value}`,
 							)
 						}
 					/>
@@ -100,7 +82,6 @@ export const Adresser = ({ handleChange }: any) => {
 							handleChange(
 								val?.target?.value || null,
 								`${adressePath}.adressehistorikk.antallOppholdsadresser`,
-								`Antall historiske oppholdsadresser: ${val?.target?.value}`,
 							)
 						}
 					/>
@@ -116,25 +97,21 @@ export const Adresser = ({ handleChange }: any) => {
 				name={`${adressePath}.harBostedsadresse`}
 				label="Har bostedsadresse"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${adressePath}.harBostedsadresse`, 'Har bostedsadresse')
+					handleChange(val.target.checked, `${adressePath}.harBostedsadresse`)
 				}
 			/>
 			<FormCheckbox
 				name={`${adressePath}.harOppholdsadresse`}
 				label="Har oppholdsadresse"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						val.target.checked,
-						`${adressePath}.harOppholdsadresse`,
-						'Har oppholdsadresse',
-					)
+					handleChange(val.target.checked, `${adressePath}.harOppholdsadresse`)
 				}
 			/>
 			<FormCheckbox
 				name={`${adressePath}.harKontaktadresse`}
 				label="Har kontaktadresse"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${adressePath}.harKontaktadresse`, 'Har kontaktadresse')
+					handleChange(val.target.checked, `${adressePath}.harKontaktadresse`)
 				}
 			/>
 			{/*//Soek paa matrikkeladresse fungerer for tiden ikke*/}
@@ -149,25 +126,21 @@ export const Adresser = ({ handleChange }: any) => {
 				name={`${adressePath}.harUtenlandsadresse`}
 				label="Har utenlandsadresse"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						val.target.checked,
-						`${adressePath}.harUtenlandsadresse`,
-						'Har utenlandsadresse',
-					)
+					handleChange(val.target.checked, `${adressePath}.harUtenlandsadresse`)
 				}
 			/>
 			<FormCheckbox
 				name={`${adressePath}.harUkjentAdresse`}
 				label="Har ukjent adresse"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${adressePath}.harUkjentAdresse`, 'Har ukjent adresse')
+					handleChange(val.target.checked, `${adressePath}.harUkjentAdresse`)
 				}
 			/>
 			<FormCheckbox
 				name={`${adressePath}.harBydelsnummer`}
 				label="Har bydelsnummer"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${adressePath}.harBydelsnummer`, 'Har bydelsnummer')
+					handleChange(val.target.checked, `${adressePath}.harBydelsnummer`)
 				}
 			/>
 		</SoekKategori>

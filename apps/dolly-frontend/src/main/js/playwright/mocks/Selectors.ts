@@ -27,6 +27,7 @@ export enum TestComponentSelectors {
 	TOGGLE_HAR_VERGE = 'toggle-har-verge',
 	TOGGLE_MALER_ORGANISASJONER = 'toggle-maler-organisasjoner',
 	TOGGLE_MALER_PERSONER = 'toggle-maler-personer',
+	TOGGLE_MALER_DOLLYSOEK = 'toggle-maler-dollysoek',
 	TITLE_VISNING = 'title-visning',
 	TITLE_SEND_KOMMENTAR = 'title-send-kommentar',
 	TITLE_TENOR_ORGANISASJONER_FORETAKSREGISTERET = 'title-tenor-organisasjoner-foretaksregisteret',
