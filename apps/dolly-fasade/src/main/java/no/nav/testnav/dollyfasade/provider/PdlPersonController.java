@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import tools.jackson.databind.JsonNode;
 
@@ -32,7 +31,7 @@ public class PdlPersonController {
 
     @GetMapping("/identer")
     @Operation(description = "Henter flere PDL-personer i hht liste av identer, fra PDL i Q2")
-    public Flux<JsonNode> getPdlPersoner(@RequestParam("identer") List<String> identer) {
+    public Mono<JsonNode> getPdlPersoner(@RequestParam("identer") List<String> identer) {
 
         return pdlPersonConsumer.getPdlPersoner(identer);
     }
