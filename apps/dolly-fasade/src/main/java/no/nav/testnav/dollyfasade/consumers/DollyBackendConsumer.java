@@ -8,12 +8,19 @@ import no.nav.testnav.dollyfasade.consumers.command.dollybackend.GetBestillingSt
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.GetPaginertTestgruppeCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostBestillingFraKriterierCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostBestillingFraIdenterCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostGjenopprettBestillingCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PutGjenopprettGruppeCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostGjenopprettPersonCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostImportFraPdlBestillingCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PostTestgruppeCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PutLeggTilEndreGruppeCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PutLeggTilEndrePersonCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.PutTestgruppeCommand;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingFraIdenterRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingLeggTilPaaGruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUpdateRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
@@ -24,6 +31,8 @@ import no.nav.testnav.libs.securitycore.domain.ServerProperties;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
+
+import java.util.List;
 
 @Service
 public class DollyBackendConsumer {
@@ -115,6 +124,41 @@ public class DollyBackendConsumer {
 
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new GetPaginertTestgruppeCommand(webClient, gruppeId, pageNo, pageSize, sortKolonne, sortRetning, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsBestillingStatus> gjenopprettGruppe(Long gruppeId, List<String> miljoer) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PutGjenopprettGruppeCommand(webClient, gruppeId, miljoer, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsBestillingStatus> gjenopprettPerson(String ident, List<String> miljoer) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PostGjenopprettPersonCommand(webClient, ident, miljoer, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsBestillingStatus> gjenopprettBestilling(Long bestillingId, List<String> miljoer) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PostGjenopprettBestillingCommand(webClient, bestillingId, miljoer, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsBestillingStatus> leggTilPaaGruppe(Long gruppeId, RsDollyBestillingLeggTilPaaGruppe request) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PutLeggTilEndreGruppeCommand(webClient, gruppeId, request, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsBestillingStatus> leggTilPaaPerson(String ident, RsDollyUpdateRequest request) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new PutLeggTilEndrePersonCommand(webClient, ident, request, token.getTokenValue())
                         .call());
     }
 }

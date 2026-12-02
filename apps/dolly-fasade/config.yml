@@ -15,7 +15,7 @@ spec:
     inbound:
       rules:
         - application: dolly-auth-local
-        - application: testnav-oversikt-frontendgcp
+        - application: testnav-oversikt-frontend
     outbound:
       rules:
         - application: dolly-backend
