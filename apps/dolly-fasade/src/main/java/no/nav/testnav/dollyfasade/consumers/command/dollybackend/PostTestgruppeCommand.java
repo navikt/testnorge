@@ -32,7 +32,6 @@ public class PostTestgruppeCommand implements Callable<Mono<RsTestgruppe>> {
                 .bodyValue(request)
                 .retrieve()
                 .bodyToMono(RsTestgruppe.class)
-                .retryWhen(WebClientError.is5xxException())
                 .doOnError(WebClientError.logTo(log));
     }
 }

@@ -37,7 +37,6 @@ public class PostGjenopprettBestillingCommand implements Callable<Mono<RsBestill
                 .headers(WebClientHeader.bearer(token))
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
-                .retryWhen(WebClientError.is5xxException())
                 .doOnError(WebClientError.logTo(log));
     }
 }

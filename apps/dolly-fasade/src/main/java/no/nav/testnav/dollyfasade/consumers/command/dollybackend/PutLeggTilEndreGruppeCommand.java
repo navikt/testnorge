@@ -25,7 +25,7 @@ public class PutLeggTilEndreGruppeCommand implements Callable<Mono<RsBestillingS
     @Override
     public Mono<RsBestillingStatus> call() {
         return webClient
-                .post()
+                .put()
                 .uri(uriBuilder -> uriBuilder
                         .path(DOLLY_BACKEND_LEGGTILENDRE_URL)
                         .build(gruppeId))
@@ -33,7 +33,6 @@ public class PutLeggTilEndreGruppeCommand implements Callable<Mono<RsBestillingS
                 .bodyValue(request)
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
-                .retryWhen(WebClientError.is5xxException())
                 .doOnError(WebClientError.logTo(log));
     }
 }

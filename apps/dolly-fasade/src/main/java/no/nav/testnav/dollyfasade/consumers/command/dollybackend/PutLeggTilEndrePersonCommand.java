@@ -15,7 +15,7 @@ import java.util.concurrent.Callable;
 @RequiredArgsConstructor
 public class PutLeggTilEndrePersonCommand implements Callable<Mono<RsBestillingStatus>> {
 
-    private static final String DOLLY_BACKEND_LEGGTILENDRE_URL = "/api/v1/person/{ident}/leggtilpaaperson";
+    private static final String DOLLY_BACKEND_LEGGTILENDRE_URL = "/api/v1/ident/{ident}/leggtilpaaperson";
 
     private final WebClient webClient;
     private final String ident;
@@ -25,7 +25,7 @@ public class PutLeggTilEndrePersonCommand implements Callable<Mono<RsBestillingS
     @Override
     public Mono<RsBestillingStatus> call() {
         return webClient
-                .post()
+                .put()
                 .uri(uriBuilder -> uriBuilder
                         .path(DOLLY_BACKEND_LEGGTILENDRE_URL)
                         .build(ident))
@@ -33,7 +33,6 @@ public class PutLeggTilEndrePersonCommand implements Callable<Mono<RsBestillingS
                 .bodyValue(request)
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
-                .retryWhen(WebClientError.is5xxException())
                 .doOnError(WebClientError.logTo(log));
     }
 }

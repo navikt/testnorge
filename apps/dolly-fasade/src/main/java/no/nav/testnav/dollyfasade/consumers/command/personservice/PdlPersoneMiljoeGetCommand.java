@@ -28,7 +28,7 @@ public class PdlPersoneMiljoeGetCommand implements Callable<Mono<JsonNode>> {
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path(PERSON_SERVICE_URL)
-                        .queryParam("miljoe", miljoe)
+                        .queryParam("pdlMiljoe", miljoe)
                         .build(ident))
                 .headers(WebClientHeader.bearer(token))
                 .retrieve()

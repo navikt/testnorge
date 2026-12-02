@@ -1,6 +1,7 @@
 package no.nav.testnav.dollyfasade.provider;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.testnav.dollyfasade.consumers.DollyBackendConsumer;
@@ -19,6 +20,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
+import static no.nav.testnav.dollyfasade.utility.TextUtility.ANDRE_OPPLYSNINGSTYPER;
+import static no.nav.testnav.dollyfasade.utility.TextUtility.ASYK_BESKRIVELSE;
+import static no.nav.testnav.dollyfasade.utility.TextUtility.BESTILLING_STATUS;
+
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -28,48 +33,54 @@ public class DollyBestillingController {
     private final DollyBestillingService dollyBestillingService;
     private final DollyBackendConsumer dollyBackendConsumer;
 
-    @PostMapping("/{gruppeId}/bestilling")
-    @Operation(description = "Opprett berikede syntetiske testpersoner, maks antall 5 basert på fødselsdato, kjønn og identtype etc")
-    public Mono<RsBestillingStatus> opprettIdentBestilling(@PathVariable("gruppeId") Long gruppeId,
+    @PostMapping("/gruppe/{gruppeId}")
+    @ApiResponse(description = BESTILLING_STATUS)
+    @Operation(description = """
+                             Opprett berikede syntetiske testpersoner, maks antall 5 basert på fødselsdato, kjønn og identtype etc.
+                             """ + ASYK_BESKRIVELSE)
+    public Mono<Long> opprettIdentBestilling(@PathVariable("gruppeId") Long gruppeId,
                                                            @io.swagger.v3.oas.annotations.parameters.RequestBody(description = """
                                                            Ingen personopplysninger er nødvendig for å lage en fullverdig syntetisk testperson i alder 30-60 år.
-                                                           Noen opplysningstyper krever at miljøer (environments [q1,q2 og/eller q4]) er satt, slike som
-                                                           aareg, arenaforvalter, dokarkiv, pensjonsforvalter, inntektsmelding, instdata, instdataKdi.
-                                                           """)
+                                                           """ + ANDRE_OPPLYSNINGSTYPER)
                                                            @RequestBody RsDollyBestillingRequest request) {
 
-        return dollyBestillingService.bestillingFraKriterier(gruppeId, request);
+        return dollyBestillingService.bestillingFraKriterier(gruppeId, request)
+                .map(RsBestillingStatus::getId);
     }
 
-    @Operation(description = "Opprett berikede testpersoner basert på eskisterende identer, maksimum 5")
-    @PostMapping("/{gruppeId}/bestilling/fraidenter")
-    public Mono<RsBestillingStatus> opprettIdentBestillingFraIdenter(@PathVariable("gruppeId") Long gruppeId,
-                                                                     @io.swagger.v3.oas.annotations.parameters.RequestBody(description = """
-                                                           Personer får ident fra "opprettFraIdenter" i requesten; øvrige egenskaper legges automatisk til og behver ikke
+    @PostMapping("/gruppe/{gruppeId}/fraidenter")
+    @Operation(description = """
+                             Opprett berikede testpersoner basert på eskisterende identer, maksimum 5.
+                             """ + ASYK_BESKRIVELSE)
+    @ApiResponse(description = BESTILLING_STATUS)
+    public Mono<Long> opprettIdentBestillingFraIdenter(@PathVariable("gruppeId") Long gruppeId,
+                                                       @io.swagger.v3.oas.annotations.parameters.RequestBody(description = """
+                                                           Personer får ident fra "opprettFraIdenter" i requesten; øvrige egenskaper legges automatisk til og behøver ikke
                                                            angis for å få fullverdige testpersoner.
-                                                           Noen opplysningstyper krever at miljøer (environments [q1,q2 og/eller q4]) er satt, slike som
-                                                           aareg, arenaforvalter, dokarkiv, pensjonsforvalter, inntektsmelding, instdata, instdataKdi.
-                                                           """)
-                                                                     @RequestBody RsDollyBestillingFraIdenterRequest request) {
+                                                           """ + ANDRE_OPPLYSNINGSTYPER)
+                                                       @RequestBody RsDollyBestillingFraIdenterRequest request) {
 
-        return dollyBestillingService.bestillingFraIdenter(gruppeId, request);
+        return dollyBestillingService.bestillingFraIdenter(gruppeId, request)
+                .map(RsBestillingStatus::getId);
     }
 
-    @Operation(description = "Importer testpersoner fra Tenor/Skattetaten, maksimum 5, og legg til beriking for andre opplysningstyper")
-    @PostMapping("/{gruppeId}/bestilling/importfrapdl")
-    public Mono<RsBestillingStatus> importAvIdenterFraPdlBestilling(@PathVariable("gruppeId") Long gruppeId,
+    @PostMapping("/gruppe/{gruppeId}/importfrapdl")
+    @Operation(description = """
+                             Importer testpersoner fra Tenor/Skatteetaten, maksimum 5, og legg til beriking for andre opplysningstyper.
+                             """ + ASYK_BESKRIVELSE)
+    @ApiResponse(description = BESTILLING_STATUS)
+    public Mono<Long> importAvIdenterFraPdlBestilling(@PathVariable("gruppeId") Long gruppeId,
                                                                     @io.swagger.v3.oas.annotations.parameters.RequestBody(description = """
                                                            Benytter fullverdige testpersoner fra Skatt, som angitt av "identer" i requesten.
-                                                           Noen opplysningstyper krever at miljøer (environments [q1,q2 og/eller q4]) er satt, slike som
-                                                           aareg, arenaforvalter, dokarkiv, pensjonsforvalter, inntektsmelding, instdata, instdataKdi.
-                                                           """)
+                                                           """ + ANDRE_OPPLYSNINGSTYPER)
                                                                     @RequestBody RsDollyImportFraPdlRequest request) {
 
-        return dollyBestillingService.importFraPdlBestilling(gruppeId, request);
+        return dollyBestillingService.importFraPdlBestilling(gruppeId, request)
+                .map(RsBestillingStatus::getId);
     }
 
     @GetMapping("/{bestillingId}")
-    @Operation(description = "Hent bestilling for bestillingsId og vis status på fremdrift")
+    @Operation(description = "Hent bestillingstatus og fremdrift for bestillingsId")
     public Mono<RsBestillingStatus> getBestillingById(@PathVariable("bestillingId") Long bestillingId) {
 
         return dollyBackendConsumer.getBestillingStatus(bestillingId);

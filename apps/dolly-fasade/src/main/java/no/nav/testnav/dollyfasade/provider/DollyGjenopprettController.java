@@ -2,6 +2,7 @@ package no.nav.testnav.dollyfasade.provider;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import no.nav.testnav.dollyfasade.consumers.DollyBackendConsumer;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
@@ -14,6 +15,10 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 
+import static no.nav.testnav.dollyfasade.utility.TextUtility.ASYK_BESKRIVELSE;
+import static no.nav.testnav.dollyfasade.utility.TextUtility.BESTILLING_STATUS;
+import static no.nav.testnav.dollyfasade.utility.TextUtility.MILJOE_OPPLYSNINGER;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "api/v1/dolly/gjenopprett")
@@ -22,32 +27,41 @@ public class DollyGjenopprettController {
     private final DollyBackendConsumer dollyBackendConsumer;
 
     @PutMapping("/gruppe/{gruppeId}")
-    @Operation(description = "Gjenopprett alle personer tilhørende en gruppe")
-    public Mono<RsBestillingStatus> gjenopprettGruppe(@PathVariable("gruppeId") Long gruppeId,
-                                                      @Parameter(description = "Liste med miljoer; " +
-                                                                               "når utelatt hentes miljøvalg fra tilhørende tildligere bestillinger.")
+    @Operation(description = """
+                             Gjenopprett alle personer tilhørende en gruppe.
+                             """ + ASYK_BESKRIVELSE)
+    @ApiResponse(description = BESTILLING_STATUS)
+    public Mono<Long> gjenopprettGruppe(@PathVariable("gruppeId") Long gruppeId,
+                                                      @Parameter(description = MILJOE_OPPLYSNINGER)
                                                       @RequestParam(value = "miljoer", required = false) List<String> miljoer) {
 
-        return dollyBackendConsumer.gjenopprettGruppe(gruppeId, miljoer);
+        return dollyBackendConsumer.gjenopprettGruppe(gruppeId, miljoer)
+                .map(RsBestillingStatus::getId);
     }
 
-    @Operation(description = "Gjenopprett person: gjenoppretter alle bestillinger tilhørende personen")
     @PutMapping("/ident/{ident}")
-    public Mono<RsBestillingStatus> gjenopprettPersone(@PathVariable String ident,
-                                                       @Parameter(description = "Liste med miljoer; " +
-                                                                                "når utelatt hentes miljøvalg fra tilhørende tildligere bestillinger.")
+    @Operation(description = """
+                             Gjenopprett person: gjenoppretter alle bestillinger tilhørende personen.
+                             """ + ASYK_BESKRIVELSE)
+    @ApiResponse(description = BESTILLING_STATUS)
+    public Mono<Long> gjenopprettPersone(@PathVariable String ident,
+                                                       @Parameter(description = MILJOE_OPPLYSNINGER)
                                                        @RequestParam(required = false) List<String> miljoer) {
 
-        return dollyBackendConsumer.gjenopprettPerson(ident, miljoer);
+        return dollyBackendConsumer.gjenopprettPerson(ident, miljoer)
+                .map(RsBestillingStatus::getId);
     }
 
     @PutMapping("/bestilling/{bestillingId}")
-    @Operation(description = "Gjenopprett en bestilling")
-    public Mono<RsBestillingStatus> gjenopprettBestilling(@PathVariable("bestillingId") Long bestillingId,
-                                                          @Parameter(description = "Liste med miljoer; " +
-                                                                                   "når utelatt hentes miljøvalg fra opprinnelig bestilling.")
+    @Operation(description = """
+                             Gjenopprett en bestilling.
+                             """ + ASYK_BESKRIVELSE)
+    @ApiResponse(description = BESTILLING_STATUS)
+    public Mono<Long> gjenopprettBestilling(@PathVariable("bestillingId") Long bestillingId,
+                                                          @Parameter(description = MILJOE_OPPLYSNINGER)
                                                           @RequestParam(value = "miljoer", required = false) List<String> miljoer) {
 
-        return dollyBackendConsumer.gjenopprettBestilling(bestillingId, miljoer);
+        return dollyBackendConsumer.gjenopprettBestilling(bestillingId, miljoer)
+                .map(RsBestillingStatus::getId);
     }
 }

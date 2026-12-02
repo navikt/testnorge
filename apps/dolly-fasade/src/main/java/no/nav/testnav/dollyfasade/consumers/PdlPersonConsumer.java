@@ -10,7 +10,6 @@ import no.nav.testnav.libs.securitycore.domain.AccessToken;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -49,9 +48,9 @@ public class PdlPersonConsumer {
                         .call());
     }
 
-    public Flux<JsonNode> getPdlPersoner(List<String> identer) {
+    public Mono<JsonNode> getPdlPersoner(List<String> identer) {
 
         return tokenService.exchange(serverProperties)
-                .flatMapMany(token -> new PdlPersonerGetCommand(webClient, identer, token.getTokenValue()).call());
+                .flatMap((AccessToken token) -> new PdlPersonerGetCommand(webClient, identer, token.getTokenValue()).call());
     }
 }

@@ -33,7 +33,6 @@ public class PostBestillingFraKriterierCommand implements Callable<Mono<RsBestil
                 .bodyValue(bestillingRequest)
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
-                .retryWhen(WebClientError.is5xxException())
                 .doOnError(WebClientError.logTo(log));
     }
 }
