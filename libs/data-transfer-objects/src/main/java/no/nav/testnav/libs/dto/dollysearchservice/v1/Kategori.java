@@ -1,4 +1,4 @@
-package no.nav.testnav.dollysearchservice.dto;
+package no.nav.testnav.libs.dto.dollysearchservice.v1;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
