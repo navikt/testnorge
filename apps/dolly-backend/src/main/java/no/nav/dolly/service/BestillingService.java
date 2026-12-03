@@ -530,10 +530,12 @@ public class BestillingService {
 
     public Mono<Void> slettBestillingByBestillingId(Long bestillingId) {
 
-        return bestillingProgressRepository.deleteByBestillingId(bestillingId)
-                .then(bestillingKontrollRepository.deleteByBestillingWithNoChildren(bestillingId))
-                .then(openSearchService.deleteById(bestillingId))
-                .then(bestillingRepository.deleteById(bestillingId));
+        return bestillingProgressRepository.findById(bestillingId)
+                .switchIfEmpty(Mono.error(new NotFoundException("Bestilling med id %d ble ikke funnet.".formatted(bestillingId))))
+                .flatMap(_ -> bestillingProgressRepository.deleteByBestillingId(bestillingId)
+                        .then(bestillingKontrollRepository.deleteByBestillingWithNoChildren(bestillingId))
+                        .then(openSearchService.deleteById(bestillingId))
+                        .then(bestillingRepository.deleteById(bestillingId)));
     }
 
     public Mono<Void> slettBestillingByTestIdent(String ident) {
