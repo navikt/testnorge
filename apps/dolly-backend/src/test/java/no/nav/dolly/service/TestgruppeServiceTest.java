@@ -348,8 +348,10 @@ class TestgruppeServiceTest {
     void oppdaterTestgruppe_sjekkAtDBKalles() {
 
         var rsOpprettEndreTestgruppe = RsOpprettEndreTestgruppe.builder().hensikt("test").navn("navn").build();
+        var opprettetAv = Bruker.builder().id(456L).brukerId("oppretter").build();
         var testgruppe = Testgruppe.builder()
                 .id(GROUP_ID)
+                .opprettetAvId(opprettetAv.getId())
                 .hensikt(rsOpprettEndreTestgruppe.getHensikt())
                 .navn(rsOpprettEndreTestgruppe.getNavn())
                 .build();
@@ -357,6 +359,7 @@ class TestgruppeServiceTest {
 
         when(testgruppeRepository.findById(GROUP_ID)).thenReturn(Mono.just(testgruppe));
         when(brukerService.fetchOrCreateBruker()).thenReturn(Mono.just(bruker));
+        when(brukerRepository.findById(opprettetAv.getId())).thenReturn(Mono.just(opprettetAv));
         when(testgruppeRepository.save(any(Testgruppe.class))).thenReturn(Mono.just(testgruppe));
         StepVerifier.create(testgruppeService.oppdaterTestgruppe(GROUP_ID, rsOpprettEndreTestgruppe))
                 .assertNext(testgruppe1 -> {
@@ -369,6 +372,8 @@ class TestgruppeServiceTest {
                     assertThat(testgruppeCaptor.getValue().getNavn(), is(testgruppe.getNavn()));
                     assertThat(testgruppeCaptor.getValue().getSistEndretAvId(), is(bruker.getId()));
                     assertThat(testgruppeCaptor.getValue().getSistEndretAv(), is(bruker));
+                    assertThat(testgruppeCaptor.getValue().getOpprettetAv(), is(opprettetAv));
+                    assertThat(testgruppeCaptor.getValue().getOpprettetAvId(), is(opprettetAv.getId()));
 
                 })
                 .verifyComplete();

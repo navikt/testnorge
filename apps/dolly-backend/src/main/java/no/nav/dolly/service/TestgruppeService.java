@@ -1,7 +1,6 @@
 package no.nav.dolly.service;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.bestilling.pdldata.PdlDataConsumer;
 import no.nav.dolly.consumer.brukerservice.BrukerServiceConsumer;
@@ -53,7 +52,6 @@ import static org.apache.commons.lang3.BooleanUtils.isTrue;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class TestgruppeService {
@@ -207,6 +205,7 @@ public class TestgruppeService {
                 .map(tuple -> {
                     tuple.getT1().setHensikt(endreGruppe.getHensikt());
                     tuple.getT1().setNavn(endreGruppe.getNavn());
+                    tuple.getT1().setSistEndretAvId(tuple.getT2().getId());
                     tuple.getT1().setSistEndretAv(tuple.getT2());
                     tuple.getT1().setDatoEndret(LocalDate.now());
                     return tuple.getT1();
