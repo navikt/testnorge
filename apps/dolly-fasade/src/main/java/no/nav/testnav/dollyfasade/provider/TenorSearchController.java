@@ -3,8 +3,8 @@ package no.nav.testnav.dollyfasade.provider;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import no.nav.testnav.dollyfasade.consumers.TenorSearchConsumer;
+import no.nav.testnav.dollyfasade.logging.UserLogger;
 import no.nav.testnav.libs.dto.tenorsearchservice.v1.InfoType;
 import no.nav.testnav.libs.dto.tenorsearchservice.v1.Lookups;
 import no.nav.testnav.libs.dto.tenorsearchservice.v1.TenorOversiktResponse;
@@ -20,7 +20,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 
-@Slf4j
+@UserLogger
 @RestController
 @RequestMapping("/api/v1/tenor")
 @RequiredArgsConstructor

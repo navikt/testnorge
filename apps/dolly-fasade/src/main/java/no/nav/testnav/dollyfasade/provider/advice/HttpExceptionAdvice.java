@@ -1,6 +1,7 @@
 package no.nav.testnav.dollyfasade.provider.advice;
 
 import io.netty.channel.ConnectTimeoutException;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -10,15 +11,24 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.reactive.function.client.WebClientRequestException;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.net.SocketTimeoutException;
 import java.util.concurrent.TimeoutException;
 
 import static java.util.Objects.nonNull;
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @Slf4j
 @RestControllerAdvice
+@RequiredArgsConstructor
 public class HttpExceptionAdvice {
+
+    private static final String MESSAGE = "message";
+    private static final String DETAIL = "detail";
+
+    private final JsonMapper jsonMapper;
 
     @ExceptionHandler(WebClientResponseException.class)
     ResponseEntity<ProblemDetail> downstreamError(
@@ -31,10 +41,12 @@ public class HttpExceptionAdvice {
                     "The downstream service failed to process the request");
         }
 
+        var message = getMessage(exception.getResponseBodyAsString());
+
         return errorResponse(
                 exception,
                 exception.getStatusCode(),
-                "The downstream service rejected the request");
+                isNotBlank(message) ? message : "The downstream service rejected the request");
     }
 
     @ExceptionHandler({
@@ -87,5 +99,23 @@ public class HttpExceptionAdvice {
 
         var problem = ProblemDetail.forStatusAndDetail(status, detail);
         return ResponseEntity.status(status).body(problem);
+    }
+
+    private String getMessage(String bodyAsString) {
+        try {
+            var body = jsonMapper.readTree(bodyAsString);
+
+            if (body.has(MESSAGE) && body.get(MESSAGE).isString() && isNotBlank(body.get(MESSAGE).asString())) {
+                return body.get(MESSAGE).asString();
+
+            } else if (body.has(DETAIL) && body.get(DETAIL).isString() && isNotBlank(body.get(DETAIL).asString())) {
+                return body.get(DETAIL).asString();
+            }
+
+            return null;
+
+        } catch (JacksonException _) {
+            return null;
+        }
     }
 }

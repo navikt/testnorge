@@ -2,6 +2,7 @@ package no.nav.testnav.dollyfasade.consumers;
 
 import no.nav.testnav.dollyfasade.config.Consumers;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.DeleteBestillingCommand;
+import no.nav.testnav.dollyfasade.consumers.command.dollybackend.DeletePersonCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.DeleteTestgruppeCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.GetAllTestgrupperCommand;
 import no.nav.testnav.dollyfasade.consumers.command.dollybackend.GetBestillingStatusCommand;
@@ -159,6 +160,13 @@ public class DollyBackendConsumer {
 
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new PutLeggTilEndrePersonCommand(webClient, ident, request, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<Void> deletePerson(String ident) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new DeletePersonCommand(webClient, ident, token.getTokenValue())
                         .call());
     }
 }

@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import no.nav.testnav.dollyfasade.consumers.DollyBackendConsumer;
+import no.nav.testnav.dollyfasade.logging.UserLogger;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -19,6 +20,7 @@ import static no.nav.testnav.dollyfasade.utility.TextUtility.ASYK_BESKRIVELSE;
 import static no.nav.testnav.dollyfasade.utility.TextUtility.BESTILLING_STATUS;
 import static no.nav.testnav.dollyfasade.utility.TextUtility.MILJOE_OPPLYSNINGER;
 
+@UserLogger
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "api/v1/dolly/gjenopprett")

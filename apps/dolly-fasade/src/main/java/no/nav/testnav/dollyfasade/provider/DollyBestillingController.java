@@ -3,8 +3,8 @@ package no.nav.testnav.dollyfasade.provider;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import no.nav.testnav.dollyfasade.consumers.DollyBackendConsumer;
+import no.nav.testnav.dollyfasade.logging.UserLogger;
 import no.nav.testnav.dollyfasade.service.DollyBestillingService;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingFraIdenterRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
@@ -24,7 +24,7 @@ import static no.nav.testnav.dollyfasade.utility.TextUtility.ANDRE_OPPLYSNINGSTY
 import static no.nav.testnav.dollyfasade.utility.TextUtility.ASYK_BESKRIVELSE;
 import static no.nav.testnav.dollyfasade.utility.TextUtility.BESTILLING_STATUS;
 
-@Slf4j
+@UserLogger
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "/api/v1/dolly/bestilling", produces = MediaType.APPLICATION_JSON_VALUE)

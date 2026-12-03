@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import no.nav.testnav.dollyfasade.consumers.DollyBackendConsumer;
+import no.nav.testnav.dollyfasade.logging.UserLogger;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingLeggTilPaaGruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUpdateRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
@@ -18,6 +19,7 @@ import static no.nav.testnav.dollyfasade.utility.TextUtility.ANDRE_OPPLYSNINGSTY
 import static no.nav.testnav.dollyfasade.utility.TextUtility.ASYK_BESKRIVELSE;
 import static no.nav.testnav.dollyfasade.utility.TextUtility.BESTILLING_STATUS;
 
+@UserLogger
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "api/v1/dolly/leggtilendre")

@@ -2,8 +2,8 @@ package no.nav.testnav.dollyfasade.provider;
 
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import no.nav.testnav.dollyfasade.consumers.DollyBackendConsumer;
+import no.nav.testnav.dollyfasade.logging.UserLogger;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
-@Slf4j
+@UserLogger
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "api/v1/gruppe")
