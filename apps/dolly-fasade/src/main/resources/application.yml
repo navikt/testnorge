@@ -2,7 +2,7 @@ spring:
   application:
     name: dolly-fasade
     version: 1
-    description: App som eksponerer utvalgte tjenester. Autentisering med Entra ID (nav.no tenant) token.
+    description: Fasade som eksponerer utvalgte Dolly-tjenester. Autentisering med Entra ID (nav.no tenant) token.
   config:
     import: "dolly-application.yml"
   security:
