@@ -11,6 +11,7 @@ import no.nav.testnav.libs.securitycore.validation.IdentValidCheck;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.cfg.EnumFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.nio.charset.StandardCharsets;
@@ -67,18 +68,20 @@ public class SoekMalValidationService {
                 throw new SoekMalValidationException("Søkekriteriene er for store.");
             }
             validateNoPersonidentifikator(soekKriterier);
-            jsonMapper.treeToValue(soekKriterier, getRequestType(soekType));
+            readSoekKriterier(soekType, soekKriterier);
             return normalizedJson;
         } catch (JacksonException exception) {
             throw new SoekMalValidationException("Søkekriteriene har ugyldig format.", exception);
         }
     }
 
-    private static Class<?> getRequestType(SoekType soekType) {
-        return switch (soekType) {
-            case TENOR -> TenorRequest.class;
-            case DOLLY -> DollySoekRequest.class;
-        };
+    private void readSoekKriterier(SoekType soekType, JsonNode soekKriterier) {
+        switch (soekType) {
+            case TENOR -> jsonMapper.treeToValue(soekKriterier, TenorRequest.class);
+            case DOLLY -> jsonMapper.readerFor(DollySoekRequest.class)
+                    .without(EnumFeature.READ_UNKNOWN_ENUM_VALUES_AS_NULL)
+                    .readValue(soekKriterier);
+        }
     }
 
     private void validateNoPersonidentifikator(JsonNode node) {

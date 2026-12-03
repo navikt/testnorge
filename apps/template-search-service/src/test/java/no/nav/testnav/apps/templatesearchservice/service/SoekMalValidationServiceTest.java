@@ -9,6 +9,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
+import tools.jackson.databind.cfg.EnumFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -76,6 +77,25 @@ class SoekMalValidationServiceTest {
                         """));
 
         assertThatThrownBy(() -> validationService.validate(SoekType.DOLLY, request))
+                .isInstanceOf(SoekMalValidationException.class)
+                .hasMessage("Søkekriteriene har ugyldig format.");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "{\"personRequest\":{\"kjoenn\":\"UGYLDIG\"}}",
+            "{\"personRequest\":{\"adresse\":{\"addressebeskyttelse\":\"UGYLDIG\"}}}",
+            "{\"registreRequest\":[\"UGYLDIG\"]}",
+            "{\"kilde\":\"UGYLDIG\"}"
+    })
+    void shouldRejectDollySoekTemplateWithUnknownEnumValue(String soekKriterier) {
+        var lenientEnumMapper = JsonMapper.builder()
+                .configure(EnumFeature.READ_UNKNOWN_ENUM_VALUES_AS_NULL, true)
+                .build();
+        var lenientValidationService = new SoekMalValidationService(lenientEnumMapper);
+        var request = new OpprettSoekMalRequest("Dolly-mal", lenientEnumMapper.readTree(soekKriterier));
+
+        assertThatThrownBy(() -> lenientValidationService.validate(SoekType.DOLLY, request))
                 .isInstanceOf(SoekMalValidationException.class)
                 .hasMessage("Søkekriteriene har ugyldig format.");
     }
