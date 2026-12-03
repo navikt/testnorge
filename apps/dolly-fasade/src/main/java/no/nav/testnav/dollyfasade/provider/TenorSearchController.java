@@ -1,5 +1,6 @@
 package no.nav.testnav.dollyfasade.provider;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,7 @@ public class TenorSearchController {
 
     private final TenorSearchConsumer tenorSearchConsumer;
 
+    @Operation(description = "Henter oversikt på Test-Norge personer i samsvar med søkekriterier")
     @PostMapping(path = "/personer/oversikt", produces = "application/json", consumes = "application/json")
     public Mono<TenorOversiktResponse> getTestdata(@RequestBody TenorRequest searchData,
                                                    @Schema(description = "Antall resultater per side")
@@ -35,13 +37,16 @@ public class TenorSearchController {
                                                    @Schema(description = "Sidenummer")
                                                    @RequestParam(required = false) Integer side,
                                                    @Schema(description = "Seed for paginering")
-                                                   @RequestParam(required = false) Integer seed,
-                                                   @Schema(description = "Ikke filtrer søkeresultat for eksisterende personer (default er filtrering")
-                                                   @RequestParam(required = false) Boolean ikkeFiltrer) {
+                                                   @RequestParam(required = false) Integer seed) {
 
-        return tenorSearchConsumer.getTestdataOversikt(searchData, antall, side, seed, ikkeFiltrer);
+        return tenorSearchConsumer.getTestdataOversikt(searchData, antall, side, seed, null);
     }
 
+    @Operation(description = """
+                             Henter testpersoner i samsvar med søkekriterier.
+                             
+                             Dette endepunktet har flere valg for granularitet på respons; brukes når mer informasjon er nødvendig.
+                             """)
     @PostMapping(path = "/personer", produces = "application/json", consumes = "application/json")
     public Mono<TenorResponse> getTestdata(@RequestBody TenorRequest searchData,
                                            @Parameter(description = "InfoType, kategori felter som skal returneres")
@@ -58,9 +63,10 @@ public class TenorSearchController {
         return tenorSearchConsumer.getTestdata(searchData, type, fields, antall, side, seed);
     }
 
+    @Operation(description = "Tenor-søk har mange og kompliserte søkekriterier, dette endepunktet gir oversikt over hvilke verdier som kan brukes for oppslag.")
     @GetMapping("/personer/domain")
     public Mono<List<String>> getTestdataDomain(@Parameter(description = "Velg liste av verdier for oppslag")
-                                          @RequestParam Lookups lookup) {
+                                                @RequestParam Lookups lookup) {
 
         return tenorSearchConsumer.getLookup(lookup);
     }

@@ -51,6 +51,8 @@ public class DollyBestillingController {
     @PostMapping("/gruppe/{gruppeId}/fraidenter")
     @Operation(description = """
                              Opprett berikede testpersoner basert på eskisterende identer, maksimum 5.
+                             
+                             Identer som velges må validere mot `POST /api/v1/ident/eksistens`.
                              """ + ASYK_BESKRIVELSE)
     @ApiResponse(description = BESTILLING_STATUS)
     public Mono<Long> opprettIdentBestillingFraIdenter(@PathVariable("gruppeId") Long gruppeId,
@@ -67,6 +69,9 @@ public class DollyBestillingController {
     @PostMapping("/gruppe/{gruppeId}/importfrapdl")
     @Operation(description = """
                              Importer testpersoner fra Tenor/Skatteetaten, maksimum 5, og legg til beriking for andre opplysningstyper.
+                             
+                             Kandidater for import kan hentes vha `GET /api/v1/dolly/tenor/personer/oversikt` evt.
+                             `GET /api/v1/dolly/tenor/personer`
                              """ + ASYK_BESKRIVELSE)
     @ApiResponse(description = BESTILLING_STATUS)
     public Mono<Long> importAvIdenterFraPdlBestilling(@PathVariable("gruppeId") Long gruppeId,
@@ -80,14 +85,14 @@ public class DollyBestillingController {
     }
 
     @GetMapping("/{bestillingId}")
-    @Operation(description = "Hent bestillingstatus og fremdrift for bestillingsId")
+    @Operation(description = "Hent bestillingstatus og fremdrift for bestilling med angitt id")
     public Mono<RsBestillingStatus> getBestillingById(@PathVariable("bestillingId") Long bestillingId) {
 
         return dollyBackendConsumer.getBestillingStatus(bestillingId);
     }
 
     @DeleteMapping("/{bestillingId}")
-    @Operation(description = "Slett Bestilling med bestillingsId")
+    @Operation(description = "Slett bestilling for id")
     public Mono<Void> deleteBestillingById(@PathVariable("bestillingId") Long bestillingId) {
 
         return dollyBackendConsumer.deleteBestilling(bestillingId);

@@ -19,7 +19,7 @@ import java.util.List;
 @UserLogger
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v2/ident")
+@RequestMapping("/api/v1/ident")
 public class IdentValidatorController {
 
     private final IdentpoolConsumer identpoolConsumer;

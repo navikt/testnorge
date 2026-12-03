@@ -6,7 +6,7 @@ import lombok.experimental.UtilityClass;
 public class TextUtility {
 
     public static final String BESTILLING_STATUS = """
-            Returnerer bestillingId, som benyttes for å hente status/fremdrift fra eget endepunkt.
+            Returnerer bestillingId, som benyttes for å hente status/fremdrift fra angitt endepunkt.
             """;
 
     public static final String ASYK_BESKRIVELSE = """

@@ -15,6 +15,9 @@ spec:
     inbound:
       rules:
         - application: dolly-auth-local
+        - application: mcp-dolly
+          namespace: copilot
+          cluster: prod-gcp
         - application: testnav-oversikt-frontend
     outbound:
       rules:
