@@ -7,7 +7,7 @@ import no.nav.dolly.domain.resultset.entity.bruker.RsBruker;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.mapper.utils.MapperTestUtils;
 import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
-import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

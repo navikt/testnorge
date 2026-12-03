@@ -16,7 +16,7 @@ import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsBrukerUtenFavoritter;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BestillingMalRepository;
 import no.nav.dolly.repository.BestillingRepository;
-import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.cache.CacheManager;
 import org.springframework.http.HttpStatus;

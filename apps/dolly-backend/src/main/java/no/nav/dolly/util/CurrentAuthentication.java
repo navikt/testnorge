@@ -6,8 +6,8 @@ import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
 import reactor.core.publisher.Mono;
 
-import static no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType.AZURE;
-import static no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType.BANKID;
+import static no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType.AZURE;
+import static no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType.BANKID;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @UtilityClass

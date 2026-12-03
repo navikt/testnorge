@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 
 import java.time.LocalDate;
 import java.util.List;

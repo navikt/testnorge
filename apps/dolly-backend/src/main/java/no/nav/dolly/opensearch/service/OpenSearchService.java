@@ -7,7 +7,7 @@ import no.nav.dolly.consumer.brukerservice.BrukerServiceConsumer;
 import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.opensearch.BestillingDokument;
 import no.nav.dolly.opensearch.consumer.OpenSearchConsumer;
-import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.opensearch.client.opensearch.OpenSearchClient;
 import org.opensearch.client.opensearch._types.OpenSearchException;
 import org.opensearch.client.opensearch.cat.indices.IndicesRecord;

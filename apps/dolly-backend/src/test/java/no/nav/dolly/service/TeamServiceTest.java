@@ -9,7 +9,7 @@ import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.TeamBrukerRepository;
 import no.nav.dolly.repository.TeamRepository;
-import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

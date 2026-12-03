@@ -8,7 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import no.nav.dolly.bestilling.skattekort.domain.SkattekortRequest;
 import no.nav.testnav.libs.dto.arbeidsplassencv.v1.ArbeidsplassenCVDTO;
-import no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAareg;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.arbeidssoekerregistrering.RsArbeidssoekerregisteret;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.Arenadata;

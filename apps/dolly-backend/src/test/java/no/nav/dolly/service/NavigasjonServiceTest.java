@@ -26,8 +26,8 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
-import static no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType.AZURE;
-import static no.nav.testnav.libs.dto.dollybackend.v1.brukertype.BrukerType.BANKID;
+import static no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType.AZURE;
+import static no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType.BANKID;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
