@@ -63,3 +63,4 @@ spec:
       memory: 2048Mi
   ingresses:
     - "https://dolly-fasade.intern.dev.nav.no"
+    - "https://dolly-fasade.ekstern.dev.nav.no"
