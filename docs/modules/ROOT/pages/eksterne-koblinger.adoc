@@ -1,0 +1,27 @@
+= Eksterne koblinger
+
+Tabellen viser Nais-applikasjonene utenfor namespacet `dolly` som appene og proxyene våre kaller.
+Applikasjonen står i formatet `cluster.namespace.navn`, slik Nais og Azure AD-scopet bruker det.
+
+Last ned oversikten som Excel: xref:attachment$eksterne-koblinger.xlsx[eksterne-koblinger.xlsx]
+
+== Slik lages oversikten
+
+Skriptet `scripts/generate_external_connections.py` lager tabellen og Excel-fila hver gang dokumentasjonen bygges, og minst én gang i uka.
+Det leser disse kildene i `apps`, `proxies`, `mocks` og `synt`:
+
+* `consumers` i `src/main/resources/application.yml`
+* `accessPolicy.outbound.rules` og `accessPolicy.outbound.external` i `config*.yml`
+* URL-er til Nais-hoster i `src/main` (Java, Kotlin og konfigurasjon)
+
+Mangler en regel cluster, bruker skriptet clusteret appen selv deployes til.
+Mangler navn eller namespace, utleder skriptet dem fra service-URL-en (`navn.namespace.svc`) eller fra en kjent kobling med samme host.
+Hoster skriptet ikke klarer å koble til en applikasjon, står som advarsel i byggloggen.
+Miljøet (q1, q2, q4) kommer fra suffikset på consumer-nøkkelen eller applikasjonsnavnet.
+Kafka-topics, innkommende kall og tjenester utenfor Nais er ikke med.
+
+Mangler en kobling, legg den til som consumer med `cluster`, `namespace` og `name` i `application.yml`.
+
+== Utgående kall til Nais-applikasjoner
+
+include::partial$eksterne-koblinger-tabell.adoc[]
