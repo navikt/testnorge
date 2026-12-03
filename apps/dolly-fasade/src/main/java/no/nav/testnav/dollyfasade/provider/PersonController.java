@@ -2,8 +2,8 @@ package no.nav.testnav.dollyfasade.provider;
 
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
-import no.nav.testnav.dollyfasade.consumers.DollyBackendConsumer;
-import no.nav.testnav.dollyfasade.consumers.PdlPersonConsumer;
+import no.nav.testnav.dollyfasade.consumer.DollyBackendConsumer;
+import no.nav.testnav.dollyfasade.consumer.PdlPersonConsumer;
 import no.nav.testnav.dollyfasade.logging.UserLogger;
 import no.nav.testnav.libs.dto.personservice.v1.PdlMiljoer;
 import org.springframework.web.bind.annotation.DeleteMapping;

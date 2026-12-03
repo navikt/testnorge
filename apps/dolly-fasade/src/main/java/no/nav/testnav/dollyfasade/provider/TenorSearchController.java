@@ -3,7 +3,7 @@ package no.nav.testnav.dollyfasade.provider;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.RequiredArgsConstructor;
-import no.nav.testnav.dollyfasade.consumers.TenorSearchConsumer;
+import no.nav.testnav.dollyfasade.consumer.TenorSearchConsumer;
 import no.nav.testnav.dollyfasade.logging.UserLogger;
 import no.nav.testnav.libs.dto.tenorsearchservice.v1.InfoType;
 import no.nav.testnav.libs.dto.tenorsearchservice.v1.Lookups;
@@ -28,7 +28,7 @@ public class TenorSearchController {
 
     private final TenorSearchConsumer tenorSearchConsumer;
 
-    @PostMapping(path = "/testdata/oversikt", produces = "application/json", consumes = "application/json")
+    @PostMapping(path = "/personer/oversikt", produces = "application/json", consumes = "application/json")
     public Mono<TenorOversiktResponse> getTestdata(@RequestBody TenorRequest searchData,
                                                    @Schema(description = "Antall resultater per side")
                                                    @RequestParam(required = false) Integer antall,
@@ -42,7 +42,7 @@ public class TenorSearchController {
         return tenorSearchConsumer.getTestdataOversikt(searchData, antall, side, seed, ikkeFiltrer);
     }
 
-    @PostMapping(path = "/testdata", produces = "application/json", consumes = "application/json")
+    @PostMapping(path = "/personer", produces = "application/json", consumes = "application/json")
     public Mono<TenorResponse> getTestdata(@RequestBody TenorRequest searchData,
                                            @Parameter(description = "InfoType, kategori felter som skal returneres")
                                            @RequestParam(required = false) InfoType type,
@@ -58,7 +58,7 @@ public class TenorSearchController {
         return tenorSearchConsumer.getTestdata(searchData, type, fields, antall, side, seed);
     }
 
-    @GetMapping("/testdata/domain")
+    @GetMapping("/personer/domain")
     public Mono<List<String>> getTestdataDomain(@Parameter(description = "Velg liste av verdier for oppslag")
                                           @RequestParam Lookups lookup) {
 

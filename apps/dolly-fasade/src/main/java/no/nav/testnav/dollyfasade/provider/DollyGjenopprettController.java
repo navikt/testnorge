@@ -4,7 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.RequiredArgsConstructor;
-import no.nav.testnav.dollyfasade.consumers.DollyBackendConsumer;
+import no.nav.testnav.dollyfasade.consumer.DollyBackendConsumer;
 import no.nav.testnav.dollyfasade.logging.UserLogger;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import org.springframework.web.bind.annotation.PathVariable;

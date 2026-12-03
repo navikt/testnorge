@@ -10,3 +10,5 @@ consumers:
     url: https://dolly-backend.intern.dev.nav.no
   pdl-forvalter:
     url: https://testnav-pdl-forvalter.intern.dev.nav.no
+  dolly-search-service:
+    url: https://testnav-dolly-search-service.intern.dev.nav.no

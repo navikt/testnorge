@@ -19,6 +19,7 @@ spec:
     outbound:
       rules:
         - application: dolly-backend
+        - application: dolly-search-service
         - application: testnav-ident-pool
         - application: testnav-pdl-forvalter
         - application: testnav-person-service

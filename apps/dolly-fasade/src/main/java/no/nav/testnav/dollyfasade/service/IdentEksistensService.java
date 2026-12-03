@@ -1,7 +1,7 @@
 package no.nav.testnav.dollyfasade.service;
 
 import lombok.RequiredArgsConstructor;
-import no.nav.testnav.dollyfasade.consumers.PdlForvalterConsumer;
+import no.nav.testnav.dollyfasade.consumer.PdlForvalterConsumer;
 import no.nav.testnav.dollyfasade.utility.ProdlikeIdentUtility;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.AvailibilityResponseDTO;
 import org.springframework.stereotype.Service;

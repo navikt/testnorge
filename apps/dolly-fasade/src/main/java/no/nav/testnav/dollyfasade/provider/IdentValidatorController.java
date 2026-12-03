@@ -2,9 +2,8 @@ package no.nav.testnav.dollyfasade.provider;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import no.nav.testnav.dollyfasade.consumers.IdentpoolConsumer;
+import no.nav.testnav.dollyfasade.consumer.IdentpoolConsumer;
 import no.nav.testnav.dollyfasade.logging.UserLogger;
 import no.nav.testnav.dollyfasade.service.IdentEksistensService;
 import no.nav.testnav.libs.dto.identpool.v2.ValideringResponseDTO;
@@ -28,7 +27,7 @@ public class IdentValidatorController {
 
     @PostMapping("/validerflere")
     @Operation(description = "Validering for nye og gamle test-identer")
-    public Flux<ValideringResponseDTO> validerflere(@Valid @RequestBody List<String> request) {
+    public Flux<ValideringResponseDTO> validerflere(@RequestBody List<String> request) {
 
         return identpoolConsumer.validerflere(request);
     }

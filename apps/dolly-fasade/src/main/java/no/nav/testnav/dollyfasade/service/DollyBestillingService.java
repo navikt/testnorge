@@ -1,8 +1,8 @@
 package no.nav.testnav.dollyfasade.service;
 
 import lombok.RequiredArgsConstructor;
-import no.nav.testnav.dollyfasade.consumers.DollyBackendConsumer;
-import no.nav.testnav.dollyfasade.consumers.TenorSearchConsumer;
+import no.nav.testnav.dollyfasade.consumer.DollyBackendConsumer;
+import no.nav.testnav.dollyfasade.consumer.TenorSearchConsumer;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingFraIdenterRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;

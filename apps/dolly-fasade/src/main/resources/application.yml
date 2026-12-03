@@ -48,3 +48,8 @@ consumers:
     namespace: dolly
     name: testnav-pdl-forvalter
     url: http://testnav-pdl-forvalter.dolly.svc.cluster.local
+  dolly-search-service:
+    cluster: dev-gcp
+    namespace: dolly
+    name: testnav-dolly-search-service
+    url: http://testnav-dolly-search-service.dolly.svc.cluster.local
