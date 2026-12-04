@@ -13,6 +13,9 @@ public class ProdlikeIdentUtility {
 
         return (nonNull(ident) &&
                 ident.length() == 11) &&
-               (Objects.equals(ident.charAt(2), '0') || Objects.equals(ident.charAt(2), '1'));
+               (Objects.equals(ident.charAt(2), '0') ||
+                Objects.equals(ident.charAt(2), '1') ||
+                Objects.equals(ident.charAt(2), '2') ||
+                Objects.equals(ident.charAt(3), '3'));
     }
 }
