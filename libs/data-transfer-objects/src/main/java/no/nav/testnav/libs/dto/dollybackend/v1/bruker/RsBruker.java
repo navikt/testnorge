@@ -1,13 +1,11 @@
-package no.nav.dolly.domain.resultset.entity.bruker;
+package no.nav.testnav.libs.dto.dollybackend.v1.bruker;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import no.nav.dolly.domain.resultset.entity.team.RsTeamWithBrukere;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
-import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 
 import java.util.List;
 

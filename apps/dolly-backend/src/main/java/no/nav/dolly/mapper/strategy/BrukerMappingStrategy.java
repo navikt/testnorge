@@ -7,10 +7,10 @@ import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.domain.jpa.Team;
 import no.nav.dolly.domain.jpa.Testgruppe;
-import no.nav.dolly.domain.resultset.entity.bruker.RsBruker;
-import no.nav.dolly.domain.resultset.entity.team.RsTeamWithBrukere;
-import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.dolly.mapper.MappingStrategy;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBruker;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsTeamWithBrukere;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
 import org.springframework.stereotype.Component;
 

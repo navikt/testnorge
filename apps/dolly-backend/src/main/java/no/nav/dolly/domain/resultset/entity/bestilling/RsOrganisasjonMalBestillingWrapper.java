@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import no.nav.dolly.domain.resultset.RsOrganisasjonBestilling;
-import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsBrukerUtenFavoritter;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBrukerUtenFavoritter;
 
 import java.util.List;
 import java.util.Map;

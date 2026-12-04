@@ -3,11 +3,11 @@ package no.nav.dolly.mapper.strategy;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.domain.jpa.Testgruppe;
-import no.nav.dolly.domain.resultset.entity.bruker.RsBruker;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.mapper.utils.MapperTestUtils;
-import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
 import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBruker;
+import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
