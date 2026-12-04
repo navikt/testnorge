@@ -2,15 +2,22 @@ spring:
   application:
     name: dolly-fasade
     version: 1
-    description: >-
-      Fasade som gir tilgang til utvalgte Dolly-tjenester for å opprette, importere,
-      berike og gjenopprette testpersoner, følge bestillingsstatus og slette bestillinger.
-      API-et støtter også administrasjon av testgrupper, søk etter testpersoner i Dolly
-      og Tenor, oppslag i PDL, sletting av personer i Dolly, validering av testidenter
-      og kontroll av om identene er tilgjengelige for oppretting.
-      API-et gir tilgang til bestillingsmaler for en angitt bruker eller på tvers
-      av brukere, felles bestillingsmaler og en oversikt over malene.
-      Det gir også informasjon om pålogget bruker.
+    description: |-
+      Fasade som gir tilgang til utvalgte Dolly-tjenester gjennom ett API.
+
+      Med API-et kan du:
+
+      - Opprette, importere, berike og gjenopprette testpersoner
+      - Følge bestillingsstatus og slette bestillinger
+      - Administrere testgrupper
+      - Søke etter testpersoner i Dolly og Tenor
+      - Hente personopplysninger fra PDL
+      - Slette personer i Dolly
+      - Validere testidenter og sjekke om de er tilgjengelige for oppretting
+      - Hente bestillingsmaler for en bestemt bruker, på tvers av brukere eller blant felles maler
+      - Hente en oversikt over bestillingsmaler
+      - Hente informasjon om pålogget bruker
+
       Tilgang krever et Entra ID-token for nav.no-tenant.
   config:
     import: "dolly-application.yml"
