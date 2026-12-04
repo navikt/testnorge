@@ -3,8 +3,6 @@ package no.nav.testnav.apps.templatesearchservice.service;
 import no.nav.testnav.apps.templatesearchservice.consumers.DollyBackendConsumer;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalBrukerType;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalOwner;
-import no.nav.testnav.apps.templatesearchservice.exception.SoekMalValidationException;
-import no.nav.testnav.apps.templatesearchservice.exception.DollyBackendUnavailableException;
 import no.nav.testnav.libs.reactivesecurity.action.GetAuthenticatedToken;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
 import no.nav.testnav.libs.securitycore.domain.Token;
@@ -15,6 +13,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 import tools.jackson.databind.json.JsonMapper;
@@ -26,6 +25,8 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
+import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
 
 @ExtendWith(MockitoExtension.class)
 class CurrentSoekMalUserServiceTest {
@@ -162,7 +163,7 @@ class CurrentSoekMalUserServiceTest {
         when(getUserInfo.call()).thenReturn(Mono.just(userInfo));
 
         StepVerifier.create(currentUserService.getCurrentUser())
-                .expectError(SoekMalValidationException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST))
                 .verify();
     }
 
@@ -284,7 +285,7 @@ class CurrentSoekMalUserServiceTest {
                 .clientCredentials(false)
                 .build()));
         when(getUserInfo.call()).thenReturn(Mono.just(azureUserInfo()));
-        var failure = new DollyBackendUnavailableException("Dolly utilgjengelig", new IllegalStateException());
+        var failure = new ResponseStatusException(SERVICE_UNAVAILABLE, "Dolly utilgjengelig", new IllegalStateException());
         when(dollyBackendConsumer.getRepresentererTeamBrukerId()).thenReturn(Mono.error(failure));
 
         StepVerifier.create(currentUserService.getCurrentUser())

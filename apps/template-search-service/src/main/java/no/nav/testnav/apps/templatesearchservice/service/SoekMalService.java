@@ -14,13 +14,10 @@ import no.nav.testnav.apps.templatesearchservice.domain.SoekMalOversiktResponse;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalResponse;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekType;
 import no.nav.testnav.apps.templatesearchservice.domain.ValidertSoekMal;
-import no.nav.testnav.apps.templatesearchservice.exception.DollyBackendUnavailableException;
-import no.nav.testnav.apps.templatesearchservice.exception.SoekMalConflictException;
-import no.nav.testnav.apps.templatesearchservice.exception.SoekMalNotFoundException;
-import no.nav.testnav.apps.templatesearchservice.exception.SoekMalValidationException;
 import no.nav.testnav.apps.templatesearchservice.repository.SoekMalRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import tools.jackson.core.JacksonException;
@@ -35,6 +32,8 @@ import java.util.stream.Stream;
 
 import static java.lang.String.CASE_INSENSITIVE_ORDER;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.springframework.http.HttpStatus.CONFLICT;
+import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @Slf4j
 @Service
@@ -92,7 +91,7 @@ public class SoekMalService {
         return currentUserService.getCurrentUser()
                 .flatMap(owner -> malRepository.deleteByIdAndBrukerIdAndSoekType(id, owner.brukerId(), soekType))
                 .filter(deletedRows -> deletedRows > 0)
-                .switchIfEmpty(Mono.error(new SoekMalNotFoundException("Malen ble ikke funnet.")))
+                .switchIfEmpty(Mono.error(new ResponseStatusException(NOT_FOUND, "Malen ble ikke funnet.")))
                 .then();
     }
 
@@ -103,7 +102,7 @@ public class SoekMalService {
                 : Mono.just(List.of());
 
         return teamOppslag
-                .onErrorResume(DollyBackendUnavailableException.class, _ -> {
+                .onErrorResume(ResponseStatusException.class, _ -> {
                     log.warn("Kunne ikke hente teamnavn fra Dolly. Viser ukjent team.");
                     return Mono.just(List.of());
                 })
@@ -131,7 +130,7 @@ public class SoekMalService {
         try {
             validationService.validateNoPersonidentifikator(navn);
             return navn;
-        } catch (SoekMalValidationException _) {
+        } catch (ResponseStatusException _) {
             log.warn("Teamnavn inneholder en personidentifikator. Viser ukjent team.");
             return UKJENT_TEAM;
         }
@@ -198,13 +197,13 @@ public class SoekMalService {
             String malNavn
     ) {
         return malRepository.findByIdAndBrukerIdAndSoekType(id, owner.brukerId(), soekType)
-                .switchIfEmpty(Mono.error(new SoekMalNotFoundException("Malen ble ikke funnet.")))
+                .switchIfEmpty(Mono.error(new ResponseStatusException(NOT_FOUND, "Malen ble ikke funnet.")))
                 .map(mal -> rename(mal, owner, malNavn))
                 .flatMap(malRepository::save)
                 .map(this::toResponse)
                 .onErrorMap(
                         DataIntegrityViolationException.class,
-                        _ -> new SoekMalConflictException("En mal med dette navnet finnes allerede."));
+                        _ -> new ResponseStatusException(CONFLICT, "En mal med dette navnet finnes allerede på brukeren din."));
     }
 
     private static SoekMal rename(

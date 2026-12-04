@@ -2,18 +2,19 @@ package no.nav.testnav.apps.templatesearchservice.service;
 
 import no.nav.testnav.apps.templatesearchservice.domain.SoekType;
 import no.nav.testnav.apps.templatesearchservice.domain.OpprettSoekMalRequest;
-import no.nav.testnav.apps.templatesearchservice.exception.SoekMalValidationException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.cfg.EnumFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
 
 class SoekMalValidationServiceTest {
 
@@ -50,8 +51,9 @@ class SoekMalValidationServiceTest {
                         """));
 
         assertThatThrownBy(() -> validationService.validate(soekType, request))
-                .isInstanceOf(SoekMalValidationException.class)
-                .hasMessage("Malen kan ikke inneholde fødselsnummer eller d-nummer.");
+                .isInstanceOf(ResponseStatusException.class)
+                .hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST)
+                .hasFieldOrPropertyWithValue("reason", "Malen kan ikke inneholde fødselsnummer eller d-nummer.");
     }
 
     @Test
@@ -77,8 +79,9 @@ class SoekMalValidationServiceTest {
                         """));
 
         assertThatThrownBy(() -> validationService.validate(SoekType.DOLLY, request))
-                .isInstanceOf(SoekMalValidationException.class)
-                .hasMessage("Søkekriteriene har ugyldig format.");
+                .isInstanceOf(ResponseStatusException.class)
+                .hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST)
+                .hasFieldOrPropertyWithValue("reason", "Søkekriteriene har ugyldig format.");
     }
 
     @ParameterizedTest
@@ -96,8 +99,9 @@ class SoekMalValidationServiceTest {
         var request = new OpprettSoekMalRequest("Dolly-mal", lenientEnumMapper.readTree(soekKriterier));
 
         assertThatThrownBy(() -> lenientValidationService.validate(SoekType.DOLLY, request))
-                .isInstanceOf(SoekMalValidationException.class)
-                .hasMessage("Søkekriteriene har ugyldig format.");
+                .isInstanceOf(ResponseStatusException.class)
+                .hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST)
+                .hasFieldOrPropertyWithValue("reason", "Søkekriteriene har ugyldig format.");
     }
 
     @Test
@@ -109,8 +113,9 @@ class SoekMalValidationServiceTest {
                         """));
 
         assertThatThrownBy(() -> validationService.validate(SoekType.TENOR, request))
-                .isInstanceOf(SoekMalValidationException.class)
-                .hasMessage("Malen kan ikke inneholde fødselsnummer eller d-nummer.");
+                .isInstanceOf(ResponseStatusException.class)
+                .hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST)
+                .hasFieldOrPropertyWithValue("reason", "Malen kan ikke inneholde fødselsnummer eller d-nummer.");
     }
 
     @ParameterizedTest
@@ -136,8 +141,9 @@ class SoekMalValidationServiceTest {
         var malNavn = "Mal" + Character.toString(controlCharacter) + "navn";
 
         assertThatThrownBy(() -> validationService.validateMalNavn(malNavn))
-                .isInstanceOf(SoekMalValidationException.class)
-                .hasMessage("Malnavn kan ikke inneholde kontrolltegn.");
+                .isInstanceOf(ResponseStatusException.class)
+                .hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST)
+                .hasFieldOrPropertyWithValue("reason", "Malnavn kan ikke inneholde kontrolltegn.");
     }
 
     @ParameterizedTest
@@ -145,8 +151,9 @@ class SoekMalValidationServiceTest {
     @ValueSource(strings = {" ", " \t\n "})
     void shouldRejectBlankTemplateName(String malNavn) {
         assertThatThrownBy(() -> validationService.validateMalNavn(malNavn))
-                .isInstanceOf(SoekMalValidationException.class)
-                .hasMessage("Malnavn må oppgis.");
+                .isInstanceOf(ResponseStatusException.class)
+                .hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST)
+                .hasFieldOrPropertyWithValue("reason", "Malnavn må oppgis.");
     }
 
     @Test
@@ -161,8 +168,9 @@ class SoekMalValidationServiceTest {
         var malNavn = "A".repeat(100) + "!";
 
         assertThatThrownBy(() -> validationService.validateMalNavn(malNavn))
-                .isInstanceOf(SoekMalValidationException.class)
-                .hasMessage("Malnavn kan ikke være lengre enn 100 tegn.");
+                .isInstanceOf(ResponseStatusException.class)
+                .hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST)
+                .hasFieldOrPropertyWithValue("reason", "Malnavn kan ikke være lengre enn 100 tegn.");
     }
 
     @Test
@@ -172,8 +180,9 @@ class SoekMalValidationServiceTest {
                 jsonMapper.readTree("{}"));
 
         assertThatThrownBy(() -> validationService.validate(SoekType.TENOR, request))
-                .isInstanceOf(SoekMalValidationException.class)
-                .hasMessage("Malen kan ikke inneholde fødselsnummer eller d-nummer.");
+                .isInstanceOf(ResponseStatusException.class)
+                .hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST)
+                .hasFieldOrPropertyWithValue("reason", "Malen kan ikke inneholde fødselsnummer eller d-nummer.");
     }
 
     @Test
@@ -183,7 +192,8 @@ class SoekMalValidationServiceTest {
                 jsonMapper.readTree("\"tekst\""));
 
         assertThatThrownBy(() -> validationService.validate(SoekType.TENOR, request))
-                .isInstanceOf(SoekMalValidationException.class)
-                .hasMessage("Søkekriterier må være et JSON-objekt.");
+                .isInstanceOf(ResponseStatusException.class)
+                .hasFieldOrPropertyWithValue("statusCode", BAD_REQUEST)
+                .hasFieldOrPropertyWithValue("reason", "Søkekriterier må være et JSON-objekt.");
     }
 }

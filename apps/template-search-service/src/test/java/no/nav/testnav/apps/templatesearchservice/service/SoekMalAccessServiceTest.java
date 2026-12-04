@@ -6,7 +6,6 @@ import no.nav.testnav.apps.templatesearchservice.consumers.dto.BrukereDTO;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalOwner;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalBrukerType;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMal;
-import no.nav.testnav.apps.templatesearchservice.exception.BrukerServiceUnavailableException;
 import no.nav.testnav.apps.templatesearchservice.repository.SoekMalRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,6 +14,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
@@ -22,10 +22,12 @@ import reactor.test.StepVerifier;
 import java.util.List;
 import java.util.Set;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
 
 @ExtendWith(MockitoExtension.class)
 class SoekMalAccessServiceTest {
@@ -84,10 +86,10 @@ class SoekMalAccessServiceTest {
     void shouldPropagateBrukerServiceFailure() {
         var currentUser = bruker("hashed-1", SoekMalBrukerType.BANKID);
         when(brukerServiceConsumer.getKollegaerIOrganisasjon(currentUser.brukerId()))
-                .thenReturn(Mono.error(new BrukerServiceUnavailableException("Utilgjengelig", new RuntimeException())));
+                .thenReturn(Mono.error(new ResponseStatusException(SERVICE_UNAVAILABLE, "Utilgjengelig", new RuntimeException())));
 
         StepVerifier.create(accessService.getAccessibleMaler(currentUser, SoekType.TENOR))
-                .expectError(BrukerServiceUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
 
         verify(malRepository, never()).findBySoekTypeAndBrukertypeAndBrukerIdIn(

@@ -6,8 +6,6 @@ import no.nav.testnav.apps.templatesearchservice.domain.SoekMalBrukerResponse;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalOversiktResponse;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalResponse;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekType;
-import no.nav.testnav.apps.templatesearchservice.exception.SoekMalNotFoundException;
-import no.nav.testnav.apps.templatesearchservice.exception.DollyBackendUnavailableException;
 import no.nav.testnav.apps.templatesearchservice.service.SoekMalService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,6 +13,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import tools.jackson.databind.json.JsonMapper;
@@ -26,6 +25,8 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.NOT_FOUND;
+import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 
 @ExtendWith(MockitoExtension.class)
@@ -164,7 +165,7 @@ class SoekMalControllerTest {
     @Test
     void shouldReturnExceptionInformationWithoutSensitiveContext() {
         when(malService.delete(SoekType.TENOR, 42L))
-                .thenReturn(Mono.error(new SoekMalNotFoundException("Intern detalj.")));
+                .thenReturn(Mono.error(new ResponseStatusException(NOT_FOUND, "Malen ble ikke funnet.")));
 
         webTestClient.delete()
                 .uri("/api/v1/tenor/maler/personer/42")
@@ -181,8 +182,10 @@ class SoekMalControllerTest {
     @Test
     void shouldReturnServiceUnavailableWhenTeamCannotBeResolved() {
         when(malService.save(eq(SoekType.TENOR), any()))
-                .thenReturn(Mono.error(new DollyBackendUnavailableException(
-                        "Intern detalj.", new IllegalStateException("Intern årsak."))));
+                .thenReturn(Mono.error(new ResponseStatusException(
+                        SERVICE_UNAVAILABLE,
+                        "Aktivt team kunne ikke hentes. Prøv igjen senere.",
+                        new IllegalStateException("Intern årsak."))));
 
         webTestClient.post()
                 .uri("/api/v1/tenor/maler/personer")

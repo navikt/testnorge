@@ -6,9 +6,9 @@ import no.nav.testnav.apps.templatesearchservice.domain.OpprettSoekMalRequest;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekType;
 import no.nav.testnav.apps.templatesearchservice.domain.TenorRequest;
 import no.nav.testnav.apps.templatesearchservice.domain.ValidertSoekMal;
-import no.nav.testnav.apps.templatesearchservice.exception.SoekMalValidationException;
 import no.nav.testnav.libs.securitycore.validation.IdentValidCheck;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.cfg.EnumFeature;
@@ -18,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 
 import static java.util.Objects.isNull;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
 
 @Service
 @RequiredArgsConstructor
@@ -38,14 +39,14 @@ public class SoekMalValidationService {
 
     public String validateMalNavn(String malNavn) {
         if (isBlank(malNavn)) {
-            throw new SoekMalValidationException("Malnavn må oppgis.");
+            throw new ResponseStatusException(BAD_REQUEST, "Malnavn må oppgis.");
         }
         var trimmedMalNavn = malNavn.trim();
         if (trimmedMalNavn.length() > 100) {
-            throw new SoekMalValidationException("Malnavn kan ikke være lengre enn 100 tegn.");
+            throw new ResponseStatusException(BAD_REQUEST, "Malnavn kan ikke være lengre enn 100 tegn.");
         }
         if (trimmedMalNavn.codePoints().anyMatch(Character::isISOControl)) {
-            throw new SoekMalValidationException("Malnavn kan ikke inneholde kontrolltegn.");
+            throw new ResponseStatusException(BAD_REQUEST, "Malnavn kan ikke inneholde kontrolltegn.");
         }
         validateNoPersonidentifikator(trimmedMalNavn);
         return trimmedMalNavn;
@@ -53,25 +54,25 @@ public class SoekMalValidationService {
 
     public void validateNoPersonidentifikator(String value) {
         if (containsPersonidentifikator(value)) {
-            throw new SoekMalValidationException("Malen kan ikke inneholde fødselsnummer eller d-nummer.");
+            throw new ResponseStatusException(BAD_REQUEST, "Malen kan ikke inneholde fødselsnummer eller d-nummer.");
         }
     }
 
     private String validateSoekKriterier(SoekType soekType, JsonNode soekKriterier) {
         if (isNull(soekKriterier) || !soekKriterier.isObject()) {
-            throw new SoekMalValidationException("Søkekriterier må være et JSON-objekt.");
+            throw new ResponseStatusException(BAD_REQUEST, "Søkekriterier må være et JSON-objekt.");
         }
 
         try {
             var normalizedJson = jsonMapper.writeValueAsString(soekKriterier);
             if (normalizedJson.getBytes(StandardCharsets.UTF_8).length > MAX_PAYLOAD_BYTES) {
-                throw new SoekMalValidationException("Søkekriteriene er for store.");
+                throw new ResponseStatusException(BAD_REQUEST, "Søkekriteriene er for store.");
             }
             validateNoPersonidentifikator(soekKriterier);
             readSoekKriterier(soekType, soekKriterier);
             return normalizedJson;
         } catch (JacksonException exception) {
-            throw new SoekMalValidationException("Søkekriteriene har ugyldig format.", exception);
+            throw new ResponseStatusException(BAD_REQUEST, "Søkekriteriene har ugyldig format.", exception);
         }
     }
 

@@ -9,10 +9,6 @@ import no.nav.testnav.apps.templatesearchservice.domain.SoekMalBrukerType;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMal;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalBrukerResponse;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalResponse;
-import no.nav.testnav.apps.templatesearchservice.exception.BrukerServiceUnavailableException;
-import no.nav.testnav.apps.templatesearchservice.exception.DollyBackendUnavailableException;
-import no.nav.testnav.apps.templatesearchservice.exception.SoekMalConflictException;
-import no.nav.testnav.apps.templatesearchservice.exception.SoekMalNotFoundException;
 import no.nav.testnav.apps.templatesearchservice.repository.SoekMalRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,6 +20,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
@@ -40,6 +37,9 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.CONFLICT;
+import static org.springframework.http.HttpStatus.NOT_FOUND;
+import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
 
 @ExtendWith(MockitoExtension.class)
 class SoekMalServiceTest {
@@ -295,7 +295,7 @@ class SoekMalServiceTest {
         when(accessService.getAccessibleMaler(currentUser, SoekType.TENOR))
                 .thenReturn(Flux.just(template(42L, currentUser), template(43L, TEAM_OWNER)));
         when(dollyBackendConsumer.getTeams()).thenReturn(Mono.error(
-                new DollyBackendUnavailableException("Utilgjengelig", new IllegalStateException())));
+                new ResponseStatusException(SERVICE_UNAVAILABLE, "Utilgjengelig", new IllegalStateException())));
 
         StepVerifier.create(malService.getMalOversikt(SoekType.TENOR))
                 .assertNext(response -> assertThat(response.brukereMedMaler()).containsExactly(
@@ -363,13 +363,13 @@ class SoekMalServiceTest {
         var bankIdUser = new SoekMalOwner("hashed-id", "BankID-bruker", SoekMalBrukerType.BANKID);
         when(currentUserService.getAuthenticatedUser()).thenReturn(Mono.just(bankIdUser));
         when(accessService.getAccessibleMaler(bankIdUser, SoekType.TENOR)).thenReturn(Flux.error(
-                new BrukerServiceUnavailableException("Utilgjengelig", new IllegalStateException())));
+                new ResponseStatusException(SERVICE_UNAVAILABLE, "Utilgjengelig", new IllegalStateException())));
 
         StepVerifier.create(malService.getMalOversikt(SoekType.TENOR))
-                .expectError(BrukerServiceUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
         StepVerifier.create(malService.getMaler(SoekType.TENOR, bankIdUser.brukerId()))
-                .expectError(BrukerServiceUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
 
         verifyNoInteractions(dollyBackendConsumer);
@@ -419,7 +419,7 @@ class SoekMalServiceTest {
         when(malRepository.deleteByIdAndBrukerIdAndSoekType(42L, "azure-id", SoekType.TENOR)).thenReturn(Mono.just(0L));
 
         StepVerifier.create(malService.delete(SoekType.TENOR, 42L))
-                .expectError(SoekMalNotFoundException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", NOT_FOUND))
                 .verify();
     }
 
@@ -429,7 +429,7 @@ class SoekMalServiceTest {
         when(malRepository.deleteByIdAndBrukerIdAndSoekType(43L, TEAM_OWNER.brukerId(), SoekType.TENOR)).thenReturn(Mono.just(0L));
 
         StepVerifier.create(malService.delete(SoekType.TENOR, 43L))
-                .expectError(SoekMalNotFoundException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", NOT_FOUND))
                 .verify();
 
         verify(malRepository).deleteByIdAndBrukerIdAndSoekType(43L, TEAM_OWNER.brukerId(), SoekType.TENOR);
@@ -458,7 +458,7 @@ class SoekMalServiceTest {
         when(malRepository.findByIdAndBrukerIdAndSoekType(42L, "azure-id", SoekType.TENOR)).thenReturn(Mono.empty());
 
         StepVerifier.create(malService.updateMalNavn(SoekType.TENOR, 42L, "Nytt navn"))
-                .expectError(SoekMalNotFoundException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", NOT_FOUND))
                 .verify();
     }
 
@@ -470,7 +470,7 @@ class SoekMalServiceTest {
         when(malRepository.save(mal)).thenReturn(Mono.error(new DataIntegrityViolationException("duplicate")));
 
         StepVerifier.create(malService.updateMalNavn(SoekType.TENOR, 42L, "Eksisterende navn"))
-                .expectError(SoekMalConflictException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", CONFLICT))
                 .verify();
     }
 

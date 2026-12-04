@@ -9,7 +9,6 @@ import no.nav.testnav.apps.templatesearchservice.domain.SoekMal;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalBrukerResponse;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekMalResponse;
 import no.nav.testnav.apps.templatesearchservice.domain.SoekType;
-import no.nav.testnav.apps.templatesearchservice.exception.DollyBackendUnavailableException;
 import no.nav.testnav.apps.templatesearchservice.service.SoekMalService;
 import no.nav.testnav.libs.reactivesecurity.action.GetAuthenticatedToken;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
@@ -26,6 +25,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -41,6 +41,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
 
 @DollySpringBootTest
 @Testcontainers(disabledWithoutDocker = true)
@@ -284,11 +285,11 @@ class SoekMalRepositoryTest {
         when(getAuthenticatedToken.call()).thenReturn(Mono.just(Token.builder().clientCredentials(false).build()));
         when(getUserInfo.call()).thenReturn(Mono.just(azureUser("azure-user")));
         when(dollyBackendConsumer.getRepresentererTeamBrukerId()).thenReturn(Mono.error(
-                new DollyBackendUnavailableException("Dolly utilgjengelig", new IllegalStateException())));
+                new ResponseStatusException(SERVICE_UNAVAILABLE, "Dolly utilgjengelig", new IllegalStateException())));
         var request = new OpprettSoekMalRequest("Min mal", jsonMapper.createObjectNode());
 
         StepVerifier.create(malService.save(SoekType.TENOR, request))
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
         StepVerifier.create(malRepository.count())
                 .expectNext(0L)
