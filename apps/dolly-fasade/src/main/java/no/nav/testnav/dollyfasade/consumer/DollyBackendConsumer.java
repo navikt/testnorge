@@ -6,6 +6,7 @@ import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeletePersonComm
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeleteTestgruppeCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetAllTestgrupperCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetBestillingStatusCommand;
+import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetCurrentBrukerCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetPaginertTestgruppeCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostBestillingFraKriterierCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostBestillingFraIdenterCommand;
@@ -23,6 +24,7 @@ import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUpdateRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBruker;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
@@ -167,6 +169,13 @@ public class DollyBackendConsumer {
 
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new DeletePersonCommand(webClient, ident, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsBruker> getCurrentBruker() {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new GetCurrentBrukerCommand(webClient, token.getTokenValue())
                         .call());
     }
 }

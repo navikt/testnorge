@@ -2,7 +2,14 @@ spring:
   application:
     name: dolly-fasade
     version: 1
-    description: Fasade som eksponerer utvalgte Dolly-tjenester. Autentisering med Entra ID (nav.no tenant) token.
+    description: >-
+      Fasade som gir tilgang til utvalgte Dolly-tjenester for å opprette, importere,
+      berike og gjenopprette testpersoner, følge bestillingsstatus og slette bestillinger.
+      API-et støtter også administrasjon av testgrupper, søk etter testpersoner i Dolly
+      og Tenor, oppslag i PDL, sletting av personer i Dolly, validering av testidenter
+      og kontroll av om identene er tilgjengelige for oppretting.
+      Det gir også informasjon om pålogget bruker.
+      Tilgang krever et Entra ID-token for nav.no-tenant.
   config:
     import: "dolly-application.yml"
   security:
