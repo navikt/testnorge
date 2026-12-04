@@ -7,6 +7,8 @@ import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeleteTestgruppe
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetAllTestgrupperCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetBestillingStatusCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetCurrentBrukerCommand;
+import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetMalBestillingOversiktCommand;
+import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetMalBestillingerBrukerIdCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetPaginertTestgruppeCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostBestillingFraKriterierCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostBestillingFraIdenterCommand;
@@ -24,6 +26,8 @@ import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUpdateRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsMalBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsMalBestillingSimple;
 import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBruker;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
@@ -33,6 +37,7 @@ import no.nav.testnav.libs.reactivesecurity.exchange.TokenExchange;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
@@ -176,6 +181,20 @@ public class DollyBackendConsumer {
 
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new GetCurrentBrukerCommand(webClient, token.getTokenValue())
+                        .call());
+    }
+
+    public Flux<RsMalBestilling> getMalBestillingerBrukerId(String brukerId) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMapMany(token -> new GetMalBestillingerBrukerIdCommand(webClient, brukerId, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsMalBestillingSimple> getMalBestillingOversikt() {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new GetMalBestillingOversiktCommand(webClient, token.getTokenValue())
                         .call());
     }
 }

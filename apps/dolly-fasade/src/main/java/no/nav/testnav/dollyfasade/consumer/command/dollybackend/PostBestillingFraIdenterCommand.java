@@ -33,7 +33,6 @@ public class PostBestillingFraIdenterCommand implements Callable<Mono<RsBestilli
                 .bodyValue(bestillingRequest)
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
-                .retryWhen(WebClientError.is5xxException())
                 .doOnError(WebClientError.logTo(log));
     }
 }

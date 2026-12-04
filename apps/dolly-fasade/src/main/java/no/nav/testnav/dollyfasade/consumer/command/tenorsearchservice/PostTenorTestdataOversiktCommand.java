@@ -38,13 +38,6 @@ public class PostTenorTestdataOversiktCommand implements Callable<Mono<TenorOver
                 .retrieve()
                 .bodyToMono(TenorOversiktResponse.class)
                 .retryWhen(WebClientError.is5xxException())
-                .doOnError(WebClientError.logTo(log))
-                .onErrorResume(throwable -> {
-                    var description = WebClientError.describe(throwable);
-                    return Mono.just(TenorOversiktResponse.builder()
-                                    .status(description.getStatus())
-                                    .error(description.getMessage())
-                            .build());
-                });
+                .doOnError(WebClientError.logTo(log));
     }
 }
