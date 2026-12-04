@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.ArenaKvalifiseringsgruppe;
 
 import java.time.LocalDate;
 import java.util.List;

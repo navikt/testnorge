@@ -10,7 +10,7 @@ import no.nav.dolly.bestilling.yrkesskade.dto.ResponseDTO.Status;
 import no.nav.dolly.bestilling.yrkesskade.dto.YrkesskadeResponseDTO;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.jpa.TransaksjonMapping;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.mapper.MappingContextUtils;
@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
-import static no.nav.dolly.domain.resultset.SystemTyper.YRKESSKADE;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.YRKESSKADE;
 import static org.apache.commons.lang3.BooleanUtils.isTrue;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 

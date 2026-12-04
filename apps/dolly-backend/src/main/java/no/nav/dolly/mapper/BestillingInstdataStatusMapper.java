@@ -3,8 +3,8 @@ package no.nav.dolly.mapper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsStatusRapport;
-import no.nav.dolly.domain.resultset.SystemTyper;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,8 +14,8 @@ import java.util.Map;
 import java.util.Set;
 
 import static java.util.Objects.isNull;
-import static no.nav.dolly.domain.resultset.SystemTyper.INST2;
-import static no.nav.dolly.domain.resultset.SystemTyper.INST_KDI;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.INST2;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.INST_KDI;
 import static no.nav.dolly.mapper.StatusMiljoeIdentForholdUtility.decodeMsg;
 import static no.nav.dolly.mapper.StatusMiljoeIdentForholdUtility.resolveStatus;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;

@@ -8,9 +8,9 @@ import no.nav.dolly.bestilling.arenaforvalter.dto.Aap115;
 import no.nav.dolly.bestilling.arenaforvalter.dto.Aap115Request;
 import no.nav.dolly.bestilling.arenaforvalter.dto.AapRequest;
 import no.nav.dolly.bestilling.arenaforvalter.dto.Vilkaar;
-import no.nav.dolly.domain.resultset.arenaforvalter.Arenadata;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaAap;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaAap115;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.Arenadata;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaAap;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaAap115;
 import no.nav.dolly.mapper.MappingStrategy;
 import org.springframework.stereotype.Component;
 

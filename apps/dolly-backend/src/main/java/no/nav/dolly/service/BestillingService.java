@@ -10,14 +10,14 @@ import no.nav.dolly.domain.jpa.BestillingKontroll;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.jpa.Dokument;
 import no.nav.dolly.domain.jpa.Dokument.DokumentType;
-import no.nav.dolly.domain.projection.BestillingFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.BestillingFragment;
 import no.nav.dolly.domain.projection.GruppeBestillingIdent;
 import no.nav.dolly.domain.resultset.BestilteKriterier;
-import no.nav.dolly.domain.resultset.RsDollyBestilling;
-import no.nav.dolly.domain.resultset.RsDollyBestillingLeggTilPaaGruppe;
-import no.nav.dolly.domain.resultset.RsDollyImportFraPdlRequest;
-import no.nav.dolly.domain.resultset.RsDollyUpdateRequest;
-import no.nav.dolly.domain.resultset.SystemTyper;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingLeggTilPaaGruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUpdateRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper;
 import no.nav.dolly.exceptions.DollyFunctionalException;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.opensearch.service.OpenSearchService;
@@ -530,10 +530,12 @@ public class BestillingService {
 
     public Mono<Void> slettBestillingByBestillingId(Long bestillingId) {
 
-        return bestillingProgressRepository.deleteByBestillingId(bestillingId)
-                .then(bestillingKontrollRepository.deleteByBestillingWithNoChildren(bestillingId))
-                .then(openSearchService.deleteById(bestillingId))
-                .then(bestillingRepository.deleteById(bestillingId));
+        return bestillingProgressRepository.findById(bestillingId)
+                .switchIfEmpty(Mono.error(new NotFoundException("Bestilling med id %d ble ikke funnet.".formatted(bestillingId))))
+                .flatMap(_ -> bestillingProgressRepository.deleteByBestillingId(bestillingId)
+                        .then(bestillingKontrollRepository.deleteByBestillingWithNoChildren(bestillingId))
+                        .then(openSearchService.deleteById(bestillingId))
+                        .then(bestillingRepository.deleteById(bestillingId)));
     }
 
     public Mono<Void> slettBestillingByTestIdent(String ident) {

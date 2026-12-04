@@ -3,7 +3,7 @@ package no.nav.dolly.bestilling.instdata.mapper;
 import ma.glasnost.orika.MapperFacade;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.instdata.domain.InstdataDTO;
-import no.nav.dolly.domain.resultset.inst.RsInstdata;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inst.RsInstdata;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.mapper.strategy.LocalDateCustomMapping;
 import no.nav.dolly.mapper.utils.MapperTestUtils;

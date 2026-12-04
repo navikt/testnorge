@@ -6,9 +6,9 @@ import ma.glasnost.orika.MapperFactory;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.domain.jpa.Testgruppe;
-import no.nav.dolly.domain.resultset.Tags;
-import no.nav.dolly.domain.resultset.entity.bruker.RsBrukerUtenFavoritter;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBrukerUtenFavoritter;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.dolly.mapper.MappingStrategy;
 import org.springframework.stereotype.Component;
 
@@ -34,16 +34,18 @@ public class TestgruppeMappingStrategy implements MappingStrategy {
                         var alleBrukere = (Map<Long, Bruker>) context.getProperty("alleBrukere");
                         var opprettetAv = nonNull(testgruppe.getOpprettetAv()) ?
                                 testgruppe.getOpprettetAv() :
-                                alleBrukere.get(testgruppe.getOpprettetAvId());
+                                getBruker(alleBrukere, testgruppe.getOpprettetAvId());
                         var sistEndretAv = nonNull(testgruppe.getSistEndretAv()) ?
                                 testgruppe.getSistEndretAv() :
-                                alleBrukere.get(testgruppe.getSistEndretAvId());
+                                getBruker(alleBrukere, testgruppe.getSistEndretAvId());
 
                         rsTestgruppe.setAntallIdenter(antallIdenter);
                         rsTestgruppe.setAntallIBruk(antallIBruk);
                         rsTestgruppe.setAntallIdenter(antallIdenter);
                         rsTestgruppe.setAntallBestillinger(antallBestillinger);
-                        rsTestgruppe.setErEierAvGruppe(bruker.getId().equals(testgruppe.getOpprettetAvId()));
+                        if (nonNull(bruker)) {
+                            rsTestgruppe.setErEierAvGruppe(bruker.getId().equals(testgruppe.getOpprettetAvId()));
+                        }
                         rsTestgruppe.setOpprettetAv(mapperFacade.map(opprettetAv, RsBrukerUtenFavoritter.class));
                         rsTestgruppe.setSistEndretAv(mapperFacade.map(sistEndretAv, RsBrukerUtenFavoritter.class));
                         rsTestgruppe.setTags(testgruppe.getTags().stream()
@@ -53,5 +55,10 @@ public class TestgruppeMappingStrategy implements MappingStrategy {
                 })
                 .byDefault()
                 .register();
+    }
+
+    private static Bruker getBruker(Map<Long, Bruker> alleBrukere, Long brukerId) {
+
+        return nonNull(alleBrukere) ? alleBrukere.get(brukerId) : null;
     }
 }

@@ -11,6 +11,7 @@ import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.testnav.libs.reactivesecurity.action.GetAuthenticatedUserId;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
 import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -81,7 +82,7 @@ class BrukerServiceTest {
     @Test
     void fetchBrukere() {
 
-        var bruker = Bruker.builder().id(ID).brukerId(BRUKERID).brukertype(Bruker.Brukertype.AZURE).build();
+        var bruker = Bruker.builder().id(ID).brukerId(BRUKERID).brukertype(BrukerType.AZURE).build();
         when(brukerRepository.findByBrukerId(any())).thenReturn(Mono.just(bruker));
         when(brukerRepository.findByBrukerId(any())).thenReturn(Mono.just(bruker));
         when(getUserInfo.call()).thenReturn(Mono.just(userInfo));
@@ -90,7 +91,7 @@ class BrukerServiceTest {
         StepVerifier.create(brukerService.fetchBrukerWithoutTeam())
                 .assertNext(bruker1 -> {
                     assertThat(bruker1, is(notNullValue()));
-                    assertThat(bruker1.getBrukertype(), is(Bruker.Brukertype.AZURE));
+                    assertThat(bruker1.getBrukertype(), is(BrukerType.AZURE));
                 })
                 .verifyComplete();
     }

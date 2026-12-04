@@ -9,10 +9,9 @@ import no.nav.dolly.bestilling.tagshendelseslager.dto.TagsOpprettingResponse;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
-import no.nav.dolly.domain.resultset.Tags;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.ForeldreansvarDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.FullmaktDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.KontaktinformasjonForDoedsboDTO;
@@ -29,6 +28,7 @@ import java.util.stream.Stream;
 
 import static java.lang.String.format;
 import static java.util.Objects.nonNull;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster.PDL;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @Slf4j
@@ -50,7 +50,7 @@ public class TagsHendelseslagerClient implements ClientRegister {
                                         .flatMap(tags -> tagsHendelseslagerConsumer.createTags(identer, tags)
                                                 .map(resultat -> getTagStatus(identer, tags, resultat))),
                                 Flux.just(identer)
-                                        .filter(_ -> dollyPerson.getMaster() == Testident.Master.PDL)
+                                        .filter(_ -> dollyPerson.getMaster() == PDL)
                                         .flatMap(tagsHendelseslagerConsumer::publish)
                                         .map(status -> getPublishStatus(identer, status)))
                         .collect(Collectors.joining(", og ")))

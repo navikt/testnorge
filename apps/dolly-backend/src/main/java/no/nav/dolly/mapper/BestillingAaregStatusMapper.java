@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.resultset.BAFeilkoder;
-import no.nav.dolly.domain.resultset.RsStatusRapport;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static java.util.Collections.singletonList;
-import static no.nav.dolly.domain.resultset.SystemTyper.AAREG;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.AAREG;
 import static no.nav.dolly.mapper.StatusMiljoeIdentForholdUtility.checkAndUpdateStatus;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
@@ -67,7 +67,7 @@ public final class BestillingAaregStatusMapper {
         var baFeilkode = getBaFeilkodeFromFeilmelding(baKode);
         try {
             return baKode.replace(baFeilkode, BAFeilkoder.valueOf(baFeilkode).getBeskrivelse());
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException _) {
             log.warn("Mottok ukjent BA feilkode i feilmeldingen: {}", baKode);
             return baKode;
         }

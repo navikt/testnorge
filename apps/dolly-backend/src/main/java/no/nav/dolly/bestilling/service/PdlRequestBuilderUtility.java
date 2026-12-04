@@ -2,8 +2,8 @@ package no.nav.dolly.bestilling.service;
 
 import lombok.experimental.UtilityClass;
 import ma.glasnost.orika.MapperFacade;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
-import no.nav.dolly.domain.resultset.pdldata.PdlPersondata;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.pdldata.PdlPersondata;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.BestillingRequestDTO;
 

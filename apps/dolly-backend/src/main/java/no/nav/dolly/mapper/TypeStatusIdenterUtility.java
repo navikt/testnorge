@@ -1,6 +1,6 @@
 package no.nav.dolly.mapper;
 
-import no.nav.dolly.domain.resultset.RsStatusRapport;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
 
 import java.util.HashMap;
 import java.util.HashSet;

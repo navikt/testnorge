@@ -3,8 +3,8 @@ package no.nav.dolly.mapper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsStatusRapport;
-import no.nav.dolly.domain.resultset.SystemTyper;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,8 +12,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static no.nav.dolly.domain.resultset.SystemTyper.SIGRUN_PENSJONSGIVENDE;
-import static no.nav.dolly.domain.resultset.SystemTyper.SIGRUN_SUMMERT;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.SIGRUN_PENSJONSGIVENDE;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.SIGRUN_SUMMERT;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)

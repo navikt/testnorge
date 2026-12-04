@@ -1,7 +1,7 @@
 package no.nav.dolly.bestilling.service;
 
 import lombok.experimental.UtilityClass;
-import no.nav.dolly.domain.resultset.pdldata.PdlPersondata;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.pdldata.PdlPersondata;
 import no.nav.dolly.exceptions.DollyFunctionalException;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.DbVersjonDTO;
 

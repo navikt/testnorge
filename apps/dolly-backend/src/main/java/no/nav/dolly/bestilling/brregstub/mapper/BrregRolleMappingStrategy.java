@@ -7,7 +7,6 @@ import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.brregstub.domain.RolleoversiktTo;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
-import no.nav.dolly.domain.resultset.breg.RsBregdata;
 import no.nav.dolly.mapper.MappingStrategy;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
@@ -28,10 +27,10 @@ public class BrregRolleMappingStrategy implements MappingStrategy {
 
     @Override
     public void register(MapperFactory factory) {
-        factory.classMap(RsBregdata.class, RolleoversiktTo.class)
+        factory.classMap(no.nav.testnav.libs.dto.dollybackend.v1.registre.breg.RsBregdata.class, RolleoversiktTo.class)
                 .customize(new CustomMapper<>() {
                     @Override
-                    public void mapAtoB(RsBregdata bregdata, RolleoversiktTo rolleoversiktTo, MappingContext context) {
+                    public void mapAtoB(no.nav.testnav.libs.dto.dollybackend.v1.registre.breg.RsBregdata bregdata, RolleoversiktTo rolleoversiktTo, MappingContext context) {
 
                         var personBolk = (PdlPersonBolk.PersonBolk) context.getProperty("personBolk");
 
@@ -49,10 +48,10 @@ public class BrregRolleMappingStrategy implements MappingStrategy {
                 })
                 .register();
 
-        factory.classMap(RsBregdata.RolleTo.class, RolleTo.class)
+        factory.classMap(no.nav.testnav.libs.dto.dollybackend.v1.registre.breg.RsBregdata.RolleTo.class, RolleTo.class)
                 .customize(new CustomMapper<>() {
                     @Override
-                    public void mapAtoB(RsBregdata.RolleTo rsRolleTo, RolleTo rolleTo, MappingContext context) {
+                    public void mapAtoB(no.nav.testnav.libs.dto.dollybackend.v1.registre.breg.RsBregdata.RolleTo rsRolleTo, RolleTo rolleTo, MappingContext context) {
 
                         rolleTo.setPersonRolle(mapperFacade.mapAsList(rsRolleTo.getPersonroller(), RolleoversiktTo.RolleStatus.class));
                     }

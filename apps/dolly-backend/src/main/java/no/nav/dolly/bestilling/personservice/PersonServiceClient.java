@@ -7,7 +7,6 @@ import no.nav.dolly.config.ApplicationConfig;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.jpa.Testident;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.exceptions.DollyFunctionalException;
@@ -167,7 +166,7 @@ public class PersonServiceClient {
 
     private Flux<Map.Entry<String, Set<String>>> getIdentWithRelasjoner(DollyPerson dollyPerson, BestillingProgress progress) {
 
-        if (dollyPerson.getMaster() == Testident.Master.PDLF) {
+        if (dollyPerson.getMaster() == no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster.PDLF) {
 
             return getHendelseIder(dollyPerson.isOrdre(), progress)
                     .flatMapMany(hendelser -> Flux.fromIterable(hendelser.entrySet()));

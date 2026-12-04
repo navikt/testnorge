@@ -10,7 +10,7 @@ import no.nav.dolly.domain.resultset.arenaforvalter.ArenaBrukerUtenServicebehov;
 import no.nav.dolly.domain.resultset.arenaforvalter.ArenaNyBruker;
 import no.nav.dolly.domain.resultset.arenaforvalter.ArenaNyeBrukere;
 import no.nav.dolly.domain.resultset.arenaforvalter.ArenaNyeBrukereResponse;
-import no.nav.dolly.domain.resultset.arenaforvalter.Arenadata;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.Arenadata;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;

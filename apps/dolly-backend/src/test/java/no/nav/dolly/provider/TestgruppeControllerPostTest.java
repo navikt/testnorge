@@ -1,15 +1,15 @@
 package no.nav.dolly.provider;
 
-import no.nav.dolly.domain.resultset.RsDollyBestillingRequest;
-import no.nav.dolly.domain.resultset.aareg.RsAareg;
-import no.nav.dolly.domain.resultset.aareg.RsAnsettelsesPeriode;
-import no.nav.dolly.domain.resultset.aareg.RsArbeidsavtale;
-import no.nav.dolly.domain.resultset.aareg.RsOrganisasjon;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsOpprettEndreTestgruppe;
-import no.nav.dolly.domain.resultset.inntektsmeldingstub.AarsakTilInnsendingType;
-import no.nav.dolly.domain.resultset.inntektsmeldingstub.RsInntektsmelding;
-import no.nav.dolly.domain.resultset.inntektsmeldingstub.YtelseType;
-import no.nav.dolly.domain.resultset.pdldata.PdlPersondata;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAareg;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAnsettelsesPeriode;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsArbeidsavtale;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsOrganisasjon;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.AarsakTilInnsendingType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.RsInntektsmelding;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.YtelseType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.pdldata.PdlPersondata;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.Identtype;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

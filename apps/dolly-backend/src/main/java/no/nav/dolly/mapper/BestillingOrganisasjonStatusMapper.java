@@ -15,7 +15,7 @@ import static java.util.Collections.emptyList;
 import static java.util.Collections.singletonList;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
-import static no.nav.dolly.domain.resultset.SystemTyper.ORGANISASJON_FORVALTER;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.ORGANISASJON_FORVALTER;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class BestillingOrganisasjonStatusMapper {

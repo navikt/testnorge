@@ -6,7 +6,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import no.nav.dolly.domain.jpa.Testident.Master;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -137,7 +137,7 @@ public class BestillingProgress implements Serializable {
     private String henvendelseStatus;
 
     @Column("master")
-    private Master master;
+    private Identmaster master;
 
     @Transient
     @JsonIgnore
@@ -149,7 +149,7 @@ public class BestillingProgress implements Serializable {
 
     private String feil;
 
-    public BestillingProgress(Long bestillingId, String ident, Master master) {
+    public BestillingProgress(Long bestillingId, String ident, Identmaster master) {
         this.ident = ident;
         this.bestillingId = bestillingId;
         this.master = master;
@@ -157,12 +157,12 @@ public class BestillingProgress implements Serializable {
 
     @JsonIgnore
     public boolean isPdlf() {
-        return getMaster() == Master.PDLF;
+        return getMaster() == Identmaster.PDLF;
     }
 
     @JsonIgnore
     public boolean isPdl() {
-        return getMaster() == Master.PDL;
+            return getMaster() == Identmaster.PDL;
     }
 
     @JsonIgnore

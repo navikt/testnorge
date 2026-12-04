@@ -1,7 +1,7 @@
 package no.nav.dolly.bestilling.skjermingsregister;
 
 import lombok.experimental.UtilityClass;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

@@ -3,7 +3,7 @@ package no.nav.dolly.bestilling.aareg.util;
 import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import no.nav.dolly.domain.resultset.aareg.RsAareg.Identifikasjon;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAareg.Identifikasjon;
 import no.nav.testnav.libs.dto.aareg.v1.Arbeidsforhold;
 import no.nav.testnav.libs.dto.aareg.v1.Organisasjon;
 import no.nav.testnav.libs.dto.aareg.v1.Person;

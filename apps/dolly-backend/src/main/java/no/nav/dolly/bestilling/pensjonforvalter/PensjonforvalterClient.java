@@ -10,7 +10,7 @@ import no.nav.dolly.bestilling.pensjonforvalter.service.PensjonVedtakService;
 import no.nav.dolly.config.ApplicationConfig;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.resultset.IdentType;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.service.TransactionHelperService;
 import no.nav.dolly.util.IdentTypeUtil;

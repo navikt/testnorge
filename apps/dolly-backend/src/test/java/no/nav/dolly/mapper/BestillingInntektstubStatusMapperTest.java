@@ -1,7 +1,7 @@
 package no.nav.dolly.mapper;
 
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsStatusRapport;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
@@ -9,7 +9,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 
-import static no.nav.dolly.domain.resultset.SystemTyper.INNTK;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.INNTK;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class BestillingInntektstubStatusMapperTest {
