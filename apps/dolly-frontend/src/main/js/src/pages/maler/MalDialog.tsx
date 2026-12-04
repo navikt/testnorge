@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { DollyApi } from '@/service/Api'
 import {
 	REGEX_BACKEND_BESTILLINGER,
@@ -9,7 +9,12 @@ import {
 } from '@/utils/hooks/useMutate'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Button, Dialog, TextField } from '@navikt/ds-react'
-import { tenorOpprettPersonMal } from '@/service/services/templatesearch/TemplateSearch'
+import {
+	opprettSoekMal,
+	SoekMalFeil,
+	soekMalFeilmelding,
+} from '@/service/services/templatesearch/TemplateSearch'
+import { SoekMalType, SoekMalTyper } from '@/components/ui/soekMaler/soekMalTyper'
 
 export const malTyper = {
 	ORGANISASJON: 'ORGANISASJON',
@@ -17,6 +22,11 @@ export const malTyper = {
 	PERSON: 'PERSON',
 	DOLLYSOEK: 'DOLLYSOEK',
 	TENORSOEK: 'TENORSOEK',
+}
+
+const soekMalTypeForMalType: Record<string, SoekMalType> = {
+	[malTyper.TENORSOEK]: SoekMalTyper.TENOR,
+	[malTyper.DOLLYSOEK]: SoekMalTyper.DOLLY,
 }
 
 type MalDialogProps = {
@@ -30,10 +40,22 @@ type MalDialogProps = {
 export const MalDialog = ({ id, verdier, malType, open, setOpen }: MalDialogProps) => {
 	const [isLoading, setIsLoading] = useState(false)
 	const [nyttMalnavn, setMalnavn] = useState('')
+	const [feilmelding, setFeilmelding] = useState<string | null>(null)
 	const matchMutate = useMatchMutate()
 	const formMethods = useForm()
 
 	const inputRef = useRef<HTMLInputElement>(null)
+	const erSoekMal = malType in soekMalTypeForMalType
+	const aapningRef = useRef(0)
+
+	useEffect(() => {
+		if (open) {
+			aapningRef.current += 1
+			setMalnavn('')
+			setFeilmelding(null)
+			setIsLoading(false)
+		}
+	}, [open])
 
 	const lagreMal = () => {
 		setIsLoading(true)
@@ -57,11 +79,19 @@ export const MalDialog = ({ id, verdier, malType, open, setOpen }: MalDialogProp
 					.then(setOpen(false))
 				break
 			case malTyper.TENORSOEK:
-				tenorOpprettPersonMal(verdier, nyttMalnavn)
+			case malTyper.DOLLYSOEK: {
+				const aapning = aapningRef.current
+				const erSammeAapning = () => aapning === aapningRef.current
+				setFeilmelding(null)
+				opprettSoekMal(soekMalTypeForMalType[malType], verdier, nyttMalnavn)
 					?.then(() => matchMutate(REGEX_TEMPLATE_SEARCH_MALER))
-					.then(() => setIsLoading(false))
-					.then(() => setOpen(false))
+					.then(() => erSammeAapning() && setOpen(false))
+					.catch(
+						(error: SoekMalFeil) => erSammeAapning() && setFeilmelding(soekMalFeilmelding(error)),
+					)
+					.finally(() => erSammeAapning() && setIsLoading(false))
 				break
+			}
 			default:
 				setIsLoading(false)
 				setOpen(false)
@@ -81,8 +111,6 @@ export const MalDialog = ({ id, verdier, malType, open, setOpen }: MalDialogProp
 			topic = 'person'
 			break
 		case malTyper.TENORSOEK:
-			topic = 'søk'
-			break
 		case malTyper.DOLLYSOEK:
 			topic = 'søk'
 			break
@@ -101,6 +129,12 @@ export const MalDialog = ({ id, verdier, malType, open, setOpen }: MalDialogProp
 								label="Navn på mal"
 								onChange={(e) => setMalnavn(e.target.value)}
 								ref={inputRef}
+								error={feilmelding}
+								description={
+									erSoekMal
+										? 'Har du allerede en søkemal med samme navn, blir den erstattet.'
+										: undefined
+								}
 							/>
 						</form>
 					</FormProvider>

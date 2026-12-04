@@ -4,7 +4,7 @@ import { Button, Table } from '@navikt/ds-react'
 import { ResultatVisning } from '@/pages/dollySoek/ResultatVisning'
 import * as _ from 'lodash-es'
 import { TestComponentSelectors } from '#/mocks/Selectors'
-import { Form, FormProvider } from 'react-hook-form'
+import { Form, FormProvider, useWatch } from 'react-hook-form'
 import {
 	Buttons,
 	Header,
@@ -28,6 +28,9 @@ import { Familierelasjoner } from '@/pages/dollySoek/soekFormPartials/Familierel
 import { Identifikasjon } from '@/pages/dollySoek/soekFormPartials/Identifikasjon'
 import { Annet } from '@/pages/dollySoek/soekFormPartials/Annet'
 import { runningE2ETest } from '@/service/services/Request'
+import { SoekNyMalDialog } from '@/components/ui/soekMaler/SoekNyMalDialog'
+import { malTyper } from '@/pages/maler/MalDialog'
+import { tilDollySoekMal } from '@/pages/dollySoek/dollySoekMal'
 
 export const dollySoekLocalStorageKey = 'dollySoek'
 export const personPath = 'personRequest'
@@ -40,8 +43,6 @@ export const SoekForm = ({
 	handleChangeList,
 	setRequest,
 	formRequest,
-	lagreSoekRequest,
-	setLagreSoekRequest,
 }) => {
 	const [result, setResult] = useState(null)
 	const [soekPaagaar, setSoekPaagaar] = useState(false)
@@ -51,6 +52,7 @@ export const SoekForm = ({
 
 	const { watch, reset, control, getValues, setValue } = formMethods
 	const values = watch()
+	const malVerdier = tilDollySoekMal(useWatch({ control }))
 
 	useEffect(() => {
 		const localStorageRequest = localStorageValue ? JSON.parse(localStorageValue) : null
@@ -89,7 +91,6 @@ export const SoekForm = ({
 
 	const emptyCategory = (paths: string[]) => {
 		const requestClone = { ...values }
-		const lagreSoekRequestClone = { ...lagreSoekRequest }
 		const initialValues = getDollySoekInitialValues()
 		paths.forEach((path) => {
 			if (path === 'personRequest.alderFom') {
@@ -97,33 +98,23 @@ export const SoekForm = ({
 				reset()
 			}
 			_.set(requestClone, path, _.get(initialValues, path))
-			delete lagreSoekRequestClone[path]
 			if (path === 'personRequest.harSkjerming') {
 				_.set(
 					requestClone,
 					'registreRequest',
 					watch('registreRequest')?.filter((item: string) => item !== 'SKJERMING'),
 				)
-				_.set(
-					lagreSoekRequestClone,
-					'registreRequest',
-					lagreSoekRequestClone.registreRequest?.filter(
-						(item: string) => item.value !== 'SKJERMING',
-					),
-				)
 			}
 		})
 		const updatedRequest = { ...requestClone, side: 0, seed: null }
 		reset(updatedRequest)
 		setRequest(updatedRequest)
-		setLagreSoekRequest(lagreSoekRequestClone)
 	}
 
 	const emptySearch = () => {
 		const initialValues = getDollySoekInitialValues()
 		reset(initialValues)
 		setRequest(initialValues)
-		setLagreSoekRequest({})
 	}
 
 	const getNewResult = () => {
@@ -177,12 +168,7 @@ export const SoekForm = ({
 										</Table.ExpandableRow>
 										<Table.ExpandableRow
 											content={
-												<Personinformasjon
-													handleChange={handleChange}
-													setRequest={setRequest}
-													lagreSoekRequest={lagreSoekRequest}
-													setLagreSoekRequest={setLagreSoekRequest}
-												/>
+												<Personinformasjon handleChange={handleChange} setRequest={setRequest} />
 											}
 											data-testid={TestComponentSelectors.EXPANDABLE_PERSONINFORMASJON}
 											expandOnRowClick={runningE2ETest()}
@@ -264,6 +250,11 @@ export const SoekForm = ({
 									>
 										Tøm felter
 									</Button>
+									<SoekNyMalDialog
+										verdier={malVerdier}
+										malType={malTyper.DOLLYSOEK}
+										disabled={Object.keys(malVerdier).length === 0}
+									/>
 									{result && !soekPaagaar && (
 										<p style={{ marginRight: 0, marginLeft: 'auto' }}>
 											Viser {result?.personer?.length} av {result?.totalHits} treff

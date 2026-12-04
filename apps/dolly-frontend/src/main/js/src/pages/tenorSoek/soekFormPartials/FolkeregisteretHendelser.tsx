@@ -14,9 +14,7 @@ export const FolkeregisteretHendelser = ({ handleChange }: any) => {
 				options={createOptions(hendelseOptions?.data, true)}
 				size="large"
 				label="Har hatt hendelse"
-				onChange={(val: any) =>
-					handleChange(val?.value || null, 'hendelser.hendelse', `Har hatt hendelse: ${val?.label}`)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'hendelser.hendelse')}
 				isLoading={loadingHendelse}
 			/>
 			<FormSelect
@@ -24,13 +22,7 @@ export const FolkeregisteretHendelser = ({ handleChange }: any) => {
 				options={createOptions(hendelseOptions?.data, true)}
 				size="large"
 				label="Siste hendelse"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'hendelser.sisteHendelse',
-						`Siste hendelse: ${val?.label}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'hendelser.sisteHendelse')}
 				isLoading={loadingHendelse}
 			/>
 		</SoekKategori>

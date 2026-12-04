@@ -15,9 +15,7 @@ export const FolkeregisteretRelasjoner = ({ handleChange }: any) => {
 				name="relasjoner.relasjon"
 				options={createOptions(relasjonOptions?.data)}
 				label="Relasjon"
-				onChange={(val: any) =>
-					handleChange(val?.value || null, 'relasjoner.relasjon', `Relasjon: ${val?.label}`)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'relasjoner.relasjon')}
 				isLoading={loadingRelasjon}
 			/>
 			<div className="flexbox--flex-wrap">
@@ -27,11 +25,7 @@ export const FolkeregisteretRelasjoner = ({ handleChange }: any) => {
 					type="number"
 					// @ts-ignore
 					onBlur={(val: any) =>
-						handleChange(
-							val?.target?.value || null,
-							'relasjoner.antallBarn.fraOgMed',
-							`Antall barn f.o.m.: ${val?.target?.value}`,
-						)
+						handleChange(val?.target?.value || null, 'relasjoner.antallBarn.fraOgMed')
 					}
 					visHvisAvhuket={false}
 				/>
@@ -41,11 +35,7 @@ export const FolkeregisteretRelasjoner = ({ handleChange }: any) => {
 					type="number"
 					// @ts-ignore
 					onBlur={(val: any) =>
-						handleChange(
-							val?.target?.value || null,
-							'relasjoner.antallBarn.tilOgMed',
-							`Antall barn t.o.m.: ${val?.target?.value}`,
-						)
+						handleChange(val?.target?.value || null, 'relasjoner.antallBarn.tilOgMed')
 					}
 					visHvisAvhuket={false}
 				/>
@@ -57,11 +47,7 @@ export const FolkeregisteretRelasjoner = ({ handleChange }: any) => {
 					type="number"
 					// @ts-ignore
 					onBlur={(val: any) =>
-						handleChange(
-							val?.target?.value || null,
-							'relasjoner.relasjonMedFoedselsaar.fraOgMed',
-							`Relasjon med fødselsår f.o.m.: ${val?.target?.value}`,
-						)
+						handleChange(val?.target?.value || null, 'relasjoner.relasjonMedFoedselsaar.fraOgMed')
 					}
 					visHvisAvhuket={false}
 				/>
@@ -71,11 +57,7 @@ export const FolkeregisteretRelasjoner = ({ handleChange }: any) => {
 					type="number"
 					// @ts-ignore
 					onBlur={(val: any) =>
-						handleChange(
-							val?.target?.value || null,
-							'relasjoner.relasjonMedFoedselsaar.tilOgMed',
-							`Relasjon med fødselsår t.o.m.: ${val?.target?.value}`,
-						)
+						handleChange(val?.target?.value || null, 'relasjoner.relasjonMedFoedselsaar.tilOgMed')
 					}
 					visHvisAvhuket={false}
 				/>
@@ -85,22 +67,14 @@ export const FolkeregisteretRelasjoner = ({ handleChange }: any) => {
 					name="relasjoner.harForeldreAnsvar"
 					label="Har foreldreansvar"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'relasjoner.harForeldreAnsvar',
-							'Har foreldreansvar',
-						)
+						handleChange(val?.target?.checked || undefined, 'relasjoner.harForeldreAnsvar')
 					}
 				/>
 				<FormCheckbox
 					name="relasjoner.harDeltBosted"
 					label="Har delt bosted"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'relasjoner.harDeltBosted',
-							'Har delt bosted',
-						)
+						handleChange(val?.target?.checked || undefined, 'relasjoner.harDeltBosted')
 					}
 				/>
 				<FormCheckbox
@@ -110,7 +84,6 @@ export const FolkeregisteretRelasjoner = ({ handleChange }: any) => {
 						handleChange(
 							val?.target?.checked || undefined,
 							'relasjoner.harVergemaalEllerFremtidsfullmakt',
-							'Har vergemål eller fremtidsfullmakt',
 						)
 					}
 				/>
@@ -118,36 +91,28 @@ export const FolkeregisteretRelasjoner = ({ handleChange }: any) => {
 					name="relasjoner.borMedMor"
 					label="Bor med mor"
 					onChange={(val: any) =>
-						handleChange(val?.target?.checked || undefined, 'relasjoner.borMedMor', 'Bor med mor')
+						handleChange(val?.target?.checked || undefined, 'relasjoner.borMedMor')
 					}
 				/>
 				<FormCheckbox
 					name="relasjoner.borMedFar"
 					label="Bor med far"
 					onChange={(val: any) =>
-						handleChange(val?.target?.checked || undefined, 'relasjoner.borMedFar', 'Bor med far')
+						handleChange(val?.target?.checked || undefined, 'relasjoner.borMedFar')
 					}
 				/>
 				<FormCheckbox
 					name="relasjoner.borMedMedmor"
 					label="Bor med medmor"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'relasjoner.borMedMedmor',
-							'Bor med medmor',
-						)
+						handleChange(val?.target?.checked || undefined, 'relasjoner.borMedMedmor')
 					}
 				/>
 				<FormCheckbox
 					name="relasjoner.foreldreHarSammeAdresse"
 					label="Foreldre har samme adresse"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'relasjoner.foreldreHarSammeAdresse',
-							'Foreldre har samme adresse',
-						)
+						handleChange(val?.target?.checked || undefined, 'relasjoner.foreldreHarSammeAdresse')
 					}
 				/>
 			</div>

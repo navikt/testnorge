@@ -23,11 +23,7 @@ export const InntektAordningen = ({ handleChange, handleChangeList, getValue }: 
 				label="Periode f.o.m. dato"
 				// @ts-ignore
 				handleDateChange={(val: Date) => {
-					handleChange(
-						val ? val.toISOString().substring(0, 7) : '',
-						'inntekt.periode.fraOgMed',
-						`Inntekt periode f.o.m.: ${val?.toISOString().substring(0, 7)}`,
-					)
+					handleChange(val ? val.toISOString().substring(0, 7) : '', 'inntekt.periode.fraOgMed')
 				}}
 				date={getValue('inntekt.periode.fraOgMed')}
 			/>
@@ -36,11 +32,7 @@ export const InntektAordningen = ({ handleChange, handleChangeList, getValue }: 
 				label="Periode t.o.m. dato"
 				// @ts-ignore
 				handleDateChange={(val: Date) => {
-					handleChange(
-						val ? val.toISOString().substring(0, 7) : '',
-						'inntekt.periode.tilOgMed',
-						`Inntekt periode t.o.m.: ${val?.toISOString().substring(0, 7)}`,
-					)
+					handleChange(val ? val.toISOString().substring(0, 7) : '', 'inntekt.periode.tilOgMed')
 				}}
 				date={getValue('inntekt.periode.tilOgMed')}
 			/>
@@ -49,11 +41,7 @@ export const InntektAordningen = ({ handleChange, handleChangeList, getValue }: 
 				label="Opplysningspliktig org.nr."
 				// @ts-ignore
 				onBlur={(val: any) =>
-					handleChange(
-						val?.target?.value || null,
-						'inntekt.opplysningspliktig',
-						`Inntekt opplysningspliktig org.nr.: ${val?.target?.value}`,
-					)
+					handleChange(val?.target?.value || null, 'inntekt.opplysningspliktig')
 				}
 				visHvisAvhuket={false}
 			/>
@@ -65,11 +53,7 @@ export const InntektAordningen = ({ handleChange, handleChangeList, getValue }: 
 					size="grow"
 					label="Inntektstyper"
 					onChange={(val: SyntheticEvent) =>
-						handleChangeList(
-							val?.map((item: any) => item.value) || null,
-							'inntekt.inntektstyper',
-							'Inntektstype',
-						)
+						handleChangeList(val?.map((item: any) => item.value) || null, 'inntekt.inntektstyper')
 					}
 					isLoading={loadingInntektstype}
 				/>
@@ -80,11 +64,7 @@ export const InntektAordningen = ({ handleChange, handleChangeList, getValue }: 
 					size="grow"
 					label="Forskuddstrekk"
 					onChange={(val: SyntheticEvent) =>
-						handleChangeList(
-							val?.map((item: any) => item.value) || null,
-							'inntekt.forskuddstrekk',
-							'Inntekt forskuddstrekk',
-						)
+						handleChangeList(val?.map((item: any) => item.value) || null, 'inntekt.forskuddstrekk')
 					}
 					isLoading={loadingForskuddstrekk}
 				/>
@@ -94,13 +74,7 @@ export const InntektAordningen = ({ handleChange, handleChangeList, getValue }: 
 				options={createOptions(beskrivelseOptions?.data)}
 				size="xlarge"
 				label="Beskrivelse"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'inntekt.beskrivelse',
-						`Inntekt beskrivelse: ${val?.label}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'inntekt.beskrivelse')}
 				isLoading={loadingBeskrivelse}
 			/>
 			<FormSelect
@@ -108,13 +82,7 @@ export const InntektAordningen = ({ handleChange, handleChangeList, getValue }: 
 				options={Options('boolean')}
 				size="small"
 				label="Har historikk"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value,
-						'inntekt.harHistorikk',
-						`Inntekt har historikk: ${oversettBoolean(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value, 'inntekt.harHistorikk')}
 			/>
 		</SoekKategori>
 	)

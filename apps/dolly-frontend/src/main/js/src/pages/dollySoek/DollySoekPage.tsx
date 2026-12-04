@@ -2,33 +2,16 @@ import Title from '../../components/title'
 import { Hjelpetekst } from '@/components/hjelpetekst/Hjelpetekst'
 import { bottom } from '@popperjs/core'
 import { dollySoekLocalStorageKey, SoekForm } from '@/pages/dollySoek/SoekForm'
-import { SisteSoek, soekType } from '@/components/ui/soekForm/SisteSoek'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import * as _ from 'lodash-es'
 import { getDollySoekInitialValues } from '@/pages/dollySoek/dollySoekInitialValues'
 import { dollySoekSideStoerrelseLocalStorageKey } from '@/utils/constants/localStorage'
-import { DollyApi } from '@/service/Api'
-import { getLabel } from '@/components/ui/soekForm/utils'
+import { SoekMalVelger } from '@/components/ui/soekMaler/SoekMalVelger'
+import { SoekMalTyper } from '@/components/ui/soekMaler/soekMalTyper'
+import { fraDollySoekMal } from '@/pages/dollySoek/dollySoekMal'
 
 export default () => {
-	const [lagreSoekRequest, setLagreSoekRequest] = useState({})
-	const lagreSoekRequestRef = useRef(lagreSoekRequest)
-
-	useEffect(() => {
-		lagreSoekRequestRef.current = lagreSoekRequest
-	}, [lagreSoekRequest])
-
-	useEffect(() => {
-		return () => {
-			if (Object.keys(lagreSoekRequestRef.current).length > 0) {
-				DollyApi.lagreSoek(lagreSoekRequestRef.current, soekType.dolly)
-					.then((response) => console.log(response))
-					.catch((error) => console.error(error))
-			}
-		}
-	}, [])
-
 	const localStorageValue = localStorage.getItem(dollySoekLocalStorageKey)
 	const storedPageSize = localStorage.getItem(dollySoekSideStoerrelseLocalStorageKey)
 	const parsedStoredValue = localStorageValue ? JSON.parse(localStorageValue) : null
@@ -56,50 +39,24 @@ export default () => {
 	const { watch, reset } = formMethods
 	const values = watch()
 
-	const handleChange = (value: any, path: string, label: string) => {
+	const handleChange = (value: any, path: string) => {
 		const updatedRequest = { ...values, side: 0, seed: null }
 		_.set(updatedRequest, path, value)
 		reset(updatedRequest)
 		setRequest(updatedRequest)
-		if (value) {
-			setLagreSoekRequest({
-				...lagreSoekRequest,
-				[path]: {
-					path: path,
-					value: value,
-					label: label,
-				},
-			})
-		} else {
-			setLagreSoekRequest({
-				...lagreSoekRequest,
-				[path]: undefined,
-			})
-		}
 	}
 
-	const handleChangeList = (value: any, path: string, label: string) => {
+	const handleChangeList = (value: any, path: string) => {
 		const list = value?.map((item: any) => item.value ?? item)
 		const updatedRequest = { ...values, [path]: list, side: 0, seed: null }
 		reset(updatedRequest)
 		setRequest(updatedRequest)
+	}
 
-		if (value?.length > 0) {
-			const request = value.map((i) => ({
-				path: path,
-				value: i.value ?? i,
-				label: getLabel(i.value ?? i, lagreSoekRequest, path, label),
-			}))
-			setLagreSoekRequest({
-				...lagreSoekRequest,
-				[path]: request,
-			})
-		} else {
-			setLagreSoekRequest({
-				...lagreSoekRequest,
-				[path]: [],
-			})
-		}
+	const velgSoekMal = (soekKriterier: Record<string, unknown>) => {
+		const request = fraDollySoekMal(soekKriterier ?? {}, values.antall)
+		reset(request)
+		setRequest(request)
 	}
 
 	return (
@@ -111,12 +68,7 @@ export default () => {
 					eksisterende personer til nye formål.
 				</Hjelpetekst>
 			</div>
-			<SisteSoek
-				type={soekType.dolly}
-				formValues={formMethods.watch()}
-				handleChange={handleChange}
-				handleChangeList={handleChangeList}
-			/>
+			<SoekMalVelger soekType={SoekMalTyper.DOLLY} velgMal={velgSoekMal} />
 			<SoekForm
 				formMethods={formMethods}
 				localStorageValue={localStorageValue}
@@ -124,8 +76,6 @@ export default () => {
 				handleChangeList={handleChangeList}
 				setRequest={setRequest}
 				formRequest={formRequest}
-				lagreSoekRequest={lagreSoekRequest}
-				setLagreSoekRequest={setLagreSoekRequest}
 			/>
 		</div>
 	)

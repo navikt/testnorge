@@ -10,18 +10,14 @@ export const Annet = ({ handleChange }: any) => {
 				name={`${personPath}.harKontaktinformasjonForDoedsbo`}
 				label="Har kontaktinformasjon for dødsbo"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						val.target.checked,
-						`${personPath}.harKontaktinformasjonForDoedsbo`,
-						'Har kontaktinformasjon for dødsbo',
-					)
+					handleChange(val.target.checked, `${personPath}.harKontaktinformasjonForDoedsbo`)
 				}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harOpphold`}
 				label="Har opphold"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${personPath}.harOpphold`, 'Har opphold')
+					handleChange(val.target.checked, `${personPath}.harOpphold`)
 				}
 			/>
 		</SoekKategori>

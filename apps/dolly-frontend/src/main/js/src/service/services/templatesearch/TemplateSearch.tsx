@@ -1,20 +1,40 @@
+import api from '@/api'
 import Request from '@/service/services/Request'
+import { SoekMalType, templateSearchMalerUrl } from '@/components/ui/soekMaler/soekMalTyper'
 
-const tenorSearchUrl = '/testnav-template-search-service/api/v1/tenor'
+export type SoekMalFeil = Error & { status?: number }
 
-export const tenorOpprettPersonMal = (verdier: any, malNavn: string) => {
+const sendSoekMal = (url: string, method: 'POST' | 'PATCH', body: object) =>
+	api.fetchJson(url, { method, retry: false }, body).then((data: any) => {
+		if (data?.status >= 400) {
+			throw Object.assign(new Error(data.message), { status: data.status })
+		}
+		return data
+	})
+
+export const soekMalFeilmelding = (error: SoekMalFeil) => {
+	if (error?.status === 409) {
+		return 'Du har allerede en mal med dette navnet.'
+	}
+	if (error?.status === 400 && error.message) {
+		return error.message
+	}
+	return 'Malen kunne ikke lagres. Prøv igjen senere.'
+}
+
+export const opprettSoekMal = (soekType: SoekMalType, verdier: any, malNavn: string) => {
 	if (!malNavn) {
 		return null
 	}
-	return Request.post(`${tenorSearchUrl}/maler/personer`, {
+	return sendSoekMal(templateSearchMalerUrl(soekType), 'POST', {
 		malNavn: malNavn,
 		soekKriterier: verdier,
 	})
 }
 
-export const tenorSlettPersonMal = async (id: number) => {
+export const slettSoekMal = async (soekType: SoekMalType, id: number) => {
 	try {
-		const response = await Request.delete(`${tenorSearchUrl}/maler/personer/${id}`)
+		const response = await Request.delete(`${templateSearchMalerUrl(soekType)}/${id}`)
 		if (!response.ok) {
 			throw new Error(response.statusText)
 		}
@@ -25,6 +45,5 @@ export const tenorSlettPersonMal = async (id: number) => {
 	}
 }
 
-export const tenorEndrePersonMal = (id: number, malNavn: string) => {
-	return Request.patch(`${tenorSearchUrl}/maler/personer/${id}`, { malNavn: malNavn })
-}
+export const endreSoekMal = (soekType: SoekMalType, id: number, malNavn: string) =>
+	sendSoekMal(`${templateSearchMalerUrl(soekType)}/${id}`, 'PATCH', { malNavn: malNavn })
