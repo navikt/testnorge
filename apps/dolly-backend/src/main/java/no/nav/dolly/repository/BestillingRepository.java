@@ -18,6 +18,7 @@ import org.springframework.stereotype.Repository;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
@@ -184,6 +185,19 @@ public interface BestillingRepository extends ReactiveSortingRepository<Bestilli
             where b.ferdig = false
             """)
     Mono<Integer> stopAllUnfinished();
+
+    @Query("""
+            select count(*) from bestilling b
+            where b.ferdig = false
+            """)
+    Mono<Long> countUnfinished();
+
+    @Query("""
+            select count(*) from bestilling b
+            where b.ferdig = false
+            and b.sist_oppdatert < :sistOppdatertFoer
+            """)
+    Mono<Long> countUnfinishedNotUpdatedSince(@Param("sistOppdatertFoer") LocalDateTime sistOppdatertFoer);
 
     Flux<Bestilling> findByIdIn(List<Long> id);
 
