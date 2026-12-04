@@ -6,7 +6,6 @@ import lombok.val;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.organisasjonforvalter.consumer.AdresseServiceConsumer;
 import no.nav.organisasjonforvalter.consumer.GenererNavnServiceConsumer;
-import no.nav.organisasjonforvalter.consumer.OrganisasjonOrgnummerServiceConsumer;
 import no.nav.organisasjonforvalter.dto.requests.BestillingRequest;
 import no.nav.organisasjonforvalter.dto.requests.BestillingRequest.AdresseRequest;
 import no.nav.organisasjonforvalter.dto.requests.BestillingRequest.AdresseType;
@@ -34,7 +33,7 @@ public class BestillingService {
 
     private final AdresseServiceConsumer adresseServiceConsumer;
     private final GenererNavnServiceConsumer genererNavnServiceConsumer;
-    private final OrganisasjonOrgnummerServiceConsumer organisasjonOrgnummerServiceConsumer;
+    private final LedigOrgnummerService ledigOrgnummerService;
     private final OrganisasjonRepository organisasjonRepository;
     private final MapperFacade mapperFacade;
 
@@ -55,7 +54,7 @@ public class BestillingService {
         setAdresse(orgRequest.getAdresser());
 
         Organisasjon organisasjon = mapperFacade.map(orgRequest, Organisasjon.class);
-        organisasjon.setOrganisasjonsnummer(organisasjonOrgnummerServiceConsumer.getOrgnummer());
+        organisasjon.setOrganisasjonsnummer(ledigOrgnummerService.hentLedigOrgnummer());
         organisasjon.setOrganisasjonsnavn(genererNavnServiceConsumer.getOrgName());
         organisasjon.setUnderenheter(mapperFacade.mapAsList(organisasjon.getUnderenheter(), Organisasjon.class));
         organisasjon.setParent(parent);
