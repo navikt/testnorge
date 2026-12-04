@@ -1,15 +1,12 @@
 package no.nav.dolly.service;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.bestilling.pdldata.PdlDataConsumer;
 import no.nav.dolly.bestilling.personservice.PersonServiceConsumer;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
 import no.nav.dolly.domain.jpa.Bruker;
-import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testident.RsWhereAmI;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.repository.BestillingRepository;
@@ -17,6 +14,8 @@ import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.navigering.RsWhereAmI;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.ForeldreansvarDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.FullPersonDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.FullmaktDTO;
@@ -37,7 +36,6 @@ import static java.util.Objects.nonNull;
 import static no.nav.dolly.util.IdentTypeUtil.isTenorIdent;
 
 @Service
-@Slf4j
 @RequiredArgsConstructor
 public class NavigasjonService {
 

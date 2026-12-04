@@ -9,7 +9,7 @@ import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUpdateRequest;
 import no.nav.dolly.domain.resultset.RsIdentBeskrivelse;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import no.nav.dolly.domain.resultset.entity.bestilling.RsOrdreStatus;
-import no.nav.dolly.domain.resultset.entity.testident.RsWhereAmI;
+import no.nav.testnav.libs.dto.dollybackend.v1.navigering.RsWhereAmI;
 import no.nav.dolly.domain.testperson.IdentAttributesResponse;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.IdentService;

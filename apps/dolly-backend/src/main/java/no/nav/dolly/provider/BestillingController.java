@@ -6,7 +6,7 @@ import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.bestilling.service.GjenopprettBestillingService;
 import no.nav.dolly.domain.projection.BestillingFragment;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
-import no.nav.dolly.domain.resultset.entity.testident.RsWhereAmI;
+import no.nav.testnav.libs.dto.dollybackend.v1.navigering.RsWhereAmI;
 import no.nav.dolly.service.BestillingEventPublisher;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.NavigasjonService;
