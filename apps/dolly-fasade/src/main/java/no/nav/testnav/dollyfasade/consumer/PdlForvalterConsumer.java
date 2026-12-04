@@ -2,6 +2,8 @@ package no.nav.testnav.dollyfasade.consumer;
 
 import no.nav.testnav.dollyfasade.config.Consumers;
 import no.nav.testnav.dollyfasade.consumer.command.pdlforvalter.GetIdentEksistensCommand;
+import no.nav.testnav.dollyfasade.consumer.command.pdlforvalter.GetPersonFragmentCommand;
+import no.nav.testnav.libs.dto.dollysearchservice.v1.IdentdataDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.AvailibilityResponseDTO;
 import no.nav.testnav.libs.reactivesecurity.exchange.TokenExchange;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;
@@ -41,5 +43,20 @@ public class PdlForvalterConsumer {
         return tokenService.exchange(serverProperties)
                 .flatMapMany(token -> new GetIdentEksistensCommand(webClient, identer, token.getTokenValue())
                         .call());
+    }
+
+    public Flux<IdentdataDTO> getPersonFragment(String fragment, Integer sidenummer, Integer sidestorrelse) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMapMany(token -> new GetPersonFragmentCommand(webClient, fragment, sidenummer, sidestorrelse, token.getTokenValue())
+                        .call())
+                .map(ident -> IdentdataDTO.builder()
+                        .ident(ident.getIdent())
+                        .navn(IdentdataDTO.NavnDTO.builder()
+                                .fornavn(ident.getFornavn())
+                                .mellomnavn(ident.getMellomnavn())
+                                .etternavn(ident.getEtternavn())
+                                .build())
+                        .build());
     }
 }

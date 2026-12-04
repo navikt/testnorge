@@ -11,6 +11,9 @@ spring:
       - Følge bestillingsstatus og slette bestillinger
       - Administrere testgrupper
       - Søke etter testpersoner i Dolly og Tenor
+      - Finne gruppen og sidetallet til en testperson
+      - Søke etter Dolly- og Test-Norge-personer med deler av ident eller navn
+      - Finne testgrupper og bestillinger med fragmentsøk
       - Hente personopplysninger fra PDL
       - Slette personer i Dolly
       - Validere testidenter og sjekke om de er tilgjengelige for oppretting

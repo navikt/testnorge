@@ -5,10 +5,13 @@ import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeleteBestilling
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeletePersonCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeleteTestgruppeCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetAllTestgrupperCommand;
+import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetBestillingByFragmentCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetBestillingStatusCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetCurrentBrukerCommand;
+import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetGruppeByFragmentCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetMalBestillingOversiktCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetMalBestillingerBrukerIdCommand;
+import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetNavigerTilPersonCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetPaginertTestgruppeCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostBestillingFraKriterierCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostBestillingFraIdenterCommand;
@@ -25,14 +28,17 @@ import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingLeggTilPaaGruppe
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUpdateRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.BestillingFragment;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsMalBestilling;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsMalBestillingSimple;
 import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBruker;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.GruppeFragment;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppePage;
+import no.nav.testnav.libs.dto.dollybackend.v1.navigering.RsWhereAmI;
 import no.nav.testnav.libs.reactivesecurity.exchange.TokenExchange;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;
 import org.springframework.stereotype.Service;
@@ -195,6 +201,27 @@ public class DollyBackendConsumer {
 
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new GetMalBestillingOversiktCommand(webClient, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<RsWhereAmI> navigerTilIdent(String ident, Integer pageSize) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new GetNavigerTilPersonCommand(webClient, ident, pageSize, token.getTokenValue())
+                        .call());
+    }
+
+    public Flux<GruppeFragment> getGruppeByFragment(String fragment) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMapMany(token -> new GetGruppeByFragmentCommand(webClient, fragment, token.getTokenValue())
+                        .call());
+    }
+
+    public Flux<BestillingFragment> getBestillingByFragment(String fragment) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMapMany(token -> new GetBestillingByFragmentCommand(webClient, fragment, token.getTokenValue())
                         .call());
     }
 }

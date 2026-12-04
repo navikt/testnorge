@@ -1,9 +1,11 @@
 package no.nav.testnav.dollyfasade.consumer;
 
 import no.nav.testnav.dollyfasade.config.Consumers;
+import no.nav.testnav.dollyfasade.consumer.command.dollysearchservice.GetTestnorgeIdenterCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollysearchservice.GetTyperCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollysearchservice.PostSearchCommand;
 import no.nav.testnav.libs.dto.dollysearchservice.v1.ElasticTyper;
+import no.nav.testnav.libs.dto.dollysearchservice.v1.IdentdataDTO;
 import no.nav.testnav.libs.dto.dollysearchservice.v1.Kategori;
 import no.nav.testnav.libs.dto.dollysearchservice.v1.SearchRequest;
 import no.nav.testnav.libs.dto.dollysearchservice.v1.SearchResponse;
@@ -46,5 +48,11 @@ public class DollySearchConsumer {
 
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new PostSearchCommand(webClient, registreRequest, request, token.getTokenValue()).call());
+    }
+
+    public Flux<IdentdataDTO> getTestnorgeIdenterFragment(String fragment, Integer sidenummer, Integer sidestorrelse) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMapMany(token -> new GetTestnorgeIdenterCommand(webClient, fragment, sidenummer, sidestorrelse, token.getTokenValue()).call());
     }
 }
