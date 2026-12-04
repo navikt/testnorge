@@ -1,4 +1,4 @@
-package no.nav.dolly.domain.resultset.entity.bestilling;
+package no.nav.testnav.libs.dto.dollybackend.v1.bestilling;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

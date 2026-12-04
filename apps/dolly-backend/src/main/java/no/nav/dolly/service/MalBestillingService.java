@@ -8,13 +8,12 @@ import no.nav.dolly.consumer.brukerservice.dto.BrukereDTO;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingMal;
 import no.nav.dolly.domain.projection.MalBestillingFragment;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
-import no.nav.dolly.domain.resultset.entity.bestilling.RsMalBestilling;
-import no.nav.dolly.domain.resultset.entity.bestilling.RsMalBestillingSimple;
-import no.nav.dolly.domain.resultset.entity.bestilling.RsMalBestillingSimple.MalBruker;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BestillingMalRepository;
 import no.nav.dolly.repository.BestillingRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsMalBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsMalBestillingSimple;
 import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBrukerUtenFavoritter;
 import org.apache.commons.lang3.StringUtils;
@@ -214,11 +213,11 @@ public class MalBestillingService {
                                 .collectList()
                                 .flatMap(bestillingMalFragments -> Mono.just(RsMalBestillingSimple.builder()
                                         .brukereMedMaler(Stream.of(List.of(
-                                                                MalBruker.builder()
+                                                                RsMalBestillingSimple.MalBruker.builder()
                                                                         .brukernavn(ALLE)
                                                                         .brukerId(ALLE)
                                                                         .build(),
-                                                                MalBruker.builder()
+                                                                RsMalBestillingSimple.MalBruker.builder()
                                                                         .brukernavn(ANONYM)
                                                                         .brukerId(ANONYM)
                                                                         .build()),
@@ -240,10 +239,10 @@ public class MalBestillingService {
                 });
     }
 
-    private static List<MalBruker> mapFragment(List<MalBestillingFragment> malBestillingFragment) {
+    private static List<RsMalBestillingSimple.MalBruker> mapFragment(List<MalBestillingFragment> malBestillingFragment) {
 
         return malBestillingFragment.stream()
-                .map(malBruker -> MalBruker.builder()
+                .map(malBruker -> RsMalBestillingSimple.MalBruker.builder()
                         .brukernavn(malBruker.getBrukernavn())
                         .brukerId(malBruker.getBrukerid())
                         .build())
