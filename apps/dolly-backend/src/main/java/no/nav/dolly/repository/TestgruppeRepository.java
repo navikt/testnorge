@@ -1,7 +1,7 @@
 package no.nav.dolly.repository;
 
 import no.nav.dolly.domain.jpa.Testgruppe;
-import no.nav.dolly.domain.projection.GruppeFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.GruppeFragment;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.r2dbc.repository.Modifying;
 import org.springframework.data.r2dbc.repository.Query;

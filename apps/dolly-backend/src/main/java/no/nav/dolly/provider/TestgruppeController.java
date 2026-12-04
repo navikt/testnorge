@@ -1,7 +1,6 @@
 package no.nav.dolly.provider;
 
 import io.swagger.v3.oas.annotations.Operation;
-import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.bestilling.service.GjenopprettGruppeService;
 import no.nav.dolly.bestilling.service.ImportAvPersonerFraPdlService;
@@ -9,22 +8,22 @@ import no.nav.dolly.bestilling.service.LeggTilPaaGruppeService;
 import no.nav.dolly.bestilling.service.OpprettPersonerByKriterierService;
 import no.nav.dolly.bestilling.service.OpprettPersonerFraIdenterMedKriterierService;
 import no.nav.dolly.domain.jpa.Testgruppe;
-import no.nav.dolly.domain.projection.GruppeFragment;
+import no.nav.dolly.domain.resultset.entity.testgruppe.RsIdentMaster;
+import no.nav.dolly.domain.resultset.entity.testgruppe.RsLockTestgruppe;
+import no.nav.dolly.mapper.MappingContextUtils;
+import no.nav.dolly.service.BestillingService;
+import no.nav.dolly.service.SplittGruppeService;
+import no.nav.dolly.service.TestgruppeService;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingFraIdenterRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingLeggTilPaaGruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsIdentMaster;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsLockTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.GruppeFragment;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppePage;
-import no.nav.dolly.mapper.MappingContextUtils;
-import no.nav.dolly.service.BestillingService;
-import no.nav.dolly.service.SplittGruppeService;
-import no.nav.dolly.service.TestgruppeService;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
@@ -50,9 +49,8 @@ import java.util.Set;
 import static no.nav.dolly.config.CachingConfig.CACHE_BESTILLING;
 import static no.nav.dolly.config.CachingConfig.CACHE_GRUPPE;
 
-@Slf4j
 @RestController
-@RequestMapping(value = "api/v1/gruppe")
+@RequestMapping(value = "/api/v1/gruppe")
 public class TestgruppeController extends AbstractJwtClaimsExtractor {
 
     private final BestillingService bestillingService;

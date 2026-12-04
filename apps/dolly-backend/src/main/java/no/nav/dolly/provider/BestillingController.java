@@ -4,7 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.bestilling.service.GjenopprettBestillingService;
-import no.nav.dolly.domain.projection.BestillingFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.BestillingFragment;
 import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import no.nav.testnav.libs.dto.dollybackend.v1.navigering.RsWhereAmI;
 import no.nav.dolly.service.BestillingEventPublisher;

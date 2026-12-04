@@ -8,7 +8,7 @@ import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.domain.jpa.BrukerFavoritter;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.projection.GruppeFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.GruppeFragment;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
 import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.dolly.exceptions.NotFoundException;

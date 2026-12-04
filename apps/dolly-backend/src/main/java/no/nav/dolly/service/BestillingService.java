@@ -10,7 +10,7 @@ import no.nav.dolly.domain.jpa.BestillingKontroll;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.jpa.Dokument;
 import no.nav.dolly.domain.jpa.Dokument.DokumentType;
-import no.nav.dolly.domain.projection.BestillingFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.BestillingFragment;
 import no.nav.dolly.domain.projection.GruppeBestillingIdent;
 import no.nav.dolly.domain.resultset.BestilteKriterier;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestilling;
