@@ -7,6 +7,7 @@ import no.nav.dolly.consumer.teamkatalog.TeamkatalogConsumer;
 import no.nav.dolly.consumer.teamkatalog.dto.TeamkatalogDTO;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.Bruker;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -87,7 +88,7 @@ class BestillingMetricsTest {
                 .teamNavn(List.of("Team Dolly", "Team PDL"))
                 .build()));
 
-        konverter(nyBestilling(bruker(Bruker.Brukertype.AZURE, EPOST)));
+        konverter(nyBestilling(bruker(BrukerType.AZURE, EPOST)));
 
         assertThat(teller("Team Dolly")).isEqualTo(1.0);
         assertThat(teller("Team PDL")).isEqualTo(1.0);
@@ -100,7 +101,7 @@ class BestillingMetricsTest {
                 .email(EPOST)
                 .build()));
 
-        konverter(nyBestilling(bruker(Bruker.Brukertype.AZURE, EPOST)));
+        konverter(nyBestilling(bruker(BrukerType.AZURE, EPOST)));
 
         assertThat(teller(BestillingMetrics.INGEN_TEAM)).isEqualTo(1.0);
     }
@@ -113,7 +114,7 @@ class BestillingMetricsTest {
                 .feilmelding("Utilgjengelig")
                 .build()));
 
-        konverter(nyBestilling(bruker(Bruker.Brukertype.AZURE, EPOST)));
+        konverter(nyBestilling(bruker(BrukerType.AZURE, EPOST)));
 
         assertThat(teller(BestillingMetrics.UKJENT_TEAM)).isEqualTo(1.0);
     }
@@ -121,12 +122,12 @@ class BestillingMetricsTest {
     @Test
     void shouldNotCountExistingBestillingOrNonAzureUser() {
 
-        var eksisterende = nyBestilling(bruker(Bruker.Brukertype.AZURE, EPOST));
+        var eksisterende = nyBestilling(bruker(BrukerType.AZURE, EPOST));
         eksisterende.setId(1L);
 
         konverter(eksisterende);
-        konverter(nyBestilling(bruker(Bruker.Brukertype.TEAM, null)));
-        konverter(nyBestilling(bruker(Bruker.Brukertype.BANKID, EPOST)));
+        konverter(nyBestilling(bruker(BrukerType.TEAM, null)));
+        konverter(nyBestilling(bruker(BrukerType.BANKID, EPOST)));
         konverter(nyBestilling(null));
 
         verifyNoInteractions(teamkatalogConsumer);
@@ -172,7 +173,7 @@ class BestillingMetricsTest {
                 .build();
     }
 
-    private static Bruker bruker(Bruker.Brukertype brukertype, String epost) {
+    private static Bruker bruker(BrukerType brukertype, String epost) {
 
         return Bruker.builder()
                 .brukertype(brukertype)

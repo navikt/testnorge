@@ -9,6 +9,7 @@ import no.nav.dolly.consumer.teamkatalog.TeamkatalogConsumer;
 import no.nav.dolly.consumer.teamkatalog.dto.TeamkatalogDTO;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.Bruker;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.reactivestreams.Publisher;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
@@ -85,7 +86,7 @@ public class BestillingMetrics implements BeforeConvertCallback<Bestilling>, Aft
 
     private void tellPerTeam(Bruker bruker) {
 
-        if (isNull(bruker) || bruker.getBrukertype() != Bruker.Brukertype.AZURE || isBlank(bruker.getEpost())) {
+        if (isNull(bruker) || bruker.getBrukertype() != BrukerType.AZURE || isBlank(bruker.getEpost())) {
             return;
         }
         teamkatalogConsumer.getTeamForEpost(List.of(bruker.getEpost()))
