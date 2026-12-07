@@ -8,7 +8,7 @@ import no.nav.organisasjonforvalter.consumer.OrganisasjonServiceConsumer;
 import no.nav.testnav.libs.dto.organisasjon.v1.OrganisasjonDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Map;
@@ -37,7 +37,7 @@ public class LedigOrgnummerService {
         for (var forsoek = 1; forsoek <= MAKS_FORSOEK; forsoek++) {
             var orgnummer = organisasjonOrgnummerServiceConsumer.getOrgnummer();
             if (isBlank(orgnummer)) {
-                throw new HttpClientErrorException(HttpStatus.INTERNAL_SERVER_ERROR,
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
                         "Fikk ikke orgnummer fra testnav-orgnummer-service");
             }
             if (isLedig(orgnummer, miljoer)) {
@@ -45,7 +45,7 @@ public class LedigOrgnummerService {
             }
         }
 
-        throw new HttpClientErrorException(HttpStatus.CONFLICT,
+        throw new ResponseStatusException(HttpStatus.CONFLICT,
                 "Fant ikke ledig orgnummer etter %d forsøk, alle fantes allerede i ereg".formatted(MAKS_FORSOEK));
     }
 
@@ -68,9 +68,10 @@ public class LedigOrgnummerService {
                 .filter(iMiljoe -> {
                     var organisasjon = iMiljoe.getValue();
                     if (nonNull(organisasjon) && isNotBlank(organisasjon.getError())) {
-                        log.warn("Klarte ikke å sjekke orgnummer {} i miljø {}, antar at det er ledig: {}",
+                        log.warn("Klarte ikke å sjekke orgnummer {} i miljø {}: {}",
                                 orgnummer, iMiljoe.getKey(), organisasjon.getError());
-                        return false;
+                        throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                                "Kan ikke bekrefte at orgnummer %s er ledig i miljø %s".formatted(orgnummer, iMiljoe.getKey()));
                     }
                     return nonNull(organisasjon) && isNotBlank(organisasjon.getOrgnummer());
                 })

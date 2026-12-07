@@ -11,7 +11,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -67,12 +67,23 @@ class LedigOrgnummerServiceTest {
     }
 
     @Test
-    void shouldTreatOrgnummerAsLedigWhenOppslagFails() {
+    void shouldThrowServiceUnavailableWhenOppslagFails() {
         when(organisasjonOrgnummerServiceConsumer.getOrgnummer()).thenReturn("111111111");
         when(organisasjonServiceConsumer.getStatus(Set.of("111111111"), MILJOER))
                 .thenReturn(Flux.just(Map.of("q1", OrganisasjonDTO.builder().error("503 Service Unavailable").build())));
 
-        assertThat(ledigOrgnummerService.hentLedigOrgnummer()).isEqualTo("111111111");
+        assertThatThrownBy(ledigOrgnummerService::hentLedigOrgnummer)
+                .isInstanceOfSatisfying(ResponseStatusException.class,
+                        exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE));
+    }
+
+    @Test
+    void shouldThrowInternalServerErrorWhenOrgnummerServiceReturnsNothing() {
+        when(organisasjonOrgnummerServiceConsumer.getOrgnummer()).thenReturn(null);
+
+        assertThatThrownBy(ledigOrgnummerService::hentLedigOrgnummer)
+                .isInstanceOfSatisfying(ResponseStatusException.class,
+                        exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR));
     }
 
     @Test
@@ -82,7 +93,7 @@ class LedigOrgnummerServiceTest {
                 .thenReturn(Flux.just(Map.of("q2", funnet("111111111"))));
 
         assertThatThrownBy(ledigOrgnummerService::hentLedigOrgnummer)
-                .isInstanceOfSatisfying(HttpClientErrorException.class,
+                .isInstanceOfSatisfying(ResponseStatusException.class,
                         exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.CONFLICT));
         verify(organisasjonOrgnummerServiceConsumer, times(5)).getOrgnummer();
     }
