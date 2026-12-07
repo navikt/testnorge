@@ -30,6 +30,9 @@ class ConsumersTest {
         actual.put("dokarkiv-q1", scope(consumers.getDokarkivQ1()));
         actual.put("dokarkiv-q2", scope(consumers.getDokarkivQ2()));
         actual.put("dokarkiv-q4", scope(consumers.getDokarkivQ4()));
+        actual.put("ereg-dolly-q1", scope(consumers.getEregDollyQ1()));
+        actual.put("ereg-dolly-q2", scope(consumers.getEregDollyQ2()));
+        actual.put("ereg-dolly-q4", scope(consumers.getEregDollyQ4()));
         actual.put("fullmakt", scope(consumers.getFullmakt()));
         actual.put("henvendelse", scope(consumers.getHenvendelse()));
         actual.put("inst", scope(consumers.getInst()));
@@ -95,6 +98,9 @@ class ConsumersTest {
         expected.put("dokarkiv-q1", "api://dev-fss.teamdokumenthandtering.dokarkiv-q1/.default");
         expected.put("dokarkiv-q2", "api://dev-fss.teamdokumenthandtering.dokarkiv/.default");
         expected.put("dokarkiv-q4", "api://dev-fss.teamdokumenthandtering.dokarkiv-q4/.default");
+        expected.put("ereg-dolly-q1", "api://dev-fss.arbeidsforhold.ereg-dolly-enheter-integrasjon-q1/.default");
+        expected.put("ereg-dolly-q2", "api://dev-fss.arbeidsforhold.ereg-dolly-enheter-integrasjon-q2/.default");
+        expected.put("ereg-dolly-q4", "api://dev-fss.arbeidsforhold.ereg-dolly-enheter-integrasjon-q4/.default");
         expected.put("fullmakt", "api://dev-gcp.repr.fullmakt/.default");
         expected.put("henvendelse", "api://dev-gcp.teamnks.sf-henvendelse-api-proxy/.default");
         expected.put("inst", "api://dev-fss.team-rocket.opphold-testdata/.default");
