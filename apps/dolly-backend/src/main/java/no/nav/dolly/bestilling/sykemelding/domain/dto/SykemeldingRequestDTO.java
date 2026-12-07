@@ -6,7 +6,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import no.nav.dolly.domain.resultset.sykemelding.SykmeldingType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.sykemelding.SykmeldingType;
 
 import java.time.LocalDate;
 import java.util.List;

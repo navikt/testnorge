@@ -8,7 +8,7 @@ import no.nav.dolly.bestilling.tagshendelseslager.dto.TagsOpprettingResponse;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
 import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.resultset.Tags;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
@@ -28,7 +28,7 @@ import java.util.stream.Stream;
 
 import static java.util.Collections.emptyList;
 import static java.util.Objects.nonNull;
-import static no.nav.dolly.domain.resultset.Tags.DOLLY;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags.DOLLY;
 
 @Service
 @RequiredArgsConstructor

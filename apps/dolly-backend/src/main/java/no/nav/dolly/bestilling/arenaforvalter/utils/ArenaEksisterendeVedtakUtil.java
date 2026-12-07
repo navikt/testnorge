@@ -3,12 +3,12 @@ package no.nav.dolly.bestilling.arenaforvalter.utils;
 import lombok.experimental.UtilityClass;
 import no.nav.dolly.bestilling.arenaforvalter.dto.ArenaStatusResponse;
 import no.nav.dolly.bestilling.arenaforvalter.dto.ArenaVedtakOperasjoner;
-import no.nav.dolly.domain.resultset.arenaforvalter.ArenaKvalifiseringsgruppe;
-import no.nav.dolly.domain.resultset.arenaforvalter.ArenaPeriode;
-import no.nav.dolly.domain.resultset.arenaforvalter.Arenadata;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaAap;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaAap115;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaDagpenger;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.ArenaKvalifiseringsgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.ArenaPeriode;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.Arenadata;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaAap;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaAap115;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaDagpenger;
 import no.nav.dolly.util.NullcheckUtil;
 
 import java.time.LocalDate;

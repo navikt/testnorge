@@ -10,7 +10,7 @@ import no.nav.dolly.bestilling.udistub.domain.UdiPersonWrapper;
 import no.nav.dolly.bestilling.udistub.domain.UdiPersonWrapper.Status;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
-import no.nav.dolly.domain.resultset.udistub.model.RsUdiPerson;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.udistub.RsUdiPerson;
 import no.nav.dolly.domain.resultset.udistub.model.UdiPersonNavn;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

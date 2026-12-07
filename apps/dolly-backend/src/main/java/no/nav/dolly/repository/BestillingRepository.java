@@ -7,7 +7,7 @@ import no.nav.dolly.domain.projection.DollyTeamFragment;
 import no.nav.dolly.domain.projection.BestillingBrukerFragment;
 import no.nav.dolly.domain.projection.OrganisasjonFragment;
 import no.nav.dolly.domain.projection.OversiktFragment;
-import no.nav.dolly.domain.projection.BestillingFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.BestillingFragment;
 import no.nav.dolly.domain.projection.TeamFragment;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.r2dbc.repository.Modifying;

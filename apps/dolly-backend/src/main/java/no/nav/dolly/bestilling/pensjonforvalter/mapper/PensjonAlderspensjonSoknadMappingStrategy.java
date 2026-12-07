@@ -8,8 +8,8 @@ import no.nav.dolly.bestilling.pensjonforvalter.domain.AlderspensjonSoknadReques
 import no.nav.dolly.bestilling.pensjonforvalter.domain.AlderspensjonSoknadRequest.SivilstandType;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
-import no.nav.dolly.domain.resultset.pensjon.PensjonData;
 import no.nav.dolly.mapper.MappingStrategy;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.pensjon.PensjonData;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.FullPersonDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.PersonDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.SivilstandDTO;

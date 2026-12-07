@@ -4,11 +4,9 @@ import com.github.benmanes.caffeine.cache.Cache;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.domain.jpa.Dokument;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
-import no.nav.dolly.domain.resultset.dokarkiv.RsDokarkiv;
-import no.nav.dolly.domain.resultset.histark.RsHistark;
 import no.nav.dolly.repository.BestillingMalRepository;
 import no.nav.dolly.repository.DokumentRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -77,15 +75,15 @@ public class DokumentService {
         return bestillingMalRepository.findById(malId)
                 .map(malBestilling -> fromJson(malBestilling.getBestKriterier()))
                 .map(kriterier -> Stream.concat(kriterier.getDokarkiv().stream()
-                                                .map(RsDokarkiv::getDokumenter)
+                                                .map(no.nav.testnav.libs.dto.dollybackend.v1.registre.dokarkiv.RsDokarkiv::getDokumenter)
                                                 .flatMap(Collection::stream)
-                                                .map(RsDokarkiv.Dokument::getDokumentvarianter)
+                                                .map(no.nav.testnav.libs.dto.dollybackend.v1.registre.dokarkiv.RsDokarkiv.Dokument::getDokumentvarianter)
                                                 .flatMap(Collection::stream)
-                                                .map(RsDokarkiv.Dokument.DokumentVariant::getDokumentReferanse)
+                                                .map(no.nav.testnav.libs.dto.dollybackend.v1.registre.dokarkiv.RsDokarkiv.Dokument.DokumentVariant::getDokumentReferanse)
                                                 .filter(Objects::nonNull),
                                         nonNull(kriterier.getHistark()) ?
                                                 kriterier.getHistark().getDokumenter().stream()
-                                                        .map(RsHistark.RsHistarkDokument::getDokumentReferanse)
+                                                        .map(no.nav.testnav.libs.dto.dollybackend.v1.registre.histark.RsHistark.RsHistarkDokument::getDokumentReferanse)
                                                         .filter(Objects::nonNull) : Stream.empty()
                                 )
                                 .collect(Collectors.toSet())

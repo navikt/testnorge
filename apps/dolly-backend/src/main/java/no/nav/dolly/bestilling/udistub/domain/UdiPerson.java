@@ -5,10 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import no.nav.dolly.domain.resultset.udistub.model.UdiHarType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.udistub.UdiHarType;
 import no.nav.dolly.domain.resultset.udistub.model.UdiPersonNavn;
-import no.nav.dolly.domain.resultset.udistub.model.arbeidsadgang.UdiArbeidsadgang;
-import no.nav.dolly.domain.resultset.udistub.model.opphold.UdiOppholdStatus;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.udistub.opphold.UdiOppholdStatus;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -21,7 +20,7 @@ import java.util.List;
 public class UdiPerson {
 
     private List<UdiAlias> aliaser;
-    private UdiArbeidsadgang arbeidsadgang;
+    private no.nav.testnav.libs.dto.dollybackend.v1.registre.udistub.arbeidsadgang.UdiArbeidsadgang arbeidsadgang;
     private Boolean avgjoerelseUavklart;
     private Boolean flyktning;
     private LocalDate foedselsDato;

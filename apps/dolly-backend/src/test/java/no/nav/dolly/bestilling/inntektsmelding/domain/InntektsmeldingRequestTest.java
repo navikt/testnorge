@@ -1,6 +1,6 @@
 package no.nav.dolly.bestilling.inntektsmelding.domain;
 
-import no.nav.dolly.domain.resultset.inntektsmeldingstub.NaturalytelseType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.NaturalytelseType;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
 

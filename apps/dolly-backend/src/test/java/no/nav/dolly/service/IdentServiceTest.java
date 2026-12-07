@@ -3,6 +3,7 @@ package no.nav.dolly.service;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.domain.dto.TestidentDTO;
 import no.nav.dolly.domain.jpa.BestillingProgress;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 import no.nav.dolly.domain.jpa.Testident;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;
@@ -63,12 +64,12 @@ class IdentServiceTest {
         var testident = Testident.builder()
                 .ident(STANDARD_IDENTER_1)
                 .gruppeId(GRUPPE_ID)
-                .master(Testident.Master.PDL)
+                .master(Identmaster.PDL)
                 .build();
         when(identRepository.findByIdent(STANDARD_IDENTER_1)).thenReturn(Mono.empty());
         when(identRepository.save(any())).thenReturn(Mono.just(testident));
 
-        StepVerifier.create(identService.saveIdentTilGruppe(STANDARD_IDENTER_1, 1L, Testident.Master.PDLF, null))
+        StepVerifier.create(identService.saveIdentTilGruppe(STANDARD_IDENTER_1, 1L, Identmaster.PDLF, null))
                 .expectNext(testident)
                 .verifyComplete();
     }
@@ -79,7 +80,7 @@ class IdentServiceTest {
         var testident = Testident.builder()
                 .ident(STANDARD_IDENTER_1)
                 .gruppeId(GRUPPE_ID)
-                .master(Testident.Master.PDL)
+                .master(Identmaster.PDL)
                 .build();
 
         when(mapperFacade.map(any(), any())).thenReturn(new TestidentDTO());
