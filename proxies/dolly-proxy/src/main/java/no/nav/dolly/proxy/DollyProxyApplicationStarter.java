@@ -13,7 +13,6 @@ import org.springframework.security.config.annotation.web.reactive.EnableWebFlux
 @EnableConfigurationProperties
 @EnableWebFluxSecurity
 public class DollyProxyApplicationStarter {
-
     static void main(String[] args) {
         new SpringApplicationBuilder(DollyProxyApplicationStarter.class)
                 .initializers(new NaisEnvironmentApplicationContextInitializer())

@@ -33,6 +33,9 @@ public class Consumers {
     private ServerProperties eregQ1;
     private ServerProperties eregQ2;
     private ServerProperties eregQ4;
+    private ServerProperties eregDollyQ1;
+    private ServerProperties eregDollyQ2;
+    private ServerProperties eregDollyQ4;
     private ServerProperties fullmakt;
     private ServerProperties henvendelse;
     private ServerProperties histark;

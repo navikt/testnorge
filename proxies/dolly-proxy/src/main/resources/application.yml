@@ -30,8 +30,6 @@ app:
       password: ${ELASTIC_PASSWORD}
     hendelse:
       apikey: ${HENDELSE_LAGER_API_KEY}
-  targets:
-    batch: https://batch.adeo.no
   token-cache:
     grace-period-seconds: 60
 
@@ -121,6 +119,21 @@ consumers:
     namespace: arbeidsforhold
     name: ereg-services-q4
     url: https://ereg-services-q4.dev.intern.nav.no
+  ereg-dolly-q1:
+    cluster: dev-fss
+    namespace: arbeidsforhold
+    name: ereg-dolly-enheter-integrasjon-q1
+    url: http://ereg-dolly-enheter-integrasjon-q1.arbeidsforhold.svc.nais.local
+  ereg-dolly-q2:
+    cluster: dev-fss
+    namespace: arbeidsforhold
+    name: ereg-dolly-enheter-integrasjon-q2
+    url: http://ereg-dolly-enheter-integrasjon-q2.arbeidsforhold.svc.nais.local
+  ereg-dolly-q4:
+    cluster: dev-fss
+    namespace: arbeidsforhold
+    name: ereg-dolly-enheter-integrasjon-q4
+    url: http://ereg-dolly-enheter-integrasjon-q4.arbeidsforhold.svc.nais.local
   fakedings:
     url: https://fakedings.intern.dev.nav.no
     cluster: dev-gcp
