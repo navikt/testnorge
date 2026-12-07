@@ -1,21 +1,19 @@
 package no.nav.dolly.mapper.strategy;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.CustomMapper;
 import ma.glasnost.orika.MapperFactory;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.domain.jpa.BestillingMal;
 import no.nav.dolly.domain.resultset.entity.bestilling.RsMalBestillingUtenFavoritter;
-import no.nav.dolly.domain.resultset.entity.bruker.RsBrukerUtenFavoritter;
 import no.nav.dolly.mapper.MappingStrategy;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBrukerUtenFavoritter;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class MalBestillingUtenFavoritterMappingStrategy implements MappingStrategy {

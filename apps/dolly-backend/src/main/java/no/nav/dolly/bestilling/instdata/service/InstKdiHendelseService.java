@@ -1,9 +1,9 @@
 package no.nav.dolly.bestilling.instdata.service;
 
 import lombok.RequiredArgsConstructor;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
-import no.nav.dolly.domain.resultset.inst.RsInstdataKdi;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.service.TransactionHelperService;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inst.RsInstdataKdi;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 

@@ -3,7 +3,7 @@ package no.nav.dolly.service;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsDollyBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestilling;
 import no.nav.dolly.exceptions.DollyFunctionalException;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;

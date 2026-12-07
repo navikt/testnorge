@@ -17,7 +17,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class RsOrganisasjonStatusRapport {
 
-    private SystemTyper id;
+    private no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper id;
     private String navn;
     private List<Status> statuser;
 

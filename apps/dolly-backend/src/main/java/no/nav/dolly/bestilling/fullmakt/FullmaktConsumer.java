@@ -7,7 +7,7 @@ import no.nav.dolly.bestilling.fullmakt.command.GetFullmaktDataCommand;
 import no.nav.dolly.bestilling.fullmakt.command.PostFullmaktDataCommand;
 import no.nav.dolly.bestilling.fullmakt.dto.FullmaktPostResponse;
 import no.nav.dolly.config.Consumers;
-import no.nav.dolly.domain.resultset.fullmakt.RsFullmakt;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.fullmakt.RsFullmakt;
 import no.nav.dolly.metrics.Timed;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;
 import no.nav.testnav.libs.standalone.reactivesecurity.exchange.TokenExchange;

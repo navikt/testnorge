@@ -8,10 +8,10 @@ import no.nav.dolly.domain.resultset.arenaforvalter.ArenaBrukerUtenServicebehov;
 import no.nav.dolly.domain.resultset.arenaforvalter.ArenaDagpenger;
 import no.nav.dolly.domain.resultset.arenaforvalter.ArenaDagpenger.NyeDagp;
 import no.nav.dolly.domain.resultset.arenaforvalter.ArenaNyBruker;
-import no.nav.dolly.domain.resultset.arenaforvalter.Arenadata;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaAap;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaAap115;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaDagpenger;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.Arenadata;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaAap;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaAap115;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaDagpenger;
 import no.nav.dolly.mapper.MappingStrategy;
 import org.springframework.stereotype.Component;
 
@@ -23,9 +23,9 @@ import java.util.stream.Stream;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import static no.nav.dolly.bestilling.arenaforvalter.ArenaUtils.toLocalDate;
-import static no.nav.dolly.domain.resultset.arenaforvalter.ArenaBrukertype.UTEN_SERVICEBEHOV;
+import static no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.ArenaBrukertype.UTEN_SERVICEBEHOV;
 import static no.nav.dolly.domain.resultset.arenaforvalter.ArenaDagpenger.DAGPENGER_VILKAAR;
-import static no.nav.dolly.domain.resultset.arenaforvalter.ArenaKvalifiseringsgruppe.IKVAL;
+import static no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.ArenaKvalifiseringsgruppe.IKVAL;
 
 @Slf4j
 @Component

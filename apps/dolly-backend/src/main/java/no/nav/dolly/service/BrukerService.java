@@ -5,7 +5,6 @@ import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.consumer.brukerservice.BrukerServiceConsumer;
 import no.nav.dolly.consumer.brukerservice.dto.BrukereDTO;
 import no.nav.dolly.domain.jpa.Bruker;
-import no.nav.dolly.domain.jpa.Bruker.Brukertype;
 import no.nav.dolly.domain.jpa.BrukerFavoritter;
 import no.nav.dolly.domain.jpa.Team;
 import no.nav.dolly.domain.jpa.Testgruppe;
@@ -15,6 +14,7 @@ import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.TeamBrukerRepository;
 import no.nav.dolly.repository.TeamRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
 import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
 import org.springframework.cache.annotation.CacheEvict;
@@ -132,7 +132,7 @@ public class BrukerService {
     public Flux<Bruker> fetchBrukere() {
 
         return fetchBrukerWithoutTeam()
-                .flatMapMany(bruker -> Brukertype.AZURE == bruker.getBrukertype() ?
+                .flatMapMany(bruker -> BrukerType.AZURE == bruker.getBrukertype() ?
                         brukerRepository.findByOrderById() :
                         brukerServiceConsumer.getKollegaerIOrganisasjon(bruker.getBrukerId())
                                 .map(BrukereDTO::getBrukere)

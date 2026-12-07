@@ -8,9 +8,9 @@ import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.domain.jpa.BrukerFavoritter;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.projection.GruppeFragment;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsOpprettEndreTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.GruppeFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.BrukerFavoritterRepository;
@@ -18,6 +18,7 @@ import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.dolly.repository.TransaksjonMappingRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -152,7 +153,7 @@ class TestgruppeServiceTest {
         var bruker = Bruker.builder()
                 .id(123L)
                 .brukerId(BRUKERID)
-                .brukertype(Bruker.Brukertype.BANKID)
+                .brukertype(BrukerType.BANKID)
                 .build();
         when(brukerService.fetchOrCreateBruker()).thenReturn(Mono.just(bruker));
         when(brukerServiceConsumer.getKollegaerIOrganisasjon(BRUKERID))
@@ -176,7 +177,7 @@ class TestgruppeServiceTest {
         var bruker = Bruker.builder()
                 .id(123L)
                 .brukerId(BRUKERID)
-                .brukertype(Bruker.Brukertype.BANKID)
+                .brukertype(BrukerType.BANKID)
                 .build();
         when(brukerService.fetchOrCreateBruker()).thenReturn(Mono.just(bruker));
         when(brukerServiceConsumer.getKollegaerIOrganisasjon(BRUKERID))
@@ -347,8 +348,10 @@ class TestgruppeServiceTest {
     void oppdaterTestgruppe_sjekkAtDBKalles() {
 
         var rsOpprettEndreTestgruppe = RsOpprettEndreTestgruppe.builder().hensikt("test").navn("navn").build();
+        var opprettetAv = Bruker.builder().id(456L).brukerId("oppretter").build();
         var testgruppe = Testgruppe.builder()
                 .id(GROUP_ID)
+                .opprettetAvId(opprettetAv.getId())
                 .hensikt(rsOpprettEndreTestgruppe.getHensikt())
                 .navn(rsOpprettEndreTestgruppe.getNavn())
                 .build();
@@ -356,6 +359,7 @@ class TestgruppeServiceTest {
 
         when(testgruppeRepository.findById(GROUP_ID)).thenReturn(Mono.just(testgruppe));
         when(brukerService.fetchOrCreateBruker()).thenReturn(Mono.just(bruker));
+        when(brukerRepository.findById(opprettetAv.getId())).thenReturn(Mono.just(opprettetAv));
         when(testgruppeRepository.save(any(Testgruppe.class))).thenReturn(Mono.just(testgruppe));
         StepVerifier.create(testgruppeService.oppdaterTestgruppe(GROUP_ID, rsOpprettEndreTestgruppe))
                 .assertNext(testgruppe1 -> {
@@ -368,6 +372,8 @@ class TestgruppeServiceTest {
                     assertThat(testgruppeCaptor.getValue().getNavn(), is(testgruppe.getNavn()));
                     assertThat(testgruppeCaptor.getValue().getSistEndretAvId(), is(bruker.getId()));
                     assertThat(testgruppeCaptor.getValue().getSistEndretAv(), is(bruker));
+                    assertThat(testgruppeCaptor.getValue().getOpprettetAv(), is(opprettetAv));
+                    assertThat(testgruppeCaptor.getValue().getOpprettetAvId(), is(opprettetAv.getId()));
 
                 })
                 .verifyComplete();
@@ -376,7 +382,7 @@ class TestgruppeServiceTest {
     @Test
     void getTestgrupperAzureBruker_OK() {
 
-        var bruker = Bruker.builder().id(123L).brukerId(BRUKERID).brukertype(Bruker.Brukertype.AZURE).build();
+        var bruker = Bruker.builder().id(123L).brukerId(BRUKERID).brukertype(BrukerType.AZURE).build();
         var testgruppe = Testgruppe.builder()
                 .id(GROUP_ID)
                 .hensikt("test")
@@ -414,7 +420,7 @@ class TestgruppeServiceTest {
     @Test
     void getTestgrupperBankIdBruker_OK() {
 
-        var bruker = Bruker.builder().id(123L).brukerId(BRUKERID).brukertype(Bruker.Brukertype.BANKID).build();
+        var bruker = Bruker.builder().id(123L).brukerId(BRUKERID).brukertype(BrukerType.BANKID).build();
         var testgruppe = Testgruppe.builder()
                 .id(GROUP_ID)
                 .hensikt("test")
@@ -586,7 +592,7 @@ class TestgruppeServiceTest {
         return Bruker.builder()
                 .id(123L)
                 .brukerId(BRUKERID)
-                .brukertype(Bruker.Brukertype.BANKID)
+                .brukertype(BrukerType.BANKID)
                 .build();
     }
 

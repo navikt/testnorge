@@ -5,9 +5,9 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import no.nav.dolly.consumer.brukerservice.BrukerServiceConsumer;
 import no.nav.dolly.domain.jpa.Bruker;
-import no.nav.dolly.domain.jpa.Bruker.Brukertype;
 import no.nav.dolly.opensearch.BestillingDokument;
 import no.nav.dolly.opensearch.consumer.OpenSearchConsumer;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.opensearch.client.opensearch.OpenSearchClient;
 import org.opensearch.client.opensearch._types.OpenSearchException;
 import org.opensearch.client.opensearch.cat.indices.IndicesRecord;
@@ -151,7 +151,7 @@ public class OpenSearchService {
         return Mono.just(bestillingDokument)
                 .flatMap(_ -> {
                     bestillingDokument.setBrukerType(bruker.getBrukertype());
-                    if (Brukertype.BANKID.equals(bruker.getBrukertype())) {
+                    if (BrukerType.BANKID.equals(bruker.getBrukertype())) {
                         return brukerServiceConsumer.getBruker(bruker.getBrukerId())
                                 .map(userInfo -> {
                                     bestillingDokument.setOrgnr(userInfo.getOrganisasjonsnummer());
