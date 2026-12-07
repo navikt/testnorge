@@ -8,6 +8,7 @@ interface HjemBoksProps {
 	ikon: ReactNode
 	children?: ReactNode
 	handlinger?: ReactNode
+	handlingerAlign?: 'start' | 'end'
 	background?: string
 	borderColor?: string
 }
@@ -17,6 +18,7 @@ export const HjemBoks = ({
 	ikon,
 	children,
 	handlinger,
+	handlingerAlign = 'start',
 	background = 'default',
 	borderColor = 'neutral-subtle',
 }: HjemBoksProps) => {
@@ -42,7 +44,12 @@ export const HjemBoks = ({
 				</HStack>
 				{children}
 				{handlinger && (
-					<HStack gap="space-8" marginBlock="auto space-0" paddingBlock="space-8 space-0">
+					<HStack
+						gap="space-8"
+						justify={handlingerAlign}
+						marginBlock="auto space-0"
+						paddingBlock="space-8 space-0"
+					>
 						{handlinger}
 					</HStack>
 				)}

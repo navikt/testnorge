@@ -1,15 +1,7 @@
 import { Link as RouterLink, useNavigate } from 'react-router'
 import styled from 'styled-components'
 import useSWR from 'swr'
-import {
-	BodyShort,
-	Button,
-	Detail,
-	ErrorMessage,
-	InfoCard,
-	Skeleton,
-	VStack,
-} from '@navikt/ds-react'
+import { BodyShort, Button, ErrorMessage, InfoCard, Skeleton, VStack } from '@navikt/ds-react'
 import {
 	ChevronRightIcon,
 	InformationSquareIcon,
@@ -38,7 +30,17 @@ const PersonUnderliste = styled.ul`
 
 const PersonLenke = styled(HjemListeLenke)`
 	padding-left: var(--ax-space-40);
-	padding-block: var(--ax-space-8);
+	padding-block: var(--ax-space-12);
+`
+
+const GruppeLenke = styled(HjemListeLenke)`
+	&& {
+		background-color: var(--ax-bg-accent-soft);
+	}
+
+	&&:hover {
+		background-color: var(--ax-bg-accent-moderate-hover);
+	}
 `
 
 const IngenPersoner = styled.li`
@@ -118,12 +120,12 @@ const PersonRad = ({
 				{loadingNavn && !navn ? (
 					<Skeleton variant="text" width="60%" />
 				) : (
-					<BodyShort as="span" size="small">
-						{navn || 'Ukjent navn'}
-					</BodyShort>
+					<BodyShort as="span">{navn || 'Ukjent navn'}</BodyShort>
 				)}
 			</HjemListeTekst>
-			<Detail textColor="subtle">{ident}</Detail>
+			<BodyShort as="span" textColor="subtle">
+				{ident}
+			</BodyShort>
 			<ChevronRightIcon aria-hidden fontSize="1.25rem" />
 		</PersonLenke>
 	</li>
@@ -143,18 +145,18 @@ const GruppeMedPersoner = ({
 	loadingNavn: boolean
 }) => (
 	<li>
-		<HjemListeLenke to={`/gruppe/${gruppe.id}`}>
+		<GruppeLenke to={`/gruppe/${gruppe.id}`}>
 			<PersonGroupIcon aria-hidden fontSize="1.25rem" />
 			<HjemListeTekst>
 				<BodyShort as="span" weight="semibold">
 					{gruppe.navn}
 				</BodyShort>
 			</HjemListeTekst>
-			<Detail textColor="subtle">
-				#{gruppe.id} · {antallPersonerTekst(gruppe.antallIdenter)}
-			</Detail>
+			<BodyShort as="span" textColor="subtle">
+				Gruppe #{gruppe.id} · {antallPersonerTekst(gruppe.antallIdenter)}
+			</BodyShort>
 			<ChevronRightIcon aria-hidden fontSize="1.25rem" />
-		</HjemListeLenke>
+		</GruppeLenke>
 		<PersonUnderliste aria-label={`Siste personer i ${gruppe.navn}`}>
 			{loadingPersoner ? (
 				<IngenPersoner>
@@ -162,7 +164,7 @@ const GruppeMedPersoner = ({
 				</IngenPersoner>
 			) : identer.length === 0 ? (
 				<IngenPersoner>
-					<Detail textColor="subtle">Ingen personer i gruppen ennå.</Detail>
+					<BodyShort textColor="subtle">Ingen personer i gruppen ennå.</BodyShort>
 				</IngenPersoner>
 			) : (
 				identer.map((gruppeIdent) => (
@@ -277,6 +279,7 @@ export const MinePersonerBoks = () => {
 							size="small"
 							icon={<ChevronRightIcon aria-hidden />}
 							iconPosition="right"
+							style={{ marginLeft: 'auto' }}
 						>
 							Se alle grupper
 						</Button>

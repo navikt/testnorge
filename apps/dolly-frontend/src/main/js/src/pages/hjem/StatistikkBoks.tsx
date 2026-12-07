@@ -84,6 +84,7 @@ export const StatistikkBoks = () => (
 		ikon={<BarChartIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
 		background={'accent-soft'}
 		borderColor={'accent-subtle'}
+		handlingerAlign="end"
 		handlinger={
 			<Button
 				as={RouterLink}
