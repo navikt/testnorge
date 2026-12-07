@@ -165,6 +165,25 @@ class BestillingServiceTest {
     }
 
     @Test
+    void shouldRejectCancellationOfCompletedBestilling() {
+
+        var bestilling = Bestilling.builder().id(BEST_ID).ferdig(true).build();
+        when(bestillingRepository.findByIdAndLock(BEST_ID)).thenReturn(Mono.just(bestilling));
+
+        StepVerifier.create(bestillingService.cancelBestilling(BEST_ID))
+                .expectErrorSatisfies(error ->
+                        org.assertj.core.api.Assertions.assertThat(error)
+                                .isInstanceOf(DollyFunctionalException.class)
+                                .hasMessage("Bestilling %d er allerede ferdigstilt og kan ikke endres"
+                                        .formatted(BEST_ID)))
+                .verify();
+
+        verify(bestillingRepository).findByIdAndLock(BEST_ID);
+        verify(bestillingRepository, never()).save(any());
+        verifyNoInteractions(bestillingKontrollRepository, bestillingProgressRepository, brukerService);
+    }
+
+    @Test
     void cancelBestilling_NotFound() {
 
         when(bestillingRepository.findByIdAndLock(BEST_ID)).thenReturn(Mono.empty());

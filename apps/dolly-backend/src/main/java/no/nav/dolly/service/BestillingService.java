@@ -191,6 +191,14 @@ public class BestillingService {
 
         return bestillingRepository.findByIdAndLock(bestillingId)
                 .switchIfEmpty(Mono.error(new NotFoundException("Bestilling med id %d ikke funnet".formatted(bestillingId))))
+                .flatMap(bestilling -> {
+                    if (bestilling.isFerdig()) {
+                        return Mono.error(new DollyFunctionalException(
+                                "Bestilling %d er allerede ferdigstilt og kan ikke endres"
+                                        .formatted(bestillingId)));
+                    }
+                    return Mono.just(bestilling);
+                })
                 .flatMap(bestilling -> bestillingKontrollRepository.findByBestillingId(bestillingId)
                         .switchIfEmpty(bestillingKontrollRepository.save(BestillingKontroll.builder()
                                 .stoppet(true)
