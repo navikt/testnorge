@@ -1,0 +1,17 @@
+pluginManagement {
+    includeBuild "../../plugins/settings"
+}
+
+plugins {
+    id "dolly-settings"
+}
+
+rootProject.name = "dolly-fasade-proxy"
+
+includeBuild "../../plugins/java"
+
+includeBuild "../../libs/reactive-security"
+includeBuild "../../libs/security-core"
+includeBuild "../../libs/reactive-core"
+includeBuild "../../libs/reactive-proxy"
+includeBuild "../../libs/testing"
