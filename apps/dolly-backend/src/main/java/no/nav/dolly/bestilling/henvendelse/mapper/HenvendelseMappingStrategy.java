@@ -5,8 +5,8 @@ import ma.glasnost.orika.MapperFactory;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.henvendelse.dto.HenvendelseMeldingRequest;
 import no.nav.dolly.bestilling.henvendelse.dto.HenvendelseSamtalereferatRequest;
-import no.nav.dolly.domain.resultset.henvendelse.RsHenvendelse;
 import no.nav.dolly.mapper.MappingStrategy;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.henvendelse.RsHenvendelse;
 import org.springframework.stereotype.Component;
 
 import static org.apache.commons.lang3.StringUtils.isBlank;

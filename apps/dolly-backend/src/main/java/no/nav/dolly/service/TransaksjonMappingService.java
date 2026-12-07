@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.domain.jpa.TransaksjonMapping;
 import no.nav.dolly.domain.resultset.RsTransaksjonMapping;
-import no.nav.dolly.domain.resultset.SystemTyper;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper;
 import no.nav.dolly.repository.TransaksjonMappingRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,9 +18,9 @@ import java.util.Collection;
 import java.util.Comparator;
 
 import static java.util.Objects.isNull;
-import static no.nav.dolly.domain.resultset.SystemTyper.PEN_AP;
-import static no.nav.dolly.domain.resultset.SystemTyper.PEN_AP_NY_UTTAKSGRAD;
-import static no.nav.dolly.domain.resultset.SystemTyper.PEN_AP_REVURDERING;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.PEN_AP;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.PEN_AP_NY_UTTAKSGRAD;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.PEN_AP_REVURDERING;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Slf4j

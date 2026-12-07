@@ -3,7 +3,7 @@ package no.nav.dolly.bestilling.arenaforvalter.dto;
 import lombok.Builder;
 import lombok.Data;
 import lombok.experimental.SuperBuilder;
-import no.nav.dolly.domain.resultset.arenaforvalter.ArenaKvalifiseringsgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.ArenaKvalifiseringsgruppe;
 
 import java.time.LocalDate;
 

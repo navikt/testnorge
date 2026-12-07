@@ -58,11 +58,12 @@ spec:
     inbound:
       rules:
         - application: dolly-auth-local
-        - application: testnav-oversikt-frontend
-        - application: testnav-dollystatus
         - application: dolly-backend
+        - application: dolly-fasade
         - application: dolly-frontend
         - application: dolly-idporten
+        - application: testnav-dollystatus
+        - application: testnav-oversikt-frontend
     outbound:
       rules:
         - application: generer-navn-service

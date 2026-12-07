@@ -1,9 +1,9 @@
 package no.nav.dolly.bestilling.arenaforvalter.utils;
 
 import no.nav.dolly.bestilling.arenaforvalter.dto.ArenaStatusResponse;
-import no.nav.dolly.domain.resultset.arenaforvalter.Arenadata;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaAap;
-import no.nav.dolly.domain.resultset.arenaforvalter.RsArenaDagpenger;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.Arenadata;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaAap;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.RsArenaDagpenger;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;

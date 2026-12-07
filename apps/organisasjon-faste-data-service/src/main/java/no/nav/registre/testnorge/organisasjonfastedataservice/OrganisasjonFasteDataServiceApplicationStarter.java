@@ -8,6 +8,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 @EnableWebSecurity
 @SpringBootApplication
 public class OrganisasjonFasteDataServiceApplicationStarter {
+
     public static void main(String[] args) {
         new SpringApplicationBuilder(OrganisasjonFasteDataServiceApplicationStarter.class)
                 .initializers(new NaisEnvironmentApplicationContextInitializer())

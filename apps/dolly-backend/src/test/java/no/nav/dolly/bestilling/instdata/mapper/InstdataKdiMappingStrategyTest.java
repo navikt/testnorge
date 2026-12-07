@@ -3,7 +3,7 @@ package no.nav.dolly.bestilling.instdata.mapper;
 import ma.glasnost.orika.MapperFacade;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.instdata.domain.InstdataKdiDTO;
-import no.nav.dolly.domain.resultset.inst.RsInstdataKdi;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inst.RsInstdataKdi;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.mapper.utils.MapperTestUtils;
 import org.junit.jupiter.api.BeforeEach;

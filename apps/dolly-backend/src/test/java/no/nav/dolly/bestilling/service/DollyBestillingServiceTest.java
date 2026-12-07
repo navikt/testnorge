@@ -8,9 +8,9 @@ import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
-import no.nav.dolly.domain.resultset.Tags;
-import no.nav.dolly.domain.resultset.pdldata.PdlPersondata;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.pdldata.PdlPersondata;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.metrics.CounterCustomRegistry;
 import no.nav.dolly.opensearch.service.OpenSearchService;
@@ -41,7 +41,7 @@ import tools.jackson.databind.json.JsonMapper;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-import static no.nav.dolly.domain.jpa.Testident.Master.PDL;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster.PDL;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -303,7 +303,7 @@ class DollyBestillingServiceTest {
                 .oppdatertIdent("98765432109")
                 .pdlForvalterStatus(status)
                 .build();
-        given(pdlDataConsumer.sendOrdre(IDENT, true))
+        given(pdlDataConsumer.sendOrdre(IDENT, false))
                 .willReturn(Mono.just(PdlResponse.builder()
                         .status(HttpStatus.OK).jsonNode("{\"status\":\"OK\"}").build()));
         stubPersister();
@@ -315,7 +315,7 @@ class DollyBestillingServiceTest {
                 })
                 .verifyComplete();
 
-        verify(pdlDataConsumer).sendOrdre(IDENT, true);
+        verify(pdlDataConsumer).sendOrdre(IDENT, false);
     }
 
     @Test
@@ -326,7 +326,7 @@ class DollyBestillingServiceTest {
                 .oppdatertIdent("98765432109")
                 .pdlForvalterStatus("OK")
                 .build();
-        given(pdlDataConsumer.sendOrdre(IDENT, true))
+        given(pdlDataConsumer.sendOrdre(IDENT, false))
                 .willReturn(Mono.just(PdlResponse.builder()
                         .status(HttpStatus.BAD_REQUEST).feilmelding("Invalid identity").build()));
         given(errorStatusDecoder.getErrorText(HttpStatus.BAD_REQUEST, "Invalid identity"))

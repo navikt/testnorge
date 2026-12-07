@@ -83,6 +83,7 @@ def build_nav(headings: list[Heading]) -> str:
         # Only include levels >=2 (depth>=1)
         if h.level >= 2:
             lines.append(h.bullet())
+    lines.append('* xref:eksterne-koblinger.adoc[Eksterne koblinger]')
     return '\n'.join(lines) + '\n'
 
 

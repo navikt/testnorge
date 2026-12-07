@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import no.nav.dolly.domain.jpa.Testident.Master;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 
 @Data
 @Builder
@@ -14,15 +14,15 @@ import no.nav.dolly.domain.jpa.Testident.Master;
 public class TestidentDTO {
 
     private String ident;
-    private Master master;
+    private Identmaster master;
 
     @JsonIgnore
     public boolean isPdl() {
-        return getMaster() == Master.PDL;
+        return getMaster() == Identmaster.PDL;
     }
 
     @JsonIgnore
     public boolean isPdlf() {
-        return getMaster() == Master.PDLF;
+        return getMaster() == Identmaster.PDLF;
     }
 }

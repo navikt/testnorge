@@ -2,8 +2,8 @@ package no.nav.dolly.mapper;
 
 import no.nav.dolly.bestilling.inntektstub.domain.Inntekt;
 import no.nav.dolly.bestilling.inntektstub.mapper.InntektsinformasjonMappingStrategy;
-import no.nav.dolly.domain.resultset.inntektstub.RsInntekt;
-import no.nav.dolly.domain.resultset.inntektstub.RsTilleggsinformasjon;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.RsInntekt;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.RsTilleggsinformasjon;
 import no.nav.dolly.mapper.strategy.LocalDateCustomMapping;
 import org.junit.jupiter.api.Test;
 

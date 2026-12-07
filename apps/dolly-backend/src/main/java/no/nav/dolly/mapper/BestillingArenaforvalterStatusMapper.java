@@ -3,8 +3,8 @@ package no.nav.dolly.mapper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsStatusRapport;
-import no.nav.dolly.domain.resultset.SystemTyper;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -15,11 +15,11 @@ import java.util.Map;
 import java.util.Set;
 
 import static no.nav.dolly.bestilling.arenaforvalter.ArenaUtils.fixFormatUserDefinedError;
-import static no.nav.dolly.domain.resultset.SystemTyper.ARENA;
-import static no.nav.dolly.domain.resultset.SystemTyper.ARENA_AAP;
-import static no.nav.dolly.domain.resultset.SystemTyper.ARENA_AAP115;
-import static no.nav.dolly.domain.resultset.SystemTyper.ARENA_BRUKER;
-import static no.nav.dolly.domain.resultset.SystemTyper.ARENA_DAGP;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.ARENA;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.ARENA_AAP;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.ARENA_AAP115;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.ARENA_BRUKER;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.ARENA_DAGP;
 import static no.nav.dolly.mapper.StatusMiljoeIdentForholdUtility.decodeMsg;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 

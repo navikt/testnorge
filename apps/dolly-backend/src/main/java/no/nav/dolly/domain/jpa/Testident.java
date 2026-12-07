@@ -6,6 +6,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -47,7 +48,7 @@ public class Testident implements Serializable {
     private Long gruppeId;
 
     @Column("master")
-    private Master master;
+    private Identmaster master;
 
     @Builder.Default
     @Transient
@@ -55,12 +56,12 @@ public class Testident implements Serializable {
 
     @JsonIgnore
     public boolean isPdl() {
-        return getMaster() == Master.PDL;
+        return getMaster() == Identmaster.PDL;
     }
 
     @JsonIgnore
     public boolean isPdlf() {
-        return getMaster() == Master.PDLF;
+        return getMaster() == Identmaster.PDLF;
     }
 
     @JsonIgnore
@@ -113,5 +114,4 @@ public class Testident implements Serializable {
                 '}';
     }
 
-    public enum Master {PDL, PDLF}
 }
