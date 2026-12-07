@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link as RouterLink } from 'react-router'
 import { BodyShort, Button, ErrorMessage, Heading, HGrid, Skeleton, VStack } from '@navikt/ds-react'
-import { BarChartIcon } from '@navikt/aksel-icons'
+import { BarChartIcon, ChevronRightIcon } from '@navikt/aksel-icons'
 import '@/pages/adminPages/Dashboard/dashboardHighchartsSetup'
 import { DashboardChartPanel } from '@/pages/adminPages/Dashboard/dashboardSharedComponents'
 import { MONTH_SCOPE_LAST_12 } from '@/pages/adminPages/Dashboard/dashboardUtils'
@@ -85,7 +85,14 @@ export const StatistikkBoks = () => (
 		background={'accent-soft'}
 		borderColor={'accent-subtle'}
 		handlinger={
-			<Button as={RouterLink} to="/statistikk" variant="secondary" size="small">
+			<Button
+				as={RouterLink}
+				to="/statistikk"
+				variant="tertiary"
+				size="small"
+				icon={<ChevronRightIcon aria-hidden />}
+				iconPosition="right"
+			>
 				Se all statistikk
 			</Button>
 		}

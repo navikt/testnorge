@@ -71,7 +71,13 @@ export const MineGrupperBoks = () => {
 				ikon={<PersonGroupIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
 				handlinger={
 					<>
-						<Button as={RouterLink} to="/gruppe" variant="secondary" size="small">
+						<Button
+							as={RouterLink}
+							to="/gruppe"
+							variant="tertiary"
+							size="small"
+							icon={<ChevronRightIcon aria-hidden />}
+						>
 							Se alle grupper
 						</Button>
 						<Button

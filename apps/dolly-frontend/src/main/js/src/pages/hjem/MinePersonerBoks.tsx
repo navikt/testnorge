@@ -259,7 +259,7 @@ export const MinePersonerBoks = () => {
 								disabled={sisteGruppe.erLaast}
 								onClick={() => navigate(`/gruppe/${sisteGruppe.id}/bestilling`)}
 							>
-								Opprett ny person
+								Opprett person
 							</Button>
 						)}
 						<Button
@@ -268,9 +268,16 @@ export const MinePersonerBoks = () => {
 							icon={<PlusIcon aria-hidden />}
 							onClick={apneOpprettGruppe}
 						>
-							Opprett ny gruppe
+							Opprett gruppe
 						</Button>
-						<Button as={RouterLink} to="/gruppe" variant="tertiary" size="small">
+						<Button
+							as={RouterLink}
+							to="/gruppe"
+							variant="tertiary"
+							size="small"
+							icon={<ChevronRightIcon aria-hidden />}
+							iconPosition="right"
+						>
 							Se alle grupper
 						</Button>
 					</>

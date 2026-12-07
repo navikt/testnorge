@@ -77,7 +77,7 @@ export const Velkomstboks = () => {
 								lese mer her
 								<ExternalLinkIcon title="Åpnes i ny fane" />
 							</Link>{' '}
-							Om du ønsker å gå til en konkret person, bestilling eller gruppe, kan du bruke
+							Om du ønsker å gå direkte til en konkret person, bestilling eller gruppe, kan du bruke
 							søkefeltet under.
 						</BodyLong>
 						<SoekWrapper>
