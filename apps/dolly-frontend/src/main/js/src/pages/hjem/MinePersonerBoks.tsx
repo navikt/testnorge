@@ -25,7 +25,7 @@ import { OpprettGruppeDialog } from '@/pages/hjem/OpprettGruppeDialog'
 import { HJEM_IKON_STOERRELSE, HjemBoks } from '@/pages/hjem/HjemBoks'
 import { HjemLenkeliste, HjemListeLenke, HjemListeTekst } from '@/pages/hjem/HjemLenkeliste'
 
-const ANTALL_GRUPPER = 3
+const ANTALL_GRUPPER = 2
 const ANTALL_PERSONER_PER_GRUPPE = 2
 
 type Navn = { fornavn?: string; mellomnavn?: string; etternavn?: string }
@@ -277,8 +277,8 @@ export const MinePersonerBoks = () => {
 				}
 			>
 				<BodyShort>
-					Personene du oppretter eller importerer, havner alltid i en gruppe. Gruppene hjelper deg å
-					holde orden på dem. Her ser du de siste gruppene dine med de nyeste personene.
+					Personene du oppretter eller importerer organiseres i grupper, for å holde orden på dem.
+					Her ser du de sist opprettede gruppene dine med de nyeste personene.
 				</BodyShort>
 				<GrupperMedPersoner grupper={sisteGrupper} loadingGrupper={loading} errorGrupper={error} />
 			</HjemBoks>

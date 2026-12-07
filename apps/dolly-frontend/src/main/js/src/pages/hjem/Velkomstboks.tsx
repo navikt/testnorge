@@ -72,12 +72,13 @@ export const Velkomstboks = () => {
 				<HGrid columns={{ xs: 1, md: '3fr 2fr' }}>
 					<VStack gap="space-20">
 						<BodyLong>
-							Dolly lar deg opprette og administrere syntetiske personer og organisasjoner i Navs
-							testmiljøer. Bla bla bla ...{' '}
+							Velkommen til Dolly! Trenger du hjelp til å komme i gang, kan du{' '}
 							<Link href={DOKUMENTASJON_URL} target="_blank" rel="noopener noreferrer">
-								Les mer her
-								<ExternalLinkIcon title="åpnes i ny fane" />
-							</Link>
+								lese mer her
+								<ExternalLinkIcon title="Åpnes i ny fane" />
+							</Link>{' '}
+							Om du ønsker å gå til en konkret person, bestilling eller gruppe, kan du bruke
+							søkefeltet under.
 						</BodyLong>
 						<SoekWrapper>
 							<Navigering />
