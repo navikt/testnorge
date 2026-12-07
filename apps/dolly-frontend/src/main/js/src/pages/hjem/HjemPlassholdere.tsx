@@ -3,11 +3,11 @@ import {
 	BodyLong,
 	BodyShort,
 	ExpansionCard,
-	HGrid,
 	HStack,
 	Link,
 	LinkCard,
 	Show,
+	VStack,
 } from '@navikt/ds-react'
 import { BookIcon, MagnifyingGlassIcon, SparklesIcon } from '@navikt/aksel-icons'
 import { HJEM_IKON_STOERRELSE, HjemBoks } from '@/pages/hjem/HjemBoks'
@@ -44,10 +44,12 @@ export const SoekEtterPersonerBoks = () => (
 	<HjemBoks
 		tittel="Søk etter personer"
 		ikon={<MagnifyingGlassIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
+		background={'brand-beige-soft'}
+		borderColor={'brand-beige-subtle'}
 	>
-		<HGrid columns={{ xs: 1, md: 2 }} gap="space-16">
-			<LinkCard size="small">
-				<LinkCard.Title as="h3">
+		<VStack gap="space-16">
+			<LinkCard>
+				<LinkCard.Title>
 					<LinkCard.Anchor asChild>
 						<RouterLink to="/dollysoek">Søk i Dolly</RouterLink>
 					</LinkCard.Anchor>
@@ -57,8 +59,8 @@ export const SoekEtterPersonerBoks = () => (
 					spesifikke egenskaper som kan gjenbrukes, kan du søke etter den her.
 				</LinkCard.Description>
 			</LinkCard>
-			<LinkCard size="small">
-				<LinkCard.Title as="h3">
+			<LinkCard>
+				<LinkCard.Title>
 					<LinkCard.Anchor asChild>
 						<RouterLink to="/tenorpersoner">Søk i Tenor (Test-Norge)</RouterLink>
 					</LinkCard.Anchor>
@@ -68,7 +70,7 @@ export const SoekEtterPersonerBoks = () => (
 					de egenskapene du er ute etter, og legg evt. til ekstra egenskaper.
 				</LinkCard.Description>
 			</LinkCard>
-		</HGrid>
+		</VStack>
 	</HjemBoks>
 )
 

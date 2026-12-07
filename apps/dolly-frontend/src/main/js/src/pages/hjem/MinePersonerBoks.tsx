@@ -1,53 +1,75 @@
-import { useNavigate } from 'react-router'
+import { Link as RouterLink, useNavigate } from 'react-router'
+import styled from 'styled-components'
 import useSWR from 'swr'
-import { BodyShort, Button, Detail, ErrorMessage, Skeleton, VStack } from '@navikt/ds-react'
-import { ChevronRightIcon, PlusIcon, SilhouetteIcon } from '@navikt/aksel-icons'
+import {
+	BodyShort,
+	Button,
+	Detail,
+	ErrorMessage,
+	InfoCard,
+	Skeleton,
+	VStack,
+} from '@navikt/ds-react'
+import {
+	ChevronRightIcon,
+	InformationSquareIcon,
+	PersonGroupIcon,
+	PlusIcon,
+	SilhouetteIcon,
+} from '@navikt/aksel-icons'
 import { fetcher, multiFetcherAll } from '@/api'
 import { useCurrentBruker } from '@/utils/hooks/useBruker'
 import { Gruppe, GruppeIdent, useGrupper } from '@/utils/hooks/useGruppe'
+import useBoolean from '@/utils/hooks/useBoolean'
+import { OpprettGruppeDialog } from '@/pages/hjem/OpprettGruppeDialog'
 import { HJEM_IKON_STOERRELSE, HjemBoks } from '@/pages/hjem/HjemBoks'
 import { HjemLenkeliste, HjemListeLenke, HjemListeTekst } from '@/pages/hjem/HjemLenkeliste'
 
-const ANTALL_PERSONER = 3
+const ANTALL_GRUPPER = 3
+const ANTALL_PERSONER_PER_GRUPPE = 2
 
 type Navn = { fornavn?: string; mellomnavn?: string; etternavn?: string }
 
-type SistePerson = {
-	ident: string
-	gruppeId: number
-	master: string
-	sisteBestillingId: number
-}
+const PersonUnderliste = styled.ul`
+	list-style: none;
+	margin: 0;
+	padding: 0;
+`
+
+const PersonLenke = styled(HjemListeLenke)`
+	padding-left: var(--ax-space-40);
+	padding-block: var(--ax-space-8);
+`
+
+const IngenPersoner = styled.li`
+	padding: var(--ax-space-8) var(--ax-space-8) var(--ax-space-8) var(--ax-space-40);
+	border-bottom: 1px solid var(--ax-border-neutral-subtle);
+`
+
+const antallPersonerTekst = (antall: number) => (antall === 1 ? '1 person' : `${antall} personer`)
 
 const formaterNavn = (navn?: Navn) =>
 	[navn?.fornavn, navn?.mellomnavn, navn?.etternavn].filter(Boolean).join(' ')
 
-const finnSistePersoner = (grupper: Gruppe[]): SistePerson[] =>
-	grupper
-		.flatMap((gruppe) =>
-			(gruppe.identer ?? []).map((gruppeIdent: GruppeIdent) => ({
-				ident: gruppeIdent.ident,
-				gruppeId: gruppe.id,
-				master: gruppeIdent.master,
-				sisteBestillingId: Math.max(0, ...(gruppeIdent.bestillingId ?? [])),
-			})),
-		)
-		.sort((a, b) => b.sisteBestillingId - a.sisteBestillingId)
-		.slice(0, ANTALL_PERSONER)
-
-const useSistePersoner = (grupper: Gruppe[]) => {
+const useSistePersonerPerGruppe = (grupper: Gruppe[]) => {
 	const gruppeUrler = grupper.map(
-		(gruppe) => `/dolly-backend/api/v1/gruppe/${gruppe.id}/page/0?pageSize=${ANTALL_PERSONER}`,
+		(gruppe) =>
+			`/dolly-backend/api/v1/gruppe/${gruppe.id}/page/0?pageSize=${ANTALL_PERSONER_PER_GRUPPE}`,
 	)
 	const {
 		data: grupperMedIdenter,
-		isLoading: loadingIdenter,
-		error: errorIdenter,
+		isLoading,
+		error,
 	} = useSWR<Gruppe[], Error>(gruppeUrler.length > 0 ? gruppeUrler : null, multiFetcherAll)
 
-	const sistePersoner = grupperMedIdenter ? finnSistePersoner(grupperMedIdenter) : []
-	const pdlfIdenter = sistePersoner.filter((p) => p.master !== 'PDL').map((p) => p.ident)
-	const pdlIdenter = sistePersoner.filter((p) => p.master === 'PDL').map((p) => p.ident)
+	const identerPerGruppe = new Map<number, GruppeIdent[]>()
+	grupperMedIdenter?.forEach((gruppe) =>
+		identerPerGruppe.set(gruppe.id, (gruppe.identer ?? []).slice(0, ANTALL_PERSONER_PER_GRUPPE)),
+	)
+
+	const alleIdenter = [...identerPerGruppe.values()].flat()
+	const pdlfIdenter = alleIdenter.filter((i) => i.master !== 'PDL').map((i) => i.ident)
+	const pdlIdenter = alleIdenter.filter((i) => i.master === 'PDL').map((i) => i.ident)
 
 	const { data: pdlfPersoner, isLoading: loadingPdlf } = useSWR<any[], Error>(
 		pdlfIdenter.length > 0 ? `/testnav-pdl-forvalter/api/v1/personer?identer=${pdlfIdenter}` : null,
@@ -67,45 +89,97 @@ const useSistePersoner = (grupper: Gruppe[]) => {
 	)
 
 	return {
-		sistePersoner,
+		identerPerGruppe,
 		navnPerIdent,
-		loading: loadingIdenter,
+		loading: isLoading,
 		loadingNavn: loadingPdlf || loadingPdl,
-		error: errorIdenter,
+		error,
 	}
 }
 
 const PersonRad = ({
-	person,
+	gruppeId,
+	ident,
 	navn,
 	loadingNavn,
 }: {
-	person: SistePerson
+	gruppeId: number
+	ident: string
 	navn?: string
 	loadingNavn: boolean
 }) => (
 	<li>
-		<HjemListeLenke
-			to={`/gruppe/${person.gruppeId}`}
-			state={{ hovedperson: person.ident, visPerson: person.ident, sidetall: 0 }}
+		<PersonLenke
+			to={`/gruppe/${gruppeId}`}
+			state={{ hovedperson: ident, visPerson: ident, sidetall: 0 }}
 		>
-			<Detail textColor="subtle">{person.ident}</Detail>
+			<SilhouetteIcon aria-hidden fontSize="1.25rem" />
 			<HjemListeTekst>
 				{loadingNavn && !navn ? (
 					<Skeleton variant="text" width="60%" />
 				) : (
-					<BodyShort as="span" weight="semibold">
+					<BodyShort as="span" size="small">
 						{navn || 'Ukjent navn'}
 					</BodyShort>
 				)}
 			</HjemListeTekst>
-			<Detail textColor="subtle">Gruppe #{person.gruppeId}</Detail>
+			<Detail textColor="subtle">{ident}</Detail>
 			<ChevronRightIcon aria-hidden fontSize="1.25rem" />
-		</HjemListeLenke>
+		</PersonLenke>
 	</li>
 )
 
-const SistePersoner = ({
+const GruppeMedPersoner = ({
+	gruppe,
+	identer,
+	navnPerIdent,
+	loadingPersoner,
+	loadingNavn,
+}: {
+	gruppe: Gruppe
+	identer: GruppeIdent[]
+	navnPerIdent: Map<string, string>
+	loadingPersoner: boolean
+	loadingNavn: boolean
+}) => (
+	<li>
+		<HjemListeLenke to={`/gruppe/${gruppe.id}`}>
+			<PersonGroupIcon aria-hidden fontSize="1.25rem" />
+			<HjemListeTekst>
+				<BodyShort as="span" weight="semibold">
+					{gruppe.navn}
+				</BodyShort>
+			</HjemListeTekst>
+			<Detail textColor="subtle">
+				#{gruppe.id} · {antallPersonerTekst(gruppe.antallIdenter)}
+			</Detail>
+			<ChevronRightIcon aria-hidden fontSize="1.25rem" />
+		</HjemListeLenke>
+		<PersonUnderliste aria-label={`Siste personer i ${gruppe.navn}`}>
+			{loadingPersoner ? (
+				<IngenPersoner>
+					<Skeleton variant="text" width="50%" />
+				</IngenPersoner>
+			) : identer.length === 0 ? (
+				<IngenPersoner>
+					<Detail textColor="subtle">Ingen personer i gruppen ennå.</Detail>
+				</IngenPersoner>
+			) : (
+				identer.map((gruppeIdent) => (
+					<PersonRad
+						key={gruppeIdent.ident}
+						gruppeId={gruppe.id}
+						ident={gruppeIdent.ident}
+						navn={navnPerIdent.get(gruppeIdent.ident)}
+						loadingNavn={loadingNavn}
+					/>
+				))
+			)}
+		</PersonUnderliste>
+	</li>
+)
+
+const GrupperMedPersoner = ({
 	grupper,
 	loadingGrupper,
 	errorGrupper,
@@ -114,12 +188,13 @@ const SistePersoner = ({
 	loadingGrupper: boolean
 	errorGrupper?: Error
 }) => {
-	const { sistePersoner, navnPerIdent, loading, loadingNavn, error } = useSistePersoner(grupper)
+	const { identerPerGruppe, navnPerIdent, loading, loadingNavn, error } =
+		useSistePersonerPerGruppe(grupper)
 
-	if (loadingGrupper || loading) {
+	if (loadingGrupper) {
 		return (
 			<VStack gap="space-8">
-				{Array.from({ length: ANTALL_PERSONER }, (_, index) => (
+				{Array.from({ length: ANTALL_GRUPPER }, (_, index) => (
 					<Skeleton key={index} variant="rectangle" height="2.5rem" />
 				))}
 			</VStack>
@@ -127,20 +202,30 @@ const SistePersoner = ({
 	}
 
 	if (errorGrupper || error) {
-		return <ErrorMessage showIcon>Klarte ikke å hente personene dine.</ErrorMessage>
+		return <ErrorMessage showIcon>Klarte ikke å hente gruppene og personene dine.</ErrorMessage>
 	}
 
-	if (sistePersoner.length === 0) {
-		return <BodyShort textColor="subtle">Du har ingen personer ennå.</BodyShort>
+	if (grupper.length === 0) {
+		return (
+			<InfoCard data-color="info">
+				<InfoCard.Message icon={<InformationSquareIcon aria-hidden />}>
+					Du har ingen grupper ennå. For å opprette personer i Dolly må du først lage en gruppe.
+					Trykk på "Opprett ny gruppe" for å komme i gang.
+				</InfoCard.Message>
+			</InfoCard>
+		)
+		// return <BodyShort textColor="subtle">Du har ingen grupper ennå.</BodyShort>
 	}
 
 	return (
-		<HjemLenkeliste aria-label="Sist opprettede personer">
-			{sistePersoner.map((person) => (
-				<PersonRad
-					key={person.ident}
-					person={person}
-					navn={navnPerIdent.get(person.ident)}
+		<HjemLenkeliste aria-label="Siste grupper med personer">
+			{grupper.map((gruppe) => (
+				<GruppeMedPersoner
+					key={gruppe.id}
+					gruppe={gruppe}
+					identer={identerPerGruppe.get(gruppe.id) ?? []}
+					navnPerIdent={navnPerIdent}
+					loadingPersoner={loading}
 					loadingNavn={loadingNavn}
 				/>
 			))}
@@ -150,37 +235,54 @@ const SistePersoner = ({
 
 export const MinePersonerBoks = () => {
 	const navigate = useNavigate()
+	const [visOpprettGruppe, apneOpprettGruppe, lukkOpprettGruppe] = useBoolean(false)
 	const { currentBruker } = useCurrentBruker()
 	const brukerId = currentBruker?.representererTeam?.brukerId ?? currentBruker?.brukerId
-	const { grupper, loading, error } = useGrupper(0, ANTALL_PERSONER, brukerId)
+	const { grupper, loading, error } = useGrupper(0, ANTALL_GRUPPER, brukerId)
 
-	const sisteGrupper: Gruppe[] = grupper?.contents?.slice(0, ANTALL_PERSONER) ?? []
+	const sisteGrupper: Gruppe[] = grupper?.contents?.slice(0, ANTALL_GRUPPER) ?? []
 	const sisteGruppe = sisteGrupper[0]
-	const visOpprettKnapp = sisteGruppe && currentBruker?.brukertype !== 'BANKID'
+	const visOpprettPerson = sisteGruppe && currentBruker?.brukertype !== 'BANKID'
 
 	return (
-		<HjemBoks
-			tittel="Mine personer"
-			ikon={<SilhouetteIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
-			handlinger={
-				visOpprettKnapp && (
-					<Button
-						variant="primary"
-						size="small"
-						icon={<PlusIcon aria-hidden />}
-						disabled={sisteGruppe.erLaast}
-						onClick={() => navigate(`/gruppe/${sisteGruppe.id}/bestilling`)}
-					>
-						Opprett ny person
-					</Button>
-				)
-			}
-		>
-			<BodyShort>
-				Personer tilhører alltid en gruppe. Her ser du de siste personene du har opprettet eller
-				importert.
-			</BodyShort>
-			<SistePersoner grupper={sisteGrupper} loadingGrupper={loading} errorGrupper={error} />
-		</HjemBoks>
+		<>
+			<HjemBoks
+				tittel="Mine personer"
+				ikon={<SilhouetteIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
+				handlinger={
+					<>
+						{visOpprettPerson && (
+							<Button
+								variant="primary"
+								size="small"
+								icon={<PlusIcon aria-hidden />}
+								disabled={sisteGruppe.erLaast}
+								onClick={() => navigate(`/gruppe/${sisteGruppe.id}/bestilling`)}
+							>
+								Opprett ny person
+							</Button>
+						)}
+						<Button
+							variant="secondary"
+							size="small"
+							icon={<PlusIcon aria-hidden />}
+							onClick={apneOpprettGruppe}
+						>
+							Opprett ny gruppe
+						</Button>
+						<Button as={RouterLink} to="/gruppe" variant="tertiary" size="small">
+							Se alle grupper
+						</Button>
+					</>
+				}
+			>
+				<BodyShort>
+					Personene du oppretter eller importerer, havner alltid i en gruppe. Gruppene hjelper deg å
+					holde orden på dem. Her ser du de siste gruppene dine med de nyeste personene.
+				</BodyShort>
+				<GrupperMedPersoner grupper={sisteGrupper} loadingGrupper={loading} errorGrupper={error} />
+			</HjemBoks>
+			{visOpprettGruppe && <OpprettGruppeDialog onClose={lukkOpprettGruppe} />}
+		</>
 	)
 }
