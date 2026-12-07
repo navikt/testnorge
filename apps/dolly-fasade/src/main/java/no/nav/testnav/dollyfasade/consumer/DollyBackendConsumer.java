@@ -3,6 +3,7 @@ package no.nav.testnav.dollyfasade.consumer;
 import no.nav.testnav.dollyfasade.config.Consumers;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeleteBestillingCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeletePersonCommand;
+import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeleteStopBestillingCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeleteTestgruppeCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetAllTestgrupperCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetBestillingByFragmentCommand;
@@ -222,6 +223,13 @@ public class DollyBackendConsumer {
 
         return tokenService.exchange(serverProperties)
                 .flatMapMany(token -> new GetBestillingByFragmentCommand(webClient, fragment, token.getTokenValue())
+                        .call());
+    }
+
+    public Mono<Void> stopBestilling(Long bestillingId) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new DeleteStopBestillingCommand(webClient, bestillingId, token.getTokenValue())
                         .call());
     }
 }

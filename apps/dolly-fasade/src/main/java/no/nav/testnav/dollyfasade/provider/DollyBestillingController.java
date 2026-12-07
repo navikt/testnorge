@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -96,5 +97,12 @@ public class DollyBestillingController {
     public Mono<Void> deleteBestillingById(@PathVariable("bestillingId") Long bestillingId) {
 
         return dollyBackendConsumer.deleteBestilling(bestillingId);
+    }
+
+    @PutMapping("/{bestillingId}/stop")
+    @Operation(description = "Stopp en Bestilling med bestillingsId")
+    public Mono<Void> stopBestillingProgress(@PathVariable("bestillingId") Long bestillingId) {
+
+        return dollyBackendConsumer.stopBestilling(bestillingId);
     }
 }

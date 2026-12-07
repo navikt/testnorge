@@ -8,7 +8,7 @@ spring:
       Med API-et kan du:
 
       - Opprette, importere, berike og gjenopprette testpersoner
-      - Følge bestillingsstatus og slette bestillinger
+      - Følge bestillingsstatus, stoppe bestillinger og slette bestillinger
       - Administrere testgrupper
       - Søke etter testpersoner i Dolly og Tenor
       - Finne gruppen og sidetallet til en testperson
