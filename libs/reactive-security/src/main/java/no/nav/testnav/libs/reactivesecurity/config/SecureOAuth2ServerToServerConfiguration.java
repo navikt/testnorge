@@ -5,8 +5,10 @@ import no.nav.testnav.libs.reactivesecurity.action.GetAuthenticatedToken;
 import no.nav.testnav.libs.reactivesecurity.action.GetAuthenticatedUserId;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
 import no.nav.testnav.libs.reactivesecurity.exchange.TokenExchange;
+import no.nav.testnav.libs.reactivesecurity.exchange.tokenx.TokenXService;
 import no.nav.testnav.libs.reactivesecurity.properties.AzureAdResourceServerProperties;
 import no.nav.testnav.libs.reactivesecurity.properties.ResourceServerProperties;
+import no.nav.testnav.libs.reactivesecurity.properties.TokenxResourceServerProperties;
 import no.nav.testnav.libs.reactivesecurity.properties.TrygdeetatenAzureAdResourceServerProperties;
 import no.nav.testnav.libs.securitycore.domain.ResourceServerType;
 import no.nav.testnav.libs.securitycore.texas.TexasClient;
@@ -23,6 +25,8 @@ import static java.util.stream.Collectors.toMap;
 
 @Configuration
 @Import({
+        TokenXService.class,
+        TokenxResourceServerProperties.class,
         AzureAdResourceServerProperties.class,
         TrygdeetatenAzureAdResourceServerProperties.class,
         TokenExchange.class,
