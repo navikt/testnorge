@@ -7,7 +7,6 @@ import no.nav.dolly.domain.dto.TestidentDTO;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.jpa.Testident.Master;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;
@@ -61,7 +60,7 @@ public class IdentService {
     }
 
     @Transactional
-    public Mono<Testident> saveIdentTilGruppe(String ident, Long gruppeId, Master master, String beskrivelse) {
+    public Mono<Testident> saveIdentTilGruppe(String ident, Long gruppeId, no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster master, String beskrivelse) {
 
         return identRepository.findByIdent(ident)
                 .switchIfEmpty(Mono.just(Testident.builder()

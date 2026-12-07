@@ -1,6 +1,6 @@
 package no.nav.dolly.bestilling.skattekort.domain;
 
-import org.junit.jupiter.api.BeforeEach;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.skattekort.Resultatstatus;import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
 

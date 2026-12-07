@@ -2,7 +2,7 @@ package no.nav.dolly.metrics;
 
 import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
-import no.nav.dolly.domain.resultset.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;

@@ -6,6 +6,7 @@ import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.repository.BestillingMalRepository;
 import no.nav.dolly.repository.BestillingRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,13 +26,13 @@ class MalBestillingControllerTest extends AbstractControllerTest {
     private static final Bruker DUMMY_EN = Bruker.builder()
             .brukerId("testbruker_en")
             .brukernavn("test_en")
-            .brukertype(Bruker.Brukertype.AZURE)
+            .brukertype(BrukerType.AZURE)
             .epost("epost@test_en")
             .build();
     private static final Bruker DUMMY_TO = Bruker.builder()
             .brukerId("testbruker_to")
             .brukernavn("test_to")
-            .brukertype(Bruker.Brukertype.AZURE)
+            .brukertype(BrukerType.AZURE)
             .epost("epost@test_to")
             .build();
     private static final String IDENT = "12345678912";

@@ -1,23 +1,17 @@
 package no.nav.dolly.service;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.bestilling.pdldata.PdlDataConsumer;
 import no.nav.dolly.consumer.brukerservice.BrukerServiceConsumer;
 import no.nav.dolly.consumer.brukerservice.dto.BrukereDTO;
 import no.nav.dolly.domain.dto.TestidentDTO;
 import no.nav.dolly.domain.jpa.Bruker;
-import no.nav.dolly.domain.jpa.Bruker.Brukertype;
 import no.nav.dolly.domain.jpa.BrukerFavoritter;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.projection.GruppeFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.GruppeFragment;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsLockTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsOpprettEndreTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppeMedBestillingId;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppePage;
 import no.nav.dolly.exceptions.DollyFunctionalException;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.mapper.MappingContextUtils;
@@ -27,6 +21,12 @@ import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.dolly.repository.TransaksjonMappingRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppePage;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -52,7 +52,6 @@ import static org.apache.commons.lang3.BooleanUtils.isTrue;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class TestgruppeService {
@@ -134,7 +133,7 @@ public class TestgruppeService {
     private Mono<Boolean> harTilgang(Long gruppeId) {
 
         return brukerService.fetchOrCreateBruker()
-                .filter(bruker -> Brukertype.BANKID == bruker.getBrukertype())
+                .filter(bruker -> BrukerType.BANKID == bruker.getBrukertype())
                 .flatMap(bruker -> brukerServiceConsumer.getKollegaerIOrganisasjon(bruker.getBrukerId())
                         .map(BrukereDTO::getBrukere)
                         .map(TestgruppeService::getGyldigeBrukere)
@@ -156,7 +155,7 @@ public class TestgruppeService {
 
         return brukerService.fetchOrCreateBruker()
                 .flatMap(bruker ->
-                        (bruker.getBrukertype() == Brukertype.BANKID
+                        (bruker.getBrukertype() == BrukerType.BANKID
                                 ? brukerServiceConsumer.getKollegaerIOrganisasjon(bruker.getBrukerId())
                                 .map(BrukereDTO::getBrukere)
                                 .map(TestgruppeService::getGyldigeBrukere)
@@ -211,6 +210,12 @@ public class TestgruppeService {
                     tuple.getT1().setDatoEndret(LocalDate.now());
                     return tuple.getT1();
                 })
+                .flatMap(testgruppe -> brukerRepository.findById(testgruppe.getOpprettetAvId())
+                        .zipWith(Mono.just(testgruppe)))
+                .map(tuple -> {
+                    tuple.getT2().setOpprettetAv(tuple.getT1());
+                    return tuple.getT2();
+                })
                 .flatMap(testgruppeRepository::save);
     }
 
@@ -225,8 +230,8 @@ public class TestgruppeService {
                                         .collectList(),
                                 testgruppeRepository.countByOpprettetAvId(bruker.getId()));
 
-                    } else if (bruker.getBrukertype() == Brukertype.AZURE ||
-                               bruker.getBrukertype() == Brukertype.TEAM) {
+                    } else if (bruker.getBrukertype() == BrukerType.AZURE ||
+                               bruker.getBrukertype() == BrukerType.TEAM) {
 
                         return Mono.zip(Mono.just(bruker),
                                 testgruppeRepository.findByOrderByIdDesc(PageRequest.of(pageNo, pageSize, Sort.by("id").descending()))
@@ -321,7 +326,7 @@ public class TestgruppeService {
                 .flatMap(testgruppeRepository::save);
     }
 
-    public Mono<String> leggTilIdent(Long gruppeId, String ident, Testident.Master master) {
+    public Mono<String> leggTilIdent(Long gruppeId, String ident, Identmaster master) {
 
         return fetchTestgruppeById(gruppeId)
                 .flatMap(testgruppe -> identService.saveIdentTilGruppe(ident, testgruppe.getId(), master, null))

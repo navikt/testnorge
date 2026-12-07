@@ -5,7 +5,7 @@ import no.nav.dolly.config.ApplicationConfig;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.jpa.Testident;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.service.TransactionHelperService;
@@ -350,14 +350,14 @@ class PersonServiceClientTest {
     private DollyPerson pdlfPerson() {
         return DollyPerson.builder()
                 .ident(IDENT)
-                .master(Testident.Master.PDLF)
+                .master(Identmaster.PDLF)
                 .build();
     }
 
     private DollyPerson dollyPerson() {
         return DollyPerson.builder()
                 .ident(IDENT)
-                .master(Testident.Master.PDL)
+                .master(Identmaster.PDL)
                 .build();
     }
 }

@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: dolly-fasade
+    version: 1
+    description: |-
+      Fasade som gir tilgang til utvalgte Dolly-tjenester gjennom ett API.
+
+      Med API-et kan du:
+
+      - Opprette, importere, berike og gjenopprette testpersoner
+      - Følge bestillingsstatus, stoppe bestillinger og slette bestillinger
+      - Administrere testgrupper
+      - Søke etter testpersoner i Dolly og Tenor
+      - Finne gruppen og sidetallet til en testperson
+      - Søke etter Dolly- og Test-Norge-personer med deler av ident eller navn
+      - Finne testgrupper og bestillinger med fragmentsøk
+      - Hente personopplysninger fra PDL
+      - Slette personer i Dolly
+      - Validere testidenter og sjekke om de er tilgjengelige for oppretting
+      - Hente bestillingsmaler for en bestemt bruker, på tvers av brukere eller blant felles maler
+      - Hente en oversikt over bestillingsmaler
+      - Hente informasjon om pålogget bruker
+
+      Tilgang krever et Entra ID-token for nav.no-tenant.
+  config:
+    import: "dolly-application.yml"
+  security:
+    oauth2:
+      resourceserver:
+        aad:
+          issuer-uri: ${AZURE_OPENID_CONFIG_ISSUER}
+  main:
+    allow-bean-definition-overriding: true
+
+
+management:
+  health:
+    elasticsearch:
+      enabled: false
+
+spring.jmx.enabled: true
+server.tomcat.mbeanregistry.enabled: true
+
+consumers:
+  ident-pool:
+    url: http://testnav-ident-pool.dolly.svc.cluster.local
+    cluster: dev-gcp
+    namespace: dolly
+    name: testnav-ident-pool
+  person-service:
+    name: testnav-person-service
+    namespace: dolly
+    url: http://testnav-person-service.dolly.svc.cluster.local
+    cluster: dev-gcp
+  tenor-search-service:
+    cluster: dev-gcp
+    namespace: dolly
+    name: testnav-tenor-search-service
+    url: http://testnav-tenor-search-service.dolly.svc.cluster.local
+  dolly-backend:
+    cluster: dev-gcp
+    namespace: dolly
+    name: dolly-backend
+    url: http://dolly-backend.dolly.svc.cluster.local
+  pdl-forvalter:
+    cluster: dev-gcp
+    namespace: dolly
+    name: testnav-pdl-forvalter
+    url: http://testnav-pdl-forvalter.dolly.svc.cluster.local
+  dolly-search-service:
+    cluster: dev-gcp
+    namespace: dolly
+    name: testnav-dolly-search-service
+    url: http://testnav-dolly-search-service.dolly.svc.cluster.local

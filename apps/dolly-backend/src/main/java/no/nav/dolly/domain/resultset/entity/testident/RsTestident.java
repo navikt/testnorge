@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import no.nav.dolly.domain.jpa.Testident;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 
 import java.util.List;
 
@@ -18,5 +18,5 @@ public class RsTestident {
     private Boolean iBruk;
     private String beskrivelse;
     private List<Long> bestillingId;
-    private Testident.Master master;
+    private Identmaster master;
 }

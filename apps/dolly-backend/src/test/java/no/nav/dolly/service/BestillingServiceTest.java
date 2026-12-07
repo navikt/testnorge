@@ -9,8 +9,8 @@ import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.projection.BestillingFragment;
-import no.nav.dolly.domain.resultset.RsDollyBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.BestillingFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestilling;
 import no.nav.dolly.exceptions.DollyFunctionalException;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BestillingKontrollRepository;
@@ -162,6 +162,25 @@ class BestillingServiceTest {
         verify(bestillingRepository).save(bestilling);
         verify(bestillingKontrollRepository).findByBestillingId(BEST_ID);
         verify(bestillingKontrollRepository).save(any(BestillingKontroll.class));
+    }
+
+    @Test
+    void shouldRejectCancellationOfCompletedBestilling() {
+
+        var bestilling = Bestilling.builder().id(BEST_ID).ferdig(true).build();
+        when(bestillingRepository.findByIdAndLock(BEST_ID)).thenReturn(Mono.just(bestilling));
+
+        StepVerifier.create(bestillingService.cancelBestilling(BEST_ID))
+                .expectErrorSatisfies(error ->
+                        org.assertj.core.api.Assertions.assertThat(error)
+                                .isInstanceOf(DollyFunctionalException.class)
+                                .hasMessage("Bestilling %d er allerede ferdigstilt og kan ikke endres"
+                                        .formatted(BEST_ID)))
+                .verify();
+
+        verify(bestillingRepository).findByIdAndLock(BEST_ID);
+        verify(bestillingRepository, never()).save(any());
+        verifyNoInteractions(bestillingKontrollRepository, bestillingProgressRepository, brukerService);
     }
 
     @Test

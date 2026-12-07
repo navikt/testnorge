@@ -5,7 +5,7 @@ import ma.glasnost.orika.MapperFactory;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.domain.resultset.medl.MedlData;
 import no.nav.dolly.domain.resultset.medl.MedlDataResponse;
-import no.nav.dolly.domain.resultset.medl.RsMedl;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.medl.RsMedl;
 import no.nav.dolly.mapper.MappingStrategy;
 import org.springframework.stereotype.Component;
 

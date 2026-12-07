@@ -22,7 +22,7 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 import static java.time.LocalDateTime.now;
-import static no.nav.dolly.domain.jpa.Bruker.Brukertype.TEAM;
+import static no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType.TEAM;
 
 public abstract class AbstractIntegrasjonTest extends AbstractDollyTest {
 

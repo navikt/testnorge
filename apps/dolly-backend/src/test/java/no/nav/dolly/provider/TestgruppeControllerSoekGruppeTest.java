@@ -2,7 +2,7 @@ package no.nav.dolly.provider;
 
 import no.nav.dolly.consumer.brukerservice.dto.BrukereDTO;
 import no.nav.dolly.domain.jpa.Bruker;
-import no.nav.dolly.domain.projection.GruppeFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.GruppeFragment;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -9,7 +9,7 @@ import no.nav.dolly.bestilling.tagshendelseslager.command.TagsSlettingCommand;
 import no.nav.dolly.bestilling.tagshendelseslager.dto.HendelselagerResponse;
 import no.nav.dolly.bestilling.tagshendelseslager.dto.TagsOpprettingResponse;
 import no.nav.dolly.config.Consumers;
-import no.nav.dolly.domain.resultset.Tags;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
 import no.nav.dolly.metrics.Timed;
 import no.nav.dolly.util.JacksonExchangeStrategyUtil;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;

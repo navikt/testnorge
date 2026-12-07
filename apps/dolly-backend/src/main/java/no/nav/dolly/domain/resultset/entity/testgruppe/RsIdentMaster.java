@@ -1,9 +1,9 @@
 package no.nav.dolly.domain.resultset.entity.testgruppe;
 
-import no.nav.dolly.domain.jpa.Testident;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
 
 public record RsIdentMaster(
         String ident,
-        Testident.Master master
+        Identmaster master
 ) {
 }

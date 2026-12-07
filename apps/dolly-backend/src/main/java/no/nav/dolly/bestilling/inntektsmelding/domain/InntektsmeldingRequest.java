@@ -4,11 +4,11 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import no.nav.dolly.domain.resultset.inntektsmeldingstub.AarsakTilInnsendingType;
-import no.nav.dolly.domain.resultset.inntektsmeldingstub.AarsakTilUtsettelseType;
-import no.nav.dolly.domain.resultset.inntektsmeldingstub.AarsakVedEndringType;
-import no.nav.dolly.domain.resultset.inntektsmeldingstub.BegrunnelseForReduksjonEllerIkkeUtbetaltType;
-import no.nav.dolly.domain.resultset.inntektsmeldingstub.NaturalytelseType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.AarsakTilInnsendingType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.AarsakTilUtsettelseType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.AarsakVedEndringType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.BegrunnelseForReduksjonEllerIkkeUtbetaltType;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektsmeldingstub.NaturalytelseType;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

@@ -4,7 +4,7 @@ import ma.glasnost.orika.MapperFacade;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.henvendelse.dto.HenvendelseMeldingRequest;
 import no.nav.dolly.bestilling.henvendelse.dto.HenvendelseSamtalereferatRequest;
-import no.nav.dolly.domain.resultset.henvendelse.RsHenvendelse;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.henvendelse.RsHenvendelse;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.mapper.utils.MapperTestUtils;
 import org.junit.jupiter.api.BeforeEach;
