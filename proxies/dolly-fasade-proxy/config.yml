@@ -2,12 +2,12 @@
 apiVersion: nais.io/v1
 kind: AzureAdApplication
 metadata:
-  name: testnav-dolly-fasade-proxy-nav
+  name: dolly-fasade-proxy
   namespace: dolly
   labels:
     team: dolly
 spec:
-  secretName: azure-dolly-fasade-proxy-nav
+  secretName: azure-testnav-dolly-fasade-proxy-nav
   secretKeyPrefix: "AZURE_NAV"
   tenant: nav.no
 ---
