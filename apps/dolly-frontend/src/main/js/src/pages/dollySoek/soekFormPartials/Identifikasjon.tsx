@@ -15,11 +15,7 @@ export const Identifikasjon = ({ handleChange }: any) => {
 				placeholder="Skriv inn ident ..."
 				size="large"
 				onBlur={(val: SyntheticEvent) =>
-					handleChange(
-						val?.target?.value || null,
-						`${personPath}.ident`,
-						`Ident: ${val?.target?.value}`,
-					)
+					handleChange(val?.target?.value || null, `${personPath}.ident`)
 				}
 			/>
 			<div style={{ marginLeft: '-20px', marginRight: '20px', paddingTop: '5px' }}>
@@ -33,32 +29,28 @@ export const Identifikasjon = ({ handleChange }: any) => {
 				size="small"
 				placeholder="Velg identtype ..."
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val?.value || null, `${personPath}.identtype`, `Identtype: ${val?.value}`)
+					handleChange(val?.value || null, `${personPath}.identtype`)
 				}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harFalskIdentitet`}
 				label="Har falsk identitet"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${personPath}.harFalskIdentitet`, 'Har falsk identitet')
+					handleChange(val.target.checked, `${personPath}.harFalskIdentitet`)
 				}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harUtenlandskIdentifikasjonsnummer`}
 				label="Har utenlandsk identitet"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						val.target.checked,
-						`${personPath}.harUtenlandskIdentifikasjonsnummer`,
-						'Har utenlandsk identifikasjonsnummer',
-					)
+					handleChange(val.target.checked, `${personPath}.harUtenlandskIdentifikasjonsnummer`)
 				}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harNyIdentitet`}
 				label="Har ny identitet"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${personPath}.harNyIdentitet`, 'Har ny identitet')
+					handleChange(val.target.checked, `${personPath}.harNyIdentitet`)
 				}
 			/>
 		</SoekKategori>

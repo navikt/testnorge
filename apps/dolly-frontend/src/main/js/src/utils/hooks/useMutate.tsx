@@ -7,7 +7,7 @@ export const REGEX_BACKEND_ORGANISASJONER = /^\/dolly-backend\/api\/v1\/organisa
 export const REGEX_BACKEND_TRANSAKSJONID = /^\/dolly-backend\/api\/v1\/transaksjonid/
 export const REGEX_TESTNAV = /\/testnav-/
 export const REGEX_TEMPLATE_SEARCH_MALER =
-	/^\/testnav-template-search-service\/api\/v1\/tenor\/maler\/personer/
+	/^\/testnav-template-search-service\/api\/v1\/(tenor|dolly)\/maler\/personer/
 
 export const useMatchMutate = () => {
 	const { cache, mutate } = useSWRConfig()

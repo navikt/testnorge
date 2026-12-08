@@ -240,10 +240,6 @@ export default class DollyEndpoints {
 		return `${brukerBase}/representererTeam`
 	}
 
-	static lagreSoek(soekType: string) {
-		return `${uri}/soek?soekType=${soekType}`
-	}
-
 	static dashboardBestillinger(year: number, month: string) {
 		return `${uri}/dashboard/bestillinger?year=${year}&month=${month}`
 	}

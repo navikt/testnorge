@@ -19,101 +19,63 @@ export const FolkeregisteretAdresse = ({ handleChange }: any) => {
 				name="adresser.adresseGradering"
 				options={createOptions(adresseGraderingOptions?.data)}
 				label="Adressegradering"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'adresser.adresseGradering',
-						`Adressegradering: ${codeToNorskLabel(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'adresser.adresseGradering')}
 				isLoading={loadingAdresseGradering}
 			/>
 			<FormSelect
 				name="adresser.kommunenummer"
 				label="Kommunenummer"
 				kodeverk={AdresseKodeverk.Kommunenummer}
-				onChange={(val: Option) =>
-					handleChange(val?.value, 'adresser.kommunenummer', `Kommunenummer: ${val?.value}`)
-				}
+				onChange={(val: Option) => handleChange(val?.value, 'adresser.kommunenummer')}
 				size="large"
 			/>
 			<FormSelect
 				name="adresser.harAdresseSpesialtegn"
 				options={Options('boolean')}
 				label="Har spesialtegn i adresse"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value,
-						'adresser.harAdresseSpesialtegn',
-						`Har spesialtegn i adresse: ${oversettBoolean(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value, 'adresser.harAdresseSpesialtegn')}
 			/>
 			<div className="flexbox--flex-wrap">
 				<FormCheckbox
 					name="adresser.harBostedsadresse"
 					label="Har bostedsadresse"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'adresser.harBostedsadresse',
-							'Har bostedsadresse',
-						)
+						handleChange(val?.target?.checked || undefined, 'adresser.harBostedsadresse')
 					}
 				/>
 				<FormCheckbox
 					name="avansert.harBostedsadresseHistorikk"
 					label="Har bostedsadressehistorikk"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'avansert.harBostedsadresseHistorikk',
-							'Har bostedsadressehistorikk',
-						)
+						handleChange(val?.target?.checked || undefined, 'avansert.harBostedsadresseHistorikk')
 					}
 				/>
 				<FormCheckbox
 					name="adresser.harOppholdAnnetSted"
 					label="Har opphold annet sted"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'adresser.harOppholdAnnetSted',
-							'Har opphold annet sted',
-						)
+						handleChange(val?.target?.checked || undefined, 'adresser.harOppholdAnnetSted')
 					}
 				/>
 				<FormCheckbox
 					name="adresser.harPostadresseNorge"
 					label="Har postadresse i Norge"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'adresser.harPostadresseNorge',
-							'Har postadresse i Norge',
-						)
+						handleChange(val?.target?.checked || undefined, 'adresser.harPostadresseNorge')
 					}
 				/>
 				<FormCheckbox
 					name="adresser.harPostadresseUtland"
 					label="Har postadresse i utlandet"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'adresser.harPostadresseUtland',
-							'Har postadresse i utlandet',
-						)
+						handleChange(val?.target?.checked || undefined, 'adresser.harPostadresseUtland')
 					}
 				/>
 				<FormCheckbox
 					name="adresser.harKontaktadresseDoedsbo"
 					label="Har kontaktadresse for dødsbo"
 					onChange={(val: any) =>
-						handleChange(
-							val?.target?.checked || undefined,
-							'adresser.harKontaktadresseDoedsbo',
-							'Har kontaktadresse for dødsbo',
-						)
+						handleChange(val?.target?.checked || undefined, 'adresser.harKontaktadresseDoedsbo')
 					}
 				/>
 			</div>

@@ -2,7 +2,7 @@ spring:
   application:
     version: 1
     name: testnav-template-search-service
-    description: Tjeneste som lagrer søkemaler for Tenor-søk
+    description: Tjeneste som lagrer søkemaler for Tenor-søket og Dolly-søket
   config:
     import: "classpath:dolly-application.yml"
   flyway:

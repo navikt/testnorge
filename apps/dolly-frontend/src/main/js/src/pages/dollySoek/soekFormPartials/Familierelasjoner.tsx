@@ -19,11 +19,7 @@ export const Familierelasjoner = ({ handleChange }: any) => {
 						size="large"
 						placeholder="Velg sivilstand ..."
 						onChange={(val: SyntheticEvent) =>
-							handleChange(
-								val?.value || null,
-								`${personPath}.sivilstand`,
-								`Sivilstand: ${codeToNorskLabel(val?.value)}`,
-							)
+							handleChange(val?.value || null, `${personPath}.sivilstand`)
 						}
 					/>
 					<FormTextInput
@@ -31,11 +27,7 @@ export const Familierelasjoner = ({ handleChange }: any) => {
 						placeholder="Antall relasjoner ..."
 						type="number"
 						onBlur={(val: SyntheticEvent) =>
-							handleChange(
-								val?.target?.value || null,
-								`${personPath}.antallRelasjoner`,
-								`Antall familierelasjoner: ${val?.target?.value}`,
-							)
+							handleChange(val?.target?.value || null, `${personPath}.antallRelasjoner`)
 						}
 					/>
 					<div style={{ marginLeft: '-20px', marginTop: '5px' }}>
@@ -50,35 +42,35 @@ export const Familierelasjoner = ({ handleChange }: any) => {
 				name={`${personPath}.harBarn`}
 				label="Har barn"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${personPath}.harBarn`, 'Har barn')
+					handleChange(val.target.checked, `${personPath}.harBarn`)
 				}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harForeldre`}
 				label="Har foreldre"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${personPath}.harForeldre`, 'Har foreldre')
+					handleChange(val.target.checked, `${personPath}.harForeldre`)
 				}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harDoedfoedtBarn`}
 				label="Har dødfødt barn"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${personPath}.harDoedfoedtBarn`, 'Har dødfødt barn')
+					handleChange(val.target.checked, `${personPath}.harDoedfoedtBarn`)
 				}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harForeldreAnsvar`}
 				label="Har foreldreansvar"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${personPath}.harForeldreAnsvar`, 'Har foreldreansvar')
+					handleChange(val.target.checked, `${personPath}.harForeldreAnsvar`)
 				}
 			/>
 			<FormCheckbox
 				name={`${adressePath}.harDeltBosted`}
 				label="Har delt bosted"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(val.target.checked, `${adressePath}.harDeltBosted`, 'Har delt bosted')
+					handleChange(val.target.checked, `${adressePath}.harDeltBosted`)
 				}
 			/>
 		</SoekKategori>

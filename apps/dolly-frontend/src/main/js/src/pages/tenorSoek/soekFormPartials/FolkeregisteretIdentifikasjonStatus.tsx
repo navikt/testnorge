@@ -31,140 +31,80 @@ export const FolkeregisteretIdentifikasjonStatus = ({ handleChange, handleChange
 				name="identifikator"
 				label="Fødselsnummer / D-nummer"
 				// @ts-ignore
-				onBlur={(val: any) =>
-					handleChange(
-						val?.target?.value || null,
-						'identifikator',
-						`Fødselsnummer/D-nummer: ${val?.target?.value}`,
-					)
-				}
+				onBlur={(val: any) => handleChange(val?.target?.value || null, 'identifikator')}
 				visHvisAvhuket={false}
 			/>
 			<FormSelect
 				name="identifikatorType"
 				options={createOptions(identifikatorTypeOptions?.data, true)}
 				label="Identifikatortype"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'identifikatorType',
-						`Identifikatortype: ${codeToNorskLabel(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'identifikatorType')}
 				isLoading={loadingIdentifikatorType}
 			/>
 			<FormDatepicker
 				name="foedselsdato.fraOgMed"
 				label="Fødselsdato f.o.m."
-				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						val || null,
-						'foedselsdato.fraOgMed',
-						`Fødselsdato f.o.m.: ${formatDate(val)}`,
-					)
-				}
+				onChange={(val: SyntheticEvent) => handleChange(val || null, 'foedselsdato.fraOgMed')}
 				visHvisAvhuket={false}
 			/>
 			<FormDatepicker
 				name="foedselsdato.tilOgMed"
 				label="Fødselsdato t.o.m."
-				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						val || null,
-						'foedselsdato.tilOgMed',
-						`Fødselsdato t.o.m.: ${formatDate(val)}`,
-					)
-				}
+				onChange={(val: SyntheticEvent) => handleChange(val || null, 'foedselsdato.tilOgMed')}
 				visHvisAvhuket={false}
 			/>
 			<FormDatepicker
 				name="doedsdato.fraOgMed"
 				label="Dødsdato f.o.m."
-				onChange={(val: SyntheticEvent) =>
-					handleChange(val || null, 'doedsdato.fraOgMed', `Dødsdato f.o.m.: ${formatDate(val)}`)
-				}
+				onChange={(val: SyntheticEvent) => handleChange(val || null, 'doedsdato.fraOgMed')}
 				visHvisAvhuket={false}
 			/>
 			<FormDatepicker
 				name="doedsdato.tilOgMed"
 				label="Dødsdato t.o.m."
-				onChange={(val: SyntheticEvent) =>
-					handleChange(val || null, 'doedsdato.tilOgMed', `Dødsdato t.o.m.: ${formatDate(val)}`)
-				}
+				onChange={(val: SyntheticEvent) => handleChange(val || null, 'doedsdato.tilOgMed')}
 				visHvisAvhuket={false}
 			/>
 			<FormSelect
 				name="kjoenn"
 				options={createOptions(kjoennOptions?.data)}
 				label="Kjønn"
-				onChange={(val: any) =>
-					handleChange(val?.value || null, 'kjoenn', `Kjønn: ${codeToNorskLabel(val?.value)}`)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'kjoenn')}
 				isLoading={loadingKjoenn}
 			/>
 			<FormSelect
 				name="personstatus"
 				options={createOptions(personstatusOptions?.data)}
 				label="Personstatus"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'personstatus',
-						`Personstatus: ${codeToNorskLabel(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'personstatus')}
 				isLoading={loadingPersonstatus}
 			/>
 			<FormSelect
 				name="sivilstand"
 				options={createOptions(sivilstatusOptions?.data)}
 				label="Sivilstand"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'sivilstand',
-						`Sivilstand: ${codeToNorskLabel(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'sivilstand')}
 				isLoading={loadingSivilstatus}
 			/>
 			<FormSelect
 				name="identitetsgrunnlagStatus"
 				options={createOptions(identitetsgrunnlagStatusOptions?.data)}
 				label="Identitetsgrunnlagsstatus"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'identitetsgrunnlagStatus',
-						`Identitetsgrunnlagsstatus: ${codeToNorskLabel(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'identitetsgrunnlagStatus')}
 				isLoading={loadingIdentgrunnlag}
 			/>
 			<FormSelect
 				name="adressebeskyttelse"
 				options={createOptions(adressebeskyttelseOptions?.data)}
 				label="Adressebeskyttelse"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'adressebeskyttelse',
-						`Adressebeskyttelse: ${codeToNorskLabel(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'adressebeskyttelse')}
 				isLoading={loadingAdressebeskyttelse}
 			/>
 			<FormSelect
 				name="harFalskIdentitet"
 				options={Options('boolean')}
 				label="Har falsk identitet"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value,
-						'harFalskIdentitet',
-						`Har falsk identitet: ${oversettBoolean(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value, 'harFalskIdentitet')}
 			/>
 			<div className="flexbox--full-width">
 				<FormSelect
@@ -177,7 +117,6 @@ export const FolkeregisteretIdentifikasjonStatus = ({ handleChange, handleChange
 						handleChangeList(
 							val?.map((item: any) => item.value) || null,
 							'utenlandskPersonIdentifikasjon',
-							'Utenlandsk ident.nr.type',
 						)
 					}}
 					isLoading={loadingUtenlandsid}
@@ -188,11 +127,7 @@ export const FolkeregisteretIdentifikasjonStatus = ({ handleChange, handleChange
 				data-testid={TestComponentSelectors.CHECKBOX_TENORSOEK}
 				label="Har legitimasjonsdokument"
 				onChange={(val: any) =>
-					handleChange(
-						val?.target?.checked || undefined,
-						'harLegitimasjonsdokument',
-						'Har legitimasjonsdokument',
-					)
+					handleChange(val?.target?.checked || undefined, 'harLegitimasjonsdokument')
 				}
 			/>
 		</SoekKategori>

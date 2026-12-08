@@ -2,14 +2,16 @@ package no.nav.testnav.apps.templatesearchservice.consumers.command;
 
 import lombok.RequiredArgsConstructor;
 import no.nav.testnav.apps.templatesearchservice.consumers.dto.BrukereDTO;
-import no.nav.testnav.apps.templatesearchservice.exception.BrukerServiceUnavailableException;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
 import no.nav.testnav.libs.reactivecore.web.WebClientHeader;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Mono;
 
 import java.time.Duration;
 import java.util.concurrent.Callable;
+
+import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
 
 @RequiredArgsConstructor
 public class GetUsersInSameOrgCommand implements Callable<Mono<BrukereDTO>> {
@@ -33,7 +35,7 @@ public class GetUsersInSameOrgCommand implements Callable<Mono<BrukereDTO>> {
                 .bodyToMono(BrukereDTO.class)
                 .timeout(TIMEOUT)
                 .retryWhen(WebClientError.is5xxException())
-                .onErrorMap(error -> new BrukerServiceUnavailableException(
-                        "Kunne ikke hente tilgjengelige malbrukere i samme org.", error));
+                .onErrorMap(error -> new ResponseStatusException(
+                        SERVICE_UNAVAILABLE, "Tilgjengelige malbrukere kunne ikke hentes.", error));
     }
 }

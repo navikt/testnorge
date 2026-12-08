@@ -2,16 +2,13 @@ import Title from '../../components/title'
 import { useTenorOversikt } from '@/utils/hooks/useTenorSoek'
 import { SoekForm } from '@/pages/tenorSoek/SoekForm'
 import { TreffListe } from '@/pages/tenorSoek/resultatVisning/TreffListe'
-import React, { Suspense, useEffect, useRef, useState } from 'react'
+import React, { Suspense, useEffect, useState } from 'react'
 import styled from 'styled-components'
 import Loading from '@/components/ui/loading/Loading'
-import { SisteSoek, soekType } from '@/components/ui/soekForm/SisteSoek'
 import { useForm } from 'react-hook-form'
 import { isDate } from 'date-fns'
 import { fixTimezone } from '@/components/ui/form/formUtils'
-import { DollyApi } from '@/service/Api'
 import { tenorSoekLocalStorageKey, tenorSoekStateLocalStorageKey } from './constants'
-import { getLabel } from '@/components/ui/soekForm/utils'
 import { Button } from '@navikt/ds-react'
 import {
 	ChevronDownDoubleIcon,
@@ -19,6 +16,8 @@ import {
 	ExclamationmarkTriangleIcon,
 } from '@navikt/aksel-icons'
 import { SoekMalVelger } from '@/components/ui/soekMaler/SoekMalVelger'
+import { fjernTommeVerdier } from '@/components/ui/soekMaler/soekMalUtils'
+import { SoekMalTyper } from '@/components/ui/soekMaler/soekMalTyper'
 
 export { tenorSoekLocalStorageKey, tenorSoekStateLocalStorageKey }
 
@@ -49,23 +48,6 @@ const NavigateButton = styled(Button)`
 `
 
 export default () => {
-	const [lagreSoekRequest, setLagreSoekRequest] = useState({})
-	const lagreSoekRequestRef = useRef(lagreSoekRequest)
-
-	useEffect(() => {
-		lagreSoekRequestRef.current = lagreSoekRequest
-	}, [lagreSoekRequest])
-
-	useEffect(() => {
-		return () => {
-			if (Object.keys(lagreSoekRequestRef.current).length > 0) {
-				DollyApi.lagreSoek(lagreSoekRequestRef.current, soekType.tenor)
-					.then((response) => console.log(response))
-					.catch((error) => console.error(error))
-			}
-		}
-	}, [])
-
 	const initialRequest = localStorage.getItem(tenorSoekLocalStorageKey)
 		? JSON.parse(localStorage.getItem(tenorSoekLocalStorageKey) as string)
 		: {}
@@ -199,85 +181,31 @@ export default () => {
 		window.scrollTo({ top: treff, behavior: 'smooth' })
 	}
 
-	function getUpdatedRequest(request: any) {
-		for (let key of Object.keys(request)) {
-			if (request[key] === '' || request[key] === null || request[key] === undefined) {
-				delete request[key]
-			} else if (typeof request[key] === 'object' && !(request[key] instanceof Date)) {
-				request[key] = getUpdatedRequest(request[key])
-				if (Object.keys(request[key]).length === 0) {
-					delete request[key]
-				} else {
-					request[key] = getUpdatedRequest(request[key])
-				}
-			}
-		}
-		return Array.isArray(request) ? request.filter((val) => val) : request
+	const oppdaterRequest = () => {
+		const request = fjernTommeVerdier(watch())
+		setRequest({ ...request })
+		setMarkertePersoner([])
+		mutate()
 	}
 
-	const handleChange = (value: any, path: string, label: string) => {
+	const handleChange = (value: any, path: string) => {
 		if (isDate(value)) {
 			value = fixTimezone(value)
 		}
 		setValue(path, value)
-		const request = getUpdatedRequest(watch())
-		setRequest({ ...request })
-		setMarkertePersoner([])
-		mutate()
-
-		if (value || typeof value === 'boolean') {
-			setLagreSoekRequest({
-				...lagreSoekRequest,
-				[path]: {
-					path: path,
-					value: value,
-					label: label,
-				},
-			})
-		} else {
-			setLagreSoekRequest({
-				...lagreSoekRequest,
-				[path]: undefined,
-			})
-		}
+		oppdaterRequest()
 	}
 
-	const handleChangeList = (value: any, path: string, label: string) => {
+	const handleChangeList = (value: any, path: string) => {
 		setValue(path, value)
-		const request = getUpdatedRequest(watch())
-		setRequest({ ...request })
-		setMarkertePersoner([])
-		mutate()
-
-		if (value?.length > 0) {
-			const request = value.map((i) => ({
-				path: path,
-				value: i,
-				label: getLabel(i, lagreSoekRequest, path, label),
-			}))
-			setLagreSoekRequest({
-				...lagreSoekRequest,
-				[path]: request,
-			})
-		} else {
-			setLagreSoekRequest({
-				...lagreSoekRequest,
-				[path]: [],
-			})
-		}
+		oppdaterRequest()
 	}
 
 	const emptyCategory = (paths: Array<string>) => {
-		const lagreSoekRequestClone = { ...lagreSoekRequest }
 		paths.forEach((path: string) => {
 			setValue(path, undefined)
-			delete lagreSoekRequestClone[path]
 		})
-		const request = getUpdatedRequest(watch())
-		setRequest({ ...request })
-		setMarkertePersoner([])
-		setLagreSoekRequest(lagreSoekRequestClone)
-		mutate()
+		oppdaterRequest()
 	}
 
 	const ingenTreff = response?.data?.data?.treff < 1
@@ -298,14 +226,7 @@ export default () => {
 				<div className="flexbox--align-center--justify-start">
 					<Title title="Søk etter personer i Tenor (Test-Norge)" />
 				</div>
-				{/*SoekMalVelger erstatter SisteSoek, skjules i en overgangsfase i tilfelle brukerne klager, så den evt. kan gjeninnfoeres.*/}
-				{/*<SisteSoek*/}
-				{/*	type={soekType.tenor}*/}
-				{/*	formValues={formMethods.watch()}*/}
-				{/*	handleChange={handleChange}*/}
-				{/*	handleChangeList={handleChangeList}*/}
-				{/*/>*/}
-				<SoekMalVelger velgMal={velgSoekMal} />
+				<SoekMalVelger soekType={SoekMalTyper.TENOR} velgMal={velgSoekMal} />
 				<div className="flexbox--flex-wrap">
 					<NavigateButton
 						variant={loading || ingenTreff ? 'primary-neutral' : 'primary'}

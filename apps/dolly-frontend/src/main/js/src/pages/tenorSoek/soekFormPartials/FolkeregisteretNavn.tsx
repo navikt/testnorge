@@ -14,13 +14,7 @@ export const FolkeregisteretNavn = ({ handleChange }: any) => {
 				label="Lengde på navn f.o.m."
 				type="number"
 				// @ts-ignore
-				onBlur={(val: any) =>
-					handleChange(
-						val?.target?.value || null,
-						'navn.navnLengde.fraOgMed',
-						`Lengde på navn f.o.m.: ${val?.target?.value}`,
-					)
-				}
+				onBlur={(val: any) => handleChange(val?.target?.value || null, 'navn.navnLengde.fraOgMed')}
 				visHvisAvhuket={false}
 			/>
 			<FormTextInput
@@ -28,44 +22,26 @@ export const FolkeregisteretNavn = ({ handleChange }: any) => {
 				label="Lengde på navn t.o.m."
 				type="number"
 				// @ts-ignore
-				onBlur={(val: any) =>
-					handleChange(
-						val?.target?.value || null,
-						'navn.navnLengde.tilOgMed',
-						`Lengde på navn t.o.m.: ${val?.target?.value}`,
-					)
-				}
+				onBlur={(val: any) => handleChange(val?.target?.value || null, 'navn.navnLengde.tilOgMed')}
 				visHvisAvhuket={false}
 			/>
 			<FormSelect
 				name="navn.harFlereFornavn"
 				options={Options('boolean')}
 				label="Har flere fornavn"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value,
-						'navn.harFlereFornavn',
-						`Har flere fornavn: ${oversettBoolean(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value, 'navn.harFlereFornavn')}
 			/>
 			<FormSelect
 				name="navn.harNavnSpesialtegn"
 				options={Options('boolean')}
 				label="Har spesialtegn i navn"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value,
-						'navn.harNavnSpesialtegn',
-						`Har spesialtegn i navn: ${oversettBoolean(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value, 'navn.harNavnSpesialtegn')}
 			/>
 			<FormCheckbox
 				name="navn.harMellomnavn"
 				label="Har mellomnavn"
 				onChange={(val: any) =>
-					handleChange(val?.target?.checked || undefined, 'navn.harMellomnavn', 'Har mellomnavn')
+					handleChange(val?.target?.checked || undefined, 'navn.harMellomnavn')
 				}
 			/>
 		</SoekKategori>
