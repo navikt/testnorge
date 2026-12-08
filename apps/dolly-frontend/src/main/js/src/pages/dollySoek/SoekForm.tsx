@@ -242,19 +242,19 @@ export const SoekForm = ({
 									>
 										Hent nye treff
 									</Button>
-									<Button
-										data-testid={TestComponentSelectors.BUTTON_NULLSTILL_SOEK}
-										onClick={emptySearch}
-										variant="secondary"
-										disabled={!result}
-									>
-										Tøm felter
-									</Button>
 									<SoekNyMalDialog
 										verdier={malVerdier}
 										malType={malTyper.DOLLYSOEK}
 										disabled={Object.keys(malVerdier).length === 0}
 									/>
+									<Button
+										data-testid={TestComponentSelectors.BUTTON_NULLSTILL_SOEK}
+										onClick={emptySearch}
+										variant="tertiary"
+										disabled={!result}
+									>
+										Tøm felter
+									</Button>
 									{result && !soekPaagaar && (
 										<p style={{ marginRight: 0, marginLeft: 'auto' }}>
 											Viser {result?.personer?.length} av {result?.totalHits} treff
