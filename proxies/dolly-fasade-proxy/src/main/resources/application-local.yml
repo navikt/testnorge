@@ -1,0 +1,11 @@
+spring:
+  config:
+    import: "sm@"
+
+consumers:
+  dolly-fasade:
+    url: https://dolly-fasade.intern.dev.nav.no
+
+AZURE_NAV_OPENID_CONFIG_TOKEN_ENDPOINT: nada
+AZURE_NAV_APP_CLIENT_ID: nada
+AZURE_NAV_APP_CLIENT_SECRET: nada

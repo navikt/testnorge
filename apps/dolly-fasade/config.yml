@@ -14,12 +14,12 @@ spec:
   accessPolicy:
     inbound:
       rules:
-        - application: azure-token-generator
-          namespace: nais
         - application: dolly-auth-local
+        - application: dolly-fasade-proxy
         - application: mcp-dolly
           namespace: copilot
           cluster: prod-gcp
+        - application: testnav-dolly-fasade-proxy
         - application: testnav-oversikt-frontend
     outbound:
       rules:
