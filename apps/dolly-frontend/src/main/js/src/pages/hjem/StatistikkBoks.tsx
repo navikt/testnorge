@@ -61,7 +61,7 @@ const Sammendrag = () => {
 	}
 
 	return (
-		<HGrid columns={{ xs: 1, md: '1fr 3fr' }} gap="space-24" align="center">
+		<HGrid columns={{ xs: 1, md: 'minmax(0, 1fr) minmax(0, 3fr)' }} gap="space-24" align="center">
 			<VStack gap="space-12">
 				{/*<BodyShort size="small" weight="semibold">*/}
 				{/*	Siste 12 måneder*/}

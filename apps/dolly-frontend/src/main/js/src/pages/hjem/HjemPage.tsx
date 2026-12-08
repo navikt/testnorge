@@ -2,7 +2,12 @@ import { CSSProperties, useLayoutEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { HGrid, VStack } from '@navikt/ds-react'
 import { Velkomstboks } from '@/pages/hjem/Velkomstboks'
-import { DokumentasjonLenke, NyhetBoks, SoekEtterPersonerBoks } from '@/pages/hjem/HjemPlassholdere'
+import {
+	DokumentasjonKort,
+	DokumentasjonLenke,
+	NyhetBoks,
+	SoekEtterPersonerBoks,
+} from '@/pages/hjem/HjemPlassholdere'
 import { MinePersonerBoks } from '@/pages/hjem/MinePersonerBoks'
 import { StatistikkBoks } from '@/pages/hjem/StatistikkBoks'
 
@@ -13,13 +18,14 @@ const HjemPageKlassisk = () => {
 	return (
 		<VStack gap="space-24" style={{ marginBottom: 'var(--ax-space-24)' }}>
 			<Velkomstboks />
+			<DokumentasjonKort />
 			<NyhetBoks />
 			<HGrid columns={{ xs: 1, lg: '3fr 2fr' }} gap="space-24">
 				<MinePersonerBoks />
 				<SoekEtterPersonerBoks />
 			</HGrid>
 			<StatistikkBoks />
-			<DokumentasjonLenke />
+			{/*<DokumentasjonLenke />*/}
 		</VStack>
 	)
 }
@@ -33,6 +39,7 @@ const ResponsivGrid = styled.div`
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-areas:
 		'velkomst'
+		'dokumentasjon'
 		'nyhet'
 		'personer'
 		'soek'
@@ -42,6 +49,7 @@ const ResponsivGrid = styled.div`
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		grid-template-areas:
 			'velkomst velkomst'
+			'dokumentasjon dokumentasjon'
 			'nyhet nyhet'
 			'personer soek'
 			'statistikk statistikk';
@@ -51,9 +59,10 @@ const ResponsivGrid = styled.div`
 		height: calc(100dvh - var(--hjem-topp, 0px) - ${SIDE_PADDING});
 		margin-bottom: 0;
 		grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 6fr);
-		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-rows: auto auto minmax(0, 1fr);
 		grid-template-areas:
 			'velkomst velkomst nyhet'
+			'dokumentasjon dokumentasjon dokumentasjon'
 			'personer soek statistikk';
 	}
 `
@@ -93,6 +102,9 @@ const HjemPageResponsiv = () => {
 		<ResponsivGrid ref={ref} style={{ '--hjem-topp': `${avstand}px` } as CSSProperties}>
 			<Celle $omraade="velkomst">
 				<Velkomstboks />
+			</Celle>
+			<Celle $omraade="dokumentasjon">
+				<DokumentasjonKort />
 			</Celle>
 			<Celle $omraade="nyhet">
 				<NyhetBoks />

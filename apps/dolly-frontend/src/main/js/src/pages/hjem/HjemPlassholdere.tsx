@@ -3,13 +3,20 @@ import {
 	BodyLong,
 	BodyShort,
 	ExpansionCard,
+	HGrid,
 	HStack,
 	Link,
 	LinkCard,
 	Show,
 	VStack,
 } from '@navikt/ds-react'
-import { BookIcon, MagnifyingGlassIcon, SparklesIcon } from '@navikt/aksel-icons'
+import {
+	BookIcon,
+	LightBulbIcon,
+	MagnifyingGlassIcon,
+	QuestionmarkCircleIcon,
+	SparklesIcon,
+} from '@navikt/aksel-icons'
 import { HJEM_IKON_STOERRELSE, HjemBoks } from '@/pages/hjem/HjemBoks'
 
 export const NyhetBoks = () => (
@@ -72,6 +79,45 @@ export const SoekEtterPersonerBoks = () => (
 			</LinkCard>
 		</VStack>
 	</HjemBoks>
+)
+
+const DOKUMENTASJON_KORT = [
+	{
+		tittel: 'Retningslinjer',
+		// beskrivelse: 'Beskrivelse av dokumentasjon 1',
+		href: 'https://navikt.github.io/testnorge/testnav/latest/index.html#dolly_retningslinjer',
+		ikon: BookIcon,
+	},
+	{
+		tittel: 'Brukerveiledning',
+		// beskrivelse: 'Beskrivelse av dokumentasjon 2',
+		href: 'https://navikt.github.io/testnorge/testnav/latest/index.html#brukerveiledning',
+		ikon: LightBulbIcon,
+	},
+	{
+		tittel: 'Ofte stilte spørsmål',
+		// beskrivelse: 'Beskrivelse av dokumentasjon 3',
+		href: 'https://navikt.github.io/testnorge/testnav/latest/index.html#faq',
+		ikon: QuestionmarkCircleIcon,
+	},
+]
+
+export const DokumentasjonKort = () => (
+	<HGrid columns={{ xs: 1, md: 3 }} gap="space-16">
+		{DOKUMENTASJON_KORT.map(({ tittel, beskrivelse, href, ikon: Ikon }) => (
+			<LinkCard key={tittel}>
+				<LinkCard.Icon>
+					<Ikon aria-hidden fontSize="2rem" />
+				</LinkCard.Icon>
+				<LinkCard.Title>
+					<LinkCard.Anchor href={href} target="_blank" rel="noopener noreferrer">
+						{tittel}
+					</LinkCard.Anchor>
+				</LinkCard.Title>
+				<LinkCard.Description>{beskrivelse}</LinkCard.Description>
+			</LinkCard>
+		))}
+	</HGrid>
 )
 
 export const DokumentasjonLenke = () => (
