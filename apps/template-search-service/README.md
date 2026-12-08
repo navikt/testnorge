@@ -1,7 +1,19 @@
 # Template Search Service
-Tjeneste som lagrer og henter søkemaler (maler) for Tenor-søk.
+Tjeneste som lagrer og henter søkemaler (maler) for Tenor-søket og Dolly-søket.
 
-Tilgang og eierskap:
+## Søketyper
+
+API-et ligger under `/api/v1/{soekType}/maler/personer`, der `soekType` er `tenor` eller `dolly`.
+Malene lagres i tabellen `soek_mal` med kolonnen `soek_type` (`TENOR` eller `DOLLY`).
+Alle oppslag, navneendringer og slettinger gjelder bare maler av den søketypen som står i stien.
+Malnavnet må være unikt per eier og søketype, så samme navn kan brukes én gang for Tenor og én gang for Dolly.
+Søkekriteriene valideres mot `TenorRequest` eller `DollySoekRequest`, avhengig av søketypen.
+
+`V3__generaliser_soek_mal.sql` gir tabellen `tenor_person_mal` det nye navnet `soek_mal`.
+Eksisterende maler får søketypen `TENOR`, og stien for Tenor-maler er uendret.
+
+## Tilgang og eierskap
+
 * Azure-brukere, også de som representerer et team, ser alle Azure- og teammaler.
 * BankID-brukere ser kun maler som eies av brukere i samme organisasjon, slått opp via `testnav-bruker-service`.
 * Maler lagres på personlig bruker eller representert team. Navneendring og sletting krever samme eierskap.
@@ -62,6 +74,8 @@ Eksisterende instansnavn, databasenavn, disk og legitimasjonsbindinger beholdes.
 ```sql
 delete from tenor_person_mal;
 ```
+
+Tabellen har senere fått det nye navnet `soek_mal` i `V3__generaliser_soek_mal.sql`.
 
 Godkjenn slettingen før denne versjonen deployes. Flyway kjører migreringen automatisk ved første oppstart.
 Den sletter alle eksisterende maler i template-service sin egen database, inkludert maler med tidligere dev-prefiks.

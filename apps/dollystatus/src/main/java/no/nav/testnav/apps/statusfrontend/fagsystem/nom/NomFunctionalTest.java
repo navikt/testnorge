@@ -15,6 +15,7 @@ import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestEnv
 import no.nav.testnav.apps.statusfrontend.functionaltest.model.SystemId;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 
@@ -25,6 +26,7 @@ import java.util.Set;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import static no.nav.testnav.apps.statusfrontend.functionaltest.FunctionalTestPoller.pollUntil;
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @Service
 @ConditionalOnProperty(prefix = "functional-test.nom", name = "enabled", havingValue = "true")
@@ -84,7 +86,30 @@ public class NomFunctionalTest
     public Mono<Creation> create(FunctionalTestContext context, Preflight preflightResult) {
         var request = NomTestData.request(pdlProperties.getIdent(), context);
         return client.createResource(context.runId(), request)
+                .onErrorResume(WebClientResponseException.Conflict.class,
+                        conflict -> recoverCreateConflict(context, preflightResult, request, conflict))
                 .thenReturn(Creation.COMPLETED);
+    }
+
+    private Mono<Void> recoverCreateConflict(
+            FunctionalTestContext context,
+            Preflight preflight,
+            NomRequest request,
+            WebClientResponseException.Conflict conflict
+    ) {
+        var previous = preflight.previousStatus();
+        if (previous.empty() || !previous.expectedPersonPresent()
+                || !isNotBlank(previous.resourceId()) || !isInactive(previous, context)) {
+            return Mono.error(conflict);
+        }
+        return client.getResource(context.runId(), request)
+                .flatMap(current -> {
+                    if (!previous.equals(current)) {
+                        return Mono.error(conflict);
+                    }
+                    return closeAndVerify(context, preflight, current.resourceId())
+                            .then(Mono.defer(() -> client.createResource(context.runId(), request)));
+                });
     }
 
     @Override

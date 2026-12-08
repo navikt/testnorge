@@ -14,6 +14,7 @@ import java.time.LocalDate;
 
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 @ExtendWith(MockitoExtension.class)
@@ -30,7 +31,7 @@ class ArbeidssoekerregisteretMappingStrategyTest {
     }
 
     @Test
-    void mapArbeidssoekerregisteretRequest() {
+    void shouldMapRequestAndClearUnsupportedJobSituationDetails() {
 
         var rsArbeidssoekerregisteret = buildRsArbeidssoekerregisteret();
 
@@ -46,15 +47,29 @@ class ArbeidssoekerregisteretMappingStrategyTest {
         assertThat(arbeidssoekerregisteretRequest.getUtdanningBestaatt() ,is(true));
         assertThat(arbeidssoekerregisteretRequest.getUtdanningGodkjent() ,is(true));
         assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsbeskrivelse(), is(equalTo("jobbsituasjonbeskrivelse")));
-        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getGjelderFraDato(), is(equalTo(GJELDER_FRA_DATO)));
-        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getGjelderTilDato(), is(equalTo(GJELDER_TIL_DATO)));
+        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getGjelderFraDato(), is(nullValue()));
+        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getGjelderTilDato(), is(nullValue()));
         assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getStillingStyrk08(), is(equalTo(1234)));
         assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getStillingstittel(), is(equalTo("stillingstittel")));
-        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getStillingsprosent(), is(equalTo(100)));
-        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getSisteDagMedLoenn(), is(equalTo(GJELDER_FRA_DATO)));
-        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getSisteArbeidsdag(), is(equalTo(GJELDER_TIL_DATO)));
+        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getStillingsprosent(), is(nullValue()));
+        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getSisteDagMedLoenn(), is(nullValue()));
+        assertThat(arbeidssoekerregisteretRequest.getJobbsituasjonsdetaljer().getSisteArbeidsdag(), is(nullValue()));
         assertThat(arbeidssoekerregisteretRequest.getHelsetilstandHindrerArbeid(), is(true));
         assertThat(arbeidssoekerregisteretRequest.getAndreForholdHindrerArbeid(), is(true));
+    }
+
+    @Test
+    void shouldMapRequestWithoutJobSituationDetails() {
+
+        var request = buildRsArbeidssoekerregisteret();
+        request.setJobbsituasjonsdetaljer(null);
+        var context = MappingContextUtils.getMappingContext();
+        context.setProperty("ident", "12345678901");
+
+        var result = mapperFacade.map(request, ArbeidssoekerregisteretRequest.class, context);
+
+        assertThat(result.getIdentitetsnummer(), is(equalTo("12345678901")));
+        assertThat(result.getJobbsituasjonsdetaljer(), is(nullValue()));
     }
 
     private RsArbeidssoekerregisteret buildRsArbeidssoekerregisteret() {

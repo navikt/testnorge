@@ -49,6 +49,8 @@ Etter oppretting krever KRR-testen nøyaktig én kontaktoppføring med brukbar I
 
 NOM bruker startdato to dager tilbake og sluttdato i går, slik at testen kan gjentas samme dag. Ved gjenoppretting godtas også startdatoen fra preflight, men bare på samme ressurs-ID og med forventet person og navn. En eksisterende aktiv ressurs avsluttes først. Oppryddingen kontrollerer sluttdato og ressurs-ID før testen fortsetter.
 
+NOM kan avvise opprettelsen med HTTP 409 hvis en organisasjonstilknytning fortsatt er aktiv, selv om ressursens sluttdato har passert. Da slår Dolly-status opp ressursen på nytt. Hvis den fortsatt er den samme avsluttede testressursen fra forhåndskontrollen, avslutter Dolly-status den på nytt, verifiserer oppryddingen og prøver opprettelsen én gang til.
+
 Brregstub rydder rolleoversikten for testidenten og testorganisasjonen. Organisasjonen slettes bare hvis alle registrerte roller tilhører testidenten, uavhengig av hvilken dato restene ble opprettet. Roller for andre personer, manglende miljøstøtte og ugyldige oppslag gir fortsatt stopp, ikke en bredere sletting.
 
 Skjermingsregisterets oppslag returnerer bare aktive skjerminger. Etter opprydding godtas derfor HTTP 404 eller en avsluttet skjerming med forventede testdata. Verifisering etter oppretting krever fortsatt aktiv skjerming. Ved verifiseringstimeout logges siste observerte status som boolske verdier, uten persondata.

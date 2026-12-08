@@ -11,11 +11,7 @@ export const Tjenestepensjonsavtale = ({ handleChange, getValue }: any) => {
 				label="Pensjonsinnretning (org.nr.)"
 				// @ts-ignore
 				onBlur={(val: any) =>
-					handleChange(
-						val?.target?.value ?? null,
-						'tjenestepensjonsavtale.pensjonsinnretningOrgnr',
-						`Tjenestepensjonsavtale org.nr.: ${val?.target?.value}`,
-					)
+					handleChange(val?.target?.value ?? null, 'tjenestepensjonsavtale.pensjonsinnretningOrgnr')
 				}
 				visHvisAvhuket={false}
 			/>
@@ -27,7 +23,6 @@ export const Tjenestepensjonsavtale = ({ handleChange, getValue }: any) => {
 					handleChange(
 						val ? val.toISOString().substring(0, 7) : '',
 						'tjenestepensjonsavtale.periode',
-						`Tjenestepensjonsavtale periode: ${val?.toISOString().substring(0, 7)}`,
 					)
 				}}
 				date={getValue('tjenestepensjonsavtale.periode')}

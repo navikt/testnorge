@@ -18,6 +18,7 @@ import { isEmpty } from '@/components/fagsystem/pdlf/form/partials/utils'
 import { BestillingsdataOrganisasjon } from '@/components/bestilling/sammendrag/bestillingsdata/BestillingsdataOrganisasjon'
 import { MalType } from '@/pages/maler/Maloversikt'
 import { SoekMalVisning } from '@/components/ui/soekMaler/SoekMalVisning'
+import { getSoekMalConfig } from '@/pages/maler/soekMalConfig'
 
 type Props = {
 	antallEgneMaler: any
@@ -114,14 +115,23 @@ export const MalPanel = ({
 		</>
 	)
 
+	const soekMalConfig = getSoekMalConfig(type)
+
 	const MalVisning = ({ bestillingData, bestillingBasedOnMal, soekKriterier }: MalVisningProps) => {
+		if (soekMalConfig) {
+			return (
+				<SoekMalVisning
+					soekKriterier={soekKriterier}
+					pathGroups={soekMalConfig.pathGroups}
+					getLabel={soekMalConfig.getLabel}
+				/>
+			)
+		}
 		switch (type) {
 			case MalType.ORGANISASJON:
 				return <BestillingsdataOrganisasjon bestilling={bestillingData.organisasjon} />
 			case MalType.PERSON:
 				return <Bestillingsdata bestilling={bestillingBasedOnMal} />
-			case MalType.TENORSOEK:
-				return <SoekMalVisning soekKriterier={soekKriterier} />
 			default:
 				return null
 		}
@@ -147,18 +157,18 @@ export const MalPanel = ({
 								{maler.map(({ malNavn, id, malBestilling, bestilling, soekKriterier }) => {
 									const bestillingData = malBestilling || bestilling || soekKriterier
 
-									const alert = harUtdaterteVerdier(bestillingData)
-									const erTomBestilling = isEmpty(bestillingData, [
-										'id2032',
-										'identtype',
-										'syntetisk',
-									])
-									const bestillingBasedOnMal = initialValuesBasedOnMal(
-										{
-											bestilling: bestillingData,
-										},
-										dollyEnvironments,
-									)
+									const alert = soekMalConfig ? null : harUtdaterteVerdier(bestillingData)
+									const erTomBestilling = soekMalConfig
+										? Object.keys(soekKriterier ?? {}).length === 0
+										: isEmpty(bestillingData, ['id2032', 'identtype', 'syntetisk'])
+									const bestillingBasedOnMal = soekMalConfig
+										? null
+										: initialValuesBasedOnMal(
+												{
+													bestilling: bestillingData,
+												},
+												dollyEnvironments,
+											)
 									return (
 										<Table.ExpandableRow
 											key={id}
@@ -184,7 +194,9 @@ export const MalPanel = ({
 															style={{ marginBottom: '20px' }}
 														>
 															<InfoCard.Message icon={<InformationSquareFillIcon aria-hidden />}>
-																Denne malen inneholder ingen bestillingsdata.
+																{soekMalConfig
+																	? 'Denne malen inneholder ingen søkekriterier.'
+																	: 'Denne malen inneholder ingen bestillingsdata.'}
 															</InfoCard.Message>
 														</InfoCard>
 													)}
@@ -215,8 +227,8 @@ export const MalPanel = ({
 			) : (
 				<InfoCard data-color="info" style={{ marginBottom: '20px' }}>
 					<InfoCard.Message icon={<InformationSquareFillIcon aria-hidden />}>
-						{type === MalType.TENORSOEK
-							? 'Du har ingen maler for Tenor-søk enda. Neste gang du gjør et nytt Tenor-søk kan du lagre søket som en mal.'
+						{soekMalConfig
+							? `Du har ingen maler for ${soekMalConfig.navn} enda. Neste gang du gjør et nytt ${soekMalConfig.navn} kan du lagre søket som en mal.`
 							: `Du har ingen maler for ${type} enda. Neste gang du oppretter en ny ${type} kan du lagre bestillingen
 						som en mal på siste side av bestillingsveilederen.`}
 					</InfoCard.Message>

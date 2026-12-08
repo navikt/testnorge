@@ -1,11 +1,11 @@
 package no.nav.testnav.apps.templatesearchservice.consumers.command;
 
 import com.github.tomakehurst.wiremock.WireMockServer;
-import no.nav.testnav.apps.templatesearchservice.exception.BrukerServiceUnavailableException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.test.StepVerifier;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
@@ -16,6 +16,7 @@ import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.http.HttpHeaders.AUTHORIZATION;
+import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 class GetUsersInSameOrgCommandTest {
@@ -70,7 +71,7 @@ class GetUsersInSameOrgCommandTest {
                         webClient,
                         "hashed-id",
                         "exchanged-token").call())
-                .expectError(BrukerServiceUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
     }
 }

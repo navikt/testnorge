@@ -44,6 +44,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 import org.slf4j.LoggerFactory;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
@@ -328,6 +329,77 @@ class SecondBatchFunctionalTestLifecycleTest {
         verify(nomClient).createResource(eq(RUN_ID), requestCaptor.capture());
         assertThat(requestCaptor.getValue().startDato()).isEqualTo(LocalDate.of(2026, 9, 19));
         verify(nomClient).closeResource(RUN_ID, endDate);
+    }
+
+    @Test
+    void shouldCloseUnchangedInactiveNomTestResourceBeforeRetryingCreation() {
+        var startDate = LocalDate.of(2026, 9, 17);
+        var endDate = LocalDate.of(2026, 9, 20);
+        var previous = new NomResourceStatus(false, true, true, "12345", startDate, endDate.minusDays(1));
+        var closed = new NomResourceStatus(false, true, true, "12345", startDate, endDate);
+        when(nomClient.createResource(eq(RUN_ID), any()))
+                .thenReturn(Mono.error(nomConflict()), Mono.empty());
+        when(nomClient.getResource(eq(RUN_ID), any()))
+                .thenReturn(Mono.just(previous), Mono.just(closed));
+        when(nomClient.closeResource(RUN_ID, endDate)).thenReturn(Mono.empty());
+
+        StepVerifier.create(nomLifecycle().create(context("nom", FunctionalTestEnvironment.GLOBAL),
+                        new NomFunctionalTest.Preflight(previous)))
+                .expectNext(Creation.COMPLETED)
+                .verifyComplete();
+
+        var ordered = inOrder(nomClient);
+        ordered.verify(nomClient).createResource(eq(RUN_ID), any());
+        ordered.verify(nomClient).getResource(eq(RUN_ID), any());
+        ordered.verify(nomClient).closeResource(RUN_ID, endDate);
+        ordered.verify(nomClient).getResource(eq(RUN_ID), any());
+        ordered.verify(nomClient).createResource(eq(RUN_ID), any());
+        ordered.verifyNoMoreInteractions();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"changed-id", "changed-name", "reactivated", "missing"})
+    void shouldNotCloseChangedNomResourceWhenCreationConflicts(String change) {
+        var startDate = LocalDate.of(2026, 9, 19);
+        var endDate = LocalDate.of(2026, 9, 20);
+        var previous = new NomResourceStatus(false, true, true, "12345", startDate, endDate);
+        var current = switch (change) {
+            case "changed-id" -> new NomResourceStatus(false, true, true, "67890", startDate, endDate);
+            case "changed-name" -> new NomResourceStatus(false, false, true, "12345", startDate, endDate);
+            case "reactivated" -> new NomResourceStatus(false, true, false, "12345", startDate, null);
+            default -> NomResourceStatus.emptyStatus();
+        };
+        var conflict = nomConflict();
+        when(nomClient.createResource(eq(RUN_ID), any())).thenReturn(Mono.error(conflict));
+        when(nomClient.getResource(eq(RUN_ID), any())).thenReturn(Mono.just(current));
+
+        StepVerifier.create(nomLifecycle().create(context("nom", FunctionalTestEnvironment.GLOBAL),
+                        new NomFunctionalTest.Preflight(previous)))
+                .expectErrorMatches(conflict::equals)
+                .verify();
+        verify(nomClient, never()).closeResource(any(), any());
+        verify(nomClient).createResource(eq(RUN_ID), any());
+    }
+
+    @Test
+    void shouldNotRepeatNomCleanupWhenSecondCreationAlsoConflicts() {
+        var endDate = LocalDate.of(2026, 9, 20);
+        var previous = new NomResourceStatus(false, true, true, "12345", endDate.minusDays(1), endDate);
+        var secondConflict = nomConflict();
+        when(nomClient.createResource(eq(RUN_ID), any()))
+                .thenReturn(Mono.error(nomConflict()), Mono.error(secondConflict));
+        when(nomClient.getResource(eq(RUN_ID), any())).thenReturn(Mono.just(previous));
+        when(nomClient.closeResource(RUN_ID, endDate)).thenReturn(Mono.empty());
+
+        StepVerifier.create(nomLifecycle().create(context("nom", FunctionalTestEnvironment.GLOBAL),
+                        new NomFunctionalTest.Preflight(previous)))
+                .expectErrorMatches(secondConflict::equals)
+                .verify();
+        verify(nomClient).closeResource(RUN_ID, endDate);
+    }
+
+    private static WebClientResponseException nomConflict() {
+        return WebClientResponseException.create(409, "Conflict", null, null, null);
     }
 
     @Test
