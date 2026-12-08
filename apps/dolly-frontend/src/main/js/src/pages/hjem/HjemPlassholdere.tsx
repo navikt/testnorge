@@ -78,7 +78,7 @@ export const DokumentasjonLenke = () => (
 	<HStack gap="space-8" align="center" justify="center">
 		<BookIcon aria-hidden fontSize="1.5rem" />
 		<Link
-			href="https://navikt.github.io/testnorge/testnav/latest/index.html"
+			href="https://navikt.github.io/testnorge/testnav/latest/index.html#dolly_retningslinjer"
 			target="_blank"
 			rel="noopener noreferrer"
 		>
