@@ -21,7 +21,9 @@ spring:
       - Hente en oversikt over bestillingsmaler
       - Hente informasjon om pålogget bruker
 
-      Tilgang krever et Entra ID-token for nav.no-tenant.
+      Tilgang krever et Entra ID-token for nav.no tenant. 
+      
+      Hvis token mangler brukeridentifikasjon, må request header også inneholde "Nav-Ident" med navident for utførende bruker.
   config:
     import: "dolly-application.yml"
   security:
@@ -72,3 +74,8 @@ consumers:
     namespace: dolly
     name: testnav-dolly-search-service
     url: http://testnav-dolly-search-service.dolly.svc.cluster.local
+  nom-api:
+    name: nom-api
+    namespace: nom
+    url: https://nom-api.intern.nav.no
+    cluster: prod-gcp
