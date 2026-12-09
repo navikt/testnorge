@@ -139,7 +139,7 @@ const allRoutes = [
 	},
 	{
 		path: '/nyheter',
-		handle: { crumb: () => 'Dolly nyheter' },
+		handle: { crumb: () => 'Administrer nyheter' },
 		element: NyheterPage,
 	},
 	{

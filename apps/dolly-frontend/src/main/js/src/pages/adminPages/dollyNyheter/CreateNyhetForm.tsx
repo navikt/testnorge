@@ -3,8 +3,8 @@ import { Controller, useForm } from 'react-hook-form'
 import { Button, HStack, InlineMessage, Textarea, TextField, VStack } from '@navikt/ds-react'
 import { CreateNyhetInput, useDollyNyheter } from '@/utils/hooks/useDollyNyheter'
 
-const TITTEL_MAKS_LENGDE = 100
-const BESKRIVELSE_MAKS_LENGDE = 300
+const TITTEL_MAKS_LENGDE = 50
+const BESKRIVELSE_MAKS_LENGDE = 100
 const MELDING_MAKS_LENGDE = 2000
 
 const tommeVerdier: CreateNyhetInput = {
@@ -40,7 +40,7 @@ export const CreateNyhetForm = () => {
 
 	return (
 		<form onSubmit={handleSubmit(onSubmit)}>
-			<h2>Opprett ny nyhet</h2>
+			<h2>Opprett nyhet</h2>
 			<VStack gap="space-16">
 				<Controller
 					name="tittel"
