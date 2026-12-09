@@ -1,5 +1,5 @@
 import { ReactNode, useId } from 'react'
-import { Box, Heading, HStack, VStack } from '@navikt/ds-react'
+import { Box, BoxProps, Heading, HStack, VStack } from '@navikt/ds-react'
 
 export const HJEM_IKON_STOERRELSE = '2.5rem'
 
@@ -9,8 +9,8 @@ interface HjemBoksProps {
 	children?: ReactNode
 	handlinger?: ReactNode
 	handlingerAlign?: 'start' | 'end'
-	background?: string
-	borderColor?: string
+	background?: BoxProps['background']
+	borderColor?: BoxProps['borderColor']
 }
 
 export const HjemBoks = ({

@@ -23,6 +23,9 @@ const LevendeArbeidsforholdPage = lazyWithPreload(
 const InfostripePage = lazyWithPreload(
 	() => import('@/pages/adminPages/dollyInfostriper/DollyInfostripePage'),
 )
+const NyheterPage = lazyWithPreload(
+	() => import('@/pages/adminPages/dollyNyheter/DollyNyheterPage'),
+)
 const ApiOversiktPage = lazyWithPreload(() => import('@/pages/apiOversikt/ApiOversiktPage'))
 const TeamOversiktPage = lazyWithPreload(() => import('@/pages/teamOversikt/TeamOversiktPage'))
 const IdentValidatorPage = lazyWithPreload(
@@ -133,6 +136,11 @@ const allRoutes = [
 		path: '/infostriper',
 		handle: { crumb: () => 'Dolly infostriper' },
 		element: InfostripePage,
+	},
+	{
+		path: '/nyheter',
+		handle: { crumb: () => 'Dolly nyheter' },
+		element: NyheterPage,
 	},
 	{
 		path: '/dashboard',

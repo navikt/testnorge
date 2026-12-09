@@ -216,7 +216,6 @@ const GrupperMedPersoner = ({
 				</InfoCard.Message>
 			</InfoCard>
 		)
-		// return <BodyShort textColor="subtle">Du har ingen grupper ennå.</BodyShort>
 	}
 
 	return (

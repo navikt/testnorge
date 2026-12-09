@@ -63,9 +63,6 @@ const Sammendrag = () => {
 	return (
 		<HGrid columns={{ xs: 1, md: 'minmax(0, 1fr) minmax(0, 3fr)' }} gap="space-24" align="center">
 			<VStack gap="space-12">
-				{/*<BodyShort size="small" weight="semibold">*/}
-				{/*	Siste 12 måneder*/}
-				{/*</BodyShort>*/}
 				<Noekkeltall label="Nye personer" verdi={sum(sisteTolvMaaneder, 'nyePersoner')} />
 				<Noekkeltall label="Nye bestillinger" verdi={sum(sisteTolvMaaneder, 'nyeBestillinger')} />
 				<Noekkeltall label="Gjenopprettinger" verdi={sum(sisteTolvMaaneder, 'gjenopprettinger')} />
@@ -82,8 +79,8 @@ export const StatistikkBoks = () => (
 	<HjemBoks
 		tittel="Min statistikk (siste 12 måneder)"
 		ikon={<BarChartIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
-		background={'accent-moderate'}
-		borderColor={'accent-subtle'}
+		background="accent-moderate"
+		borderColor="accent-subtle"
 		handlingerAlign="end"
 		handlinger={
 			<Button

@@ -2,14 +2,14 @@ const month = new Date().getMonth() // Ulik de andre, Januar=0, Februar=1...
 const day = new Date().getDate()
 const weekDay = new Date().getDay()
 
-export const isHalloween = (month === 9 && day > 14) || (month === 10 && day === 0)
-export const isSpring = month >= 2 && month <= 4
-export const isSummer = month >= 5 && month <= 7
-export const isFall = month >= 8 && month <= 10
-export const isWinter = month === 0 || month === 1
+const isHalloween = (month === 9 && day > 14) || (month === 10 && day === 0)
+const isSpring = month >= 2 && month <= 4
+const isSummer = month >= 5 && month <= 7
+const isFall = month >= 8 && month <= 10
+const isWinter = month === 0 || month === 1
 export const isChristmas = month === 11
 export const isEaster = (month === 2 && day >= 30) || (month === 3 && day <= 6)
-export const isFaarikaal = month === 8 && day > 23 && weekDay === 4
+const isFaarikaal = month === 8 && day > 23 && weekDay === 4
 
 export type Sesong =
 	'paaske' | 'vaar' | 'sommer' | 'halloween' | 'faarikaal' | 'hoest' | 'vinter' | 'jul' | 'standard'
