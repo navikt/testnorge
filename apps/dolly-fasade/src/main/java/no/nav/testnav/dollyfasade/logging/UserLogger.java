@@ -23,6 +23,7 @@ import java.lang.annotation.Target;
 import java.util.Locale;
 
 import static java.util.Objects.isNull;
+import static no.nav.testnav.dollyfasade.utility.HeaderConstants.USER_ID;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 
@@ -36,7 +37,6 @@ public @interface UserLogger {
     @RequiredArgsConstructor
     class OperationLoggingAspect {
 
-        private static final String USER_ID = "Nav-Ident";
         private static final String ALTERNATIV_BRUKER_ID =
                 "%s header må angis når brukerdata mangler i sikkerhetstoken.".formatted(USER_ID);
         private static final String UGYLDIG_BRUKER_ID =

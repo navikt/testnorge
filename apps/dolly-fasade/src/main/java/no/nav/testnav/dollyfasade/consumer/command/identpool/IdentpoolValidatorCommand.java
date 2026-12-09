@@ -13,6 +13,9 @@ import reactor.core.publisher.Flux;
 
 import java.util.concurrent.Callable;
 
+import static no.nav.testnav.dollyfasade.utility.HeaderConstants.USER_ID;
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
+
 @Slf4j
 @RequiredArgsConstructor
 public class IdentpoolValidatorCommand implements Callable<Flux<ValideringResponseDTO>> {
@@ -21,15 +24,22 @@ public class IdentpoolValidatorCommand implements Callable<Flux<ValideringRespon
 
     private final WebClient webClient;
     private final ValideringFlereRequestDTO request;
+    private final String userId;
     private final String token;
 
     @Override
     public Flux<ValideringResponseDTO> call() {
+
         return webClient
                 .post()
                 .uri(builder -> builder.path(VALIDATOR_URL)
                         .build())
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .headers(headers -> {
+                    if (isNotBlank(userId)) {
+                        headers.set(USER_ID, userId);
+                    }
+                })
                 .headers(WebClientHeader.bearer(token))
                 .bodyValue(request)
                 .retrieve()
