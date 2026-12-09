@@ -8,9 +8,9 @@ const BESKRIVELSE_MAKS_LENGDE = 100
 const MELDING_MAKS_LENGDE = 2000
 
 const tommeVerdier: CreateNyhetInput = {
-	tittel: '',
+	title: '',
 	beskrivelse: '',
-	melding: '',
+	message: '',
 }
 
 export const CreateNyhetForm = () => {
@@ -43,10 +43,10 @@ export const CreateNyhetForm = () => {
 			<h2>Opprett nyhet</h2>
 			<VStack gap="space-16">
 				<Controller
-					name="tittel"
+					name="title"
 					control={control}
 					rules={{
-						required: 'Påkrevd',
+						required: 'Feltet er påkrevd',
 						maxLength: { value: TITTEL_MAKS_LENGDE, message: `Maks ${TITTEL_MAKS_LENGDE} tegn` },
 					}}
 					render={({ field, fieldState }) => (
@@ -63,14 +63,14 @@ export const CreateNyhetForm = () => {
 					name="beskrivelse"
 					control={control}
 					rules={{
-						required: 'Påkrevd',
+						required: 'Feltet er påkrevd',
 						maxLength: {
 							value: BESKRIVELSE_MAKS_LENGDE,
 							message: `Maks ${BESKRIVELSE_MAKS_LENGDE} tegn`,
 						},
 					}}
 					render={({ field, fieldState }) => (
-						<Textarea
+						<TextField
 							{...field}
 							label="Beskrivelse"
 							description="Kort tekst som vises før nyheten åpnes."
@@ -81,10 +81,10 @@ export const CreateNyhetForm = () => {
 				/>
 
 				<Controller
-					name="melding"
+					name="message"
 					control={control}
 					rules={{
-						required: 'Påkrevd',
+						required: 'Feltet er påkrevd',
 						maxLength: { value: MELDING_MAKS_LENGDE, message: `Maks ${MELDING_MAKS_LENGDE} tegn` },
 					}}
 					render={({ field, fieldState }) => (

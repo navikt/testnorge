@@ -1,13 +1,27 @@
 import { useCallback } from 'react'
+import useSWR from 'swr'
+import { fetcher } from '@/api'
 import { csrfFetch } from '@/api/csrf'
 
 export interface CreateNyhetInput {
-	tittel: string
+	title: string
 	beskrivelse: string
-	melding: string
+	message: string
 }
 
-const NYHET_URL = '/dolly-backend/api/v1/nyhet'
+export interface Nyhet extends CreateNyhetInput {
+	id: number
+}
+
+const NYHET_URL = '/testnav-varslinger-service/api/v1/nyhet'
+
+export const useSisteNyhet = () => {
+	const { data, isLoading, error } = useSWR<Nyhet, Error>(`${NYHET_URL}/siste`, fetcher, {
+		shouldRetryOnError: false,
+	})
+
+	return { nyhet: data, loading: isLoading, error }
+}
 
 export const useDollyNyheter = () => {
 	const createNyhet = useCallback(async (input: CreateNyhetInput) => {
