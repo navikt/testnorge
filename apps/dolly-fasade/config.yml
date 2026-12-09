@@ -25,15 +25,14 @@ spec:
       rules:
         - application: dolly-backend
         - application: dolly-search-service
-        - application: nom-api
-          namespace: nom
-          cluster: prod-gcp
         - application: testnav-ident-pool
         - application: testnav-pdl-forvalter
         - application: testnav-person-service
         - application: testnav-tenor-search-service
         - application: logging
           namespace: nais-system
+      external:
+        - host: nom-api.intern.nav.no
   azure:
     application:
       allowAllUsers: true
