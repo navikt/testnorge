@@ -44,11 +44,6 @@ spring:
   jmx:
     enabled: true
 
-management:
-  health:
-    elasticsearch:
-      enabled: false
-
 consumers:
   ident-pool:
     url: http://testnav-ident-pool.dolly.svc.cluster.local
