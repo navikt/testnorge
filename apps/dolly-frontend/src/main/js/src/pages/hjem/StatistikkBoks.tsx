@@ -54,8 +54,8 @@ const Sammendrag = () => {
 	if (!sisteTolvMaaneder.some(harAktivitet)) {
 		return (
 			<BodyShort textColor="subtle">
-				Du har ingen bestillinger de siste 12 månedene. Statistikken vises her når du har bestilt
-				identer.
+				Du har ingen bestillinger de siste 12 månedene. Statistikken vises her når du har opprettet
+				eller importert personer.
 			</BodyShort>
 		)
 	}
@@ -82,7 +82,7 @@ export const StatistikkBoks = () => (
 	<HjemBoks
 		tittel="Min statistikk (siste 12 måneder)"
 		ikon={<BarChartIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
-		background={'accent-soft'}
+		background={'accent-moderate'}
 		borderColor={'accent-subtle'}
 		handlingerAlign="end"
 		handlinger={

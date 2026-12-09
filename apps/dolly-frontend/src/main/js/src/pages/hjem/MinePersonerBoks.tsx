@@ -212,7 +212,7 @@ const GrupperMedPersoner = ({
 			<InfoCard data-color="info">
 				<InfoCard.Message icon={<InformationSquareIcon aria-hidden />}>
 					Du har ingen grupper ennå. For å opprette personer i Dolly må du først lage en gruppe.
-					Trykk på "Opprett ny gruppe" for å komme i gang.
+					Trykk på "Opprett gruppe" for å komme i gang.
 				</InfoCard.Message>
 			</InfoCard>
 		)

@@ -86,7 +86,7 @@ export const MineGrupperBoks = () => {
 							icon={<PlusIcon aria-hidden />}
 							onClick={apneOpprettGruppe}
 						>
-							Opprett ny gruppe
+							Opprett gruppe
 						</Button>
 					</>
 				}

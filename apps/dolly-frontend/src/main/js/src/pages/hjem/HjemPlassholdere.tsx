@@ -51,7 +51,7 @@ export const SoekEtterPersonerBoks = () => (
 	<HjemBoks
 		tittel="Søk etter personer"
 		ikon={<MagnifyingGlassIcon aria-hidden fontSize={HJEM_IKON_STOERRELSE} />}
-		background={'brand-beige-soft'}
+		background={'brand-beige-moderate'}
 		borderColor={'brand-beige-subtle'}
 	>
 		<VStack gap="space-16">
