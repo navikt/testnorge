@@ -35,15 +35,19 @@ spring:
           issuer-uri: ${AZURE_OPENID_CONFIG_ISSUER}
   main:
     allow-bean-definition-overriding: true
-
+  web:
+    error:
+      include-message: always
+  tomcat:
+    mbeanregistry:
+      enabled: true
+  jmx:
+    enabled: true
 
 management:
   health:
     elasticsearch:
       enabled: false
-
-spring.jmx.enabled: true
-server.tomcat.mbeanregistry.enabled: true
 
 consumers:
   ident-pool:
