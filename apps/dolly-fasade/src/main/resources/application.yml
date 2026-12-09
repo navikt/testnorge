@@ -41,8 +41,6 @@ spring:
   tomcat:
     mbeanregistry:
       enabled: true
-  jmx:
-    enabled: true
 
 consumers:
   ident-pool:
