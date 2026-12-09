@@ -6,7 +6,7 @@ import Button from '@/components/ui/button/Button'
 import './InfoStripe.less'
 import CloseButton from '@/components/ui/button/CloseButton/CloseButton'
 
-const HIDDEN_ALERTS_KEY = 'HIDDEN_ALERTS'
+const HIDDEN_ALERTS_KEY = 'DOLLY_INFOSTRIPE_HIDDEN_ALERTS'
 const INFOSTRIPE_TITLE = 'Melding fra Team Dolly'
 
 const loadHidden = (): number[] => {
