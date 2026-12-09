@@ -23,7 +23,9 @@ spring:
 
       Tilgang krever et Entra ID-token for nav.no tenant. 
       
-      Hvis token mangler brukeridentifikasjon, må request header også inneholde "Nav-Ident" med navident for utførende bruker.
+      Hvis sikkerhetstoken mangler brukeridentifikasjon må request header også inneholde "Nav-Ident" med navident for utførende bruker. Dette vil bli assosiert med pålogget bruker.
+      
+      For tilgang med trygdeetaten.no tenant utfør kallet gjennom vår dolly-fasade-proxy, som håndterer token exchange.
   config:
     import: "dolly-application.yml"
   security:
