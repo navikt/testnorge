@@ -52,8 +52,29 @@ public class NomApiConsumer {
 
         var graphQLRequest = new GraphQLRequest(GRAPHQL_REQUEST, Map.of("navident", navident));
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PostNomIdentCommand(webClient, graphQLRequest, token.getTokenValue()).call());
+        return Mono.defer(() -> {
+            var started = System.currentTimeMillis();
+            log.info("NOM token exchange started");
+
+            return tokenService.exchange(serverProperties)
+                    .doOnNext(token -> log.info("NOM token exchange completed"))
+                    .doOnError(error -> log.warn(
+                            "NOM token exchange failed: exceptionType={}",
+                            error.getClass().getSimpleName()))
+                    .flatMap(token ->
+                            Mono.defer(() -> {
+                                        log.info("NOM lookup started");
+                                        return new PostNomIdentCommand(
+                                                webClient, graphQLRequest, token.getTokenValue()).call();
+                                    })
+                                    .doOnNext(response -> log.info("NOM lookup response received"))
+                                    .doOnError(error -> log.warn(
+                                            "NOM lookup failed: exceptionType={}",
+                                            error.getClass().getSimpleName())))
+                    .doFinally(signal -> log.info(
+                            "NOM identity lookup ended: signal={}, elapsedMs={}",
+                            signal, System.currentTimeMillis() - started));
+        });
     }
 
     public static String getQueryResource() {
