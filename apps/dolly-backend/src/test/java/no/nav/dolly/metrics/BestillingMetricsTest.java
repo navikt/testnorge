@@ -120,6 +120,17 @@ class BestillingMetricsTest {
     }
 
     @Test
+    void shouldCountAsUkjentWhenTokenAcquisitionFails() {
+
+        when(teamkatalogConsumer.getTeamForEpost(List.of(EPOST)))
+                .thenReturn(Flux.error(new IllegalStateException("Feil ved tokenhenting")));
+
+        konverter(nyBestilling(bruker(BrukerType.AZURE, EPOST)));
+
+        assertThat(teller(BestillingMetrics.UKJENT_TEAM)).isEqualTo(1.0);
+    }
+
+    @Test
     void shouldNotCountExistingBestillingOrNonAzureUser() {
 
         var eksisterende = nyBestilling(bruker(BrukerType.AZURE, EPOST));

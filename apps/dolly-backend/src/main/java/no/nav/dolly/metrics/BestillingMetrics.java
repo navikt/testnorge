@@ -93,6 +93,10 @@ public class BestillingMetrics implements BeforeConvertCallback<Bestilling>, Aft
                 .next()
                 .map(BestillingMetrics::tilTeamnavn)
                 .defaultIfEmpty(List.of(UKJENT_TEAM))
+                .onErrorResume(_ -> {
+                    log.warn("Kunne ikke hente team for bestilling");
+                    return Mono.just(List.of(UKJENT_TEAM));
+                })
                 .subscribe(teamnavn -> teamnavn.forEach(team ->
                                 registry.counter("bestillinger.opprettet", "team", team).increment()),
                         error -> log.warn("Kunne ikke telle bestilling per team: {}", error.getMessage()));
