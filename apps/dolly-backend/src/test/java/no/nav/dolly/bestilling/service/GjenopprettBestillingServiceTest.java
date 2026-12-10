@@ -6,17 +6,17 @@ import no.nav.dolly.bestilling.pdldata.PdlDataConsumer;
 import no.nav.dolly.bestilling.personservice.PersonServiceClient;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
-import no.nav.dolly.metrics.CounterCustomRegistry;
 import no.nav.dolly.opensearch.service.OpenSearchService;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
+import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.IdentService;
 import no.nav.dolly.service.TransactionHelperService;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -69,8 +69,6 @@ class GjenopprettBestillingServiceTest {
     @Mock
     private CacheManager cacheManager;
     @Mock
-    private CounterCustomRegistry counterCustomRegistry;
-    @Mock
     private ErrorStatusDecoder errorStatusDecoder;
     @Mock
     private IdentService identService;
@@ -87,6 +85,8 @@ class GjenopprettBestillingServiceTest {
     @Mock
     private TransactionHelperService transactionHelperService;
     @Mock
+    private TransaksjonMappingRepository transaksjonMappingRepository;
+    @Mock
     private ClientRegister clientRegister;
 
     private GjenopprettBestillingService service;
@@ -102,7 +102,6 @@ class GjenopprettBestillingServiceTest {
                 bestillingRepository,
                 bestillingService,
                 cacheManager,
-                counterCustomRegistry,
                 errorStatusDecoder,
                 identService,
                 JsonMapper.builder().build(),
@@ -112,7 +111,8 @@ class GjenopprettBestillingServiceTest {
                 pdlDataConsumer,
                 personServiceClient,
                 testgruppeRepository,
-                transactionHelperService));
+                transactionHelperService,
+                transaksjonMappingRepository));
         ReflectionTestUtils.setField(service, "opprettPersonTimeout", 60L);
         bestilling = Bestilling.builder().id(BESTILLING_ID).opprettetFraId(SOURCE_BESTILLING_ID).build();
         sourceBestilling = Bestilling.builder().id(SOURCE_BESTILLING_ID)

@@ -7,17 +7,17 @@ import no.nav.dolly.bestilling.pdldata.PdlDataConsumer;
 import no.nav.dolly.bestilling.personservice.PersonServiceClient;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.exceptions.DollyFunctionalException;
-import no.nav.dolly.metrics.CounterCustomRegistry;
 import no.nav.dolly.opensearch.service.OpenSearchService;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
+import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.IdentService;
 import no.nav.dolly.service.TransactionHelperService;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.cache.CacheManager;
@@ -44,7 +44,6 @@ public class GjenopprettBestillingService extends DollyBestillingService {
             BestillingRepository bestillingRepository,
             BestillingService bestillingService,
             CacheManager cacheManager,
-            CounterCustomRegistry counterCustomRegistry,
             ErrorStatusDecoder errorStatusDecoder,
             IdentService identService,
             JsonMapper jsonMapper,
@@ -54,14 +53,14 @@ public class GjenopprettBestillingService extends DollyBestillingService {
             PdlDataConsumer pdlDataConsumer,
             PersonServiceClient personServiceClient,
             TestgruppeRepository testgruppeRepository,
-            TransactionHelperService transactionHelperService
+            TransactionHelperService transactionHelperService,
+            TransaksjonMappingRepository transaksjonMappingRepository
     ) {
         super(
                 bestillingProgressRepository,
                 bestillingRepository,
                 bestillingService,
                 cacheManager,
-                counterCustomRegistry,
                 errorStatusDecoder,
                 identService,
                 jsonMapper,
@@ -70,7 +69,8 @@ public class GjenopprettBestillingService extends DollyBestillingService {
                 openSearchService,
                 pdlDataConsumer,
                 testgruppeRepository,
-                transactionHelperService
+                transactionHelperService,
+                transaksjonMappingRepository
         );
         this.personServiceClient = personServiceClient;
     }
