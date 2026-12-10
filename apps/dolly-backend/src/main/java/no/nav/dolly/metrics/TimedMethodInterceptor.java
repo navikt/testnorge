@@ -5,6 +5,7 @@ import io.micrometer.core.instrument.Timer;
 import lombok.RequiredArgsConstructor;
 import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
@@ -13,10 +14,11 @@ import java.util.Arrays;
 @Component
 @RequiredArgsConstructor
 public class TimedMethodInterceptor implements MethodInterceptor, Serializable {
-    private final MeterRegistry registry;
+    private final transient ObjectProvider<MeterRegistry> registryProvider;
 
     @Override
     public Object invoke(MethodInvocation mi) throws Throwable {
+        MeterRegistry registry = registryProvider.getObject();
         Timer.Sample sample = Timer.start(registry);
 
         boolean success = true;

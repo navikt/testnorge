@@ -52,6 +52,12 @@ springdoc:
     tags-sorter: alpha
   pre-loading-enabled: true
 
+management:
+  metrics:
+    distribution:
+      slo:
+        http.server.requests: 5s
+
 logging:
   level:
     org:
