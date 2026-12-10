@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.reactive.function.client.WebClientRequestException;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
+import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -29,6 +30,17 @@ public class HttpExceptionAdvice {
     private static final String DETAIL = "detail";
 
     private final JsonMapper jsonMapper;
+
+    @ExceptionHandler(ResponseStatusException.class)
+    ResponseEntity<ProblemDetail> localError(ResponseStatusException exception) {
+
+        log.warn("Local request failure: responseStatus={}, exceptionType={}",
+                exception.getStatusCode().value(), exception.getClass().getSimpleName());
+
+        return ResponseEntity.status(exception.getStatusCode())
+                .headers(exception.getHeaders())
+                .body(exception.getBody());
+    }
 
     @ExceptionHandler(WebClientResponseException.class)
     ResponseEntity<ProblemDetail> downstreamError(
