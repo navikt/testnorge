@@ -1,6 +1,6 @@
 spring:
   application:
-    name: testnav-dolly-fasade-proxy
+    name: dolly-fasade-proxy
     description: Proxy for dolly-fasade; muliggjør token med trygdeetaten.no tenant for kall til dolly-fasade
   config:
     import: "dolly-application.yml"
