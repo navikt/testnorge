@@ -54,7 +54,7 @@ class SessionLifetimeFilterTest {
     @Test
     void shouldNotUpdateLastUserActivityForBackgroundRequest() {
         var lastActivity = NOW.minus(Duration.ofMinutes(5));
-        var exchange = exchange(MockServerHttpRequest.get("/dolly-backend/api/v1/infostripe")
+        var exchange = exchange(MockServerHttpRequest.get("/testnav-varslinger-service/api/v1/infostripe")
                 .header(BACKGROUND_HEADER, "true"));
         var session = loggedInSession(exchange, NOW.minus(Duration.ofMinutes(10)), lastActivity);
         var chainCalled = new AtomicBoolean();
@@ -82,7 +82,7 @@ class SessionLifetimeFilterTest {
     @Test
     void shouldClearSessionAndKeepExpiryForNextUserRequestWhenPollingAfterInactivity() {
         var session = new MockWebSession();
-        var pollExchange = exchange(MockServerHttpRequest.get("/dolly-backend/api/v1/infostripe")
+        var pollExchange = exchange(MockServerHttpRequest.get("/testnav-varslinger-service/api/v1/infostripe")
                 .header(BACKGROUND_HEADER, "true"), session);
         session.getAttributes().put(SECURITY_CONTEXT, new SecurityContextImpl());
         session.getAttributes().put(AUTH_TIME, NOW.minus(Duration.ofMinutes(40)));
@@ -189,7 +189,7 @@ class SessionLifetimeFilterTest {
 
     @Test
     void shouldNotExpireLoggedOutSessionWithOldAuthTime() {
-        var exchange = exchange(MockServerHttpRequest.get("/dolly-backend/api/v1/infostripe"));
+        var exchange = exchange(MockServerHttpRequest.get("/testnav-varslinger-service/api/v1/infostripe"));
         var session = exchange.getSession().block();
         session.getAttributes().put(AUTH_TIME, NOW.minus(Duration.ofHours(3)));
         session.getAttributes().put(LAST_USER_ACTIVITY, NOW.minus(Duration.ofHours(3)));
