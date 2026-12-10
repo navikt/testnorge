@@ -7,7 +7,7 @@ metadata:
   labels:
     team: dolly
 spec:
-  secretName: azure-testnav-dolly-fasade-proxy-nav
+  secretName: azure-dolly-fasade-proxy-nav
   secretKeyPrefix: "AZURE_NAV"
   tenant: nav.no
 ---
@@ -74,6 +74,6 @@ spec:
     limits:
       memory: 2048Mi
   envFrom:
-    - secret: azure-testnav-dolly-fasade-proxy-nav
+    - secret: azure-dolly-fasade-proxy-nav
   ingresses:
     - "https://dolly-fasade-proxy.intern.dev.nav.no"
