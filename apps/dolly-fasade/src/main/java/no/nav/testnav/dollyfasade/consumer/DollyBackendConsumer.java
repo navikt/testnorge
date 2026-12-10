@@ -1,5 +1,6 @@
 package no.nav.testnav.dollyfasade.consumer;
 
+import no.nav.dolly.libs.security.config.ReactiveRequestContext;
 import no.nav.testnav.dollyfasade.config.Consumers;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeleteBestillingCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.DeletePersonCommand;
@@ -14,13 +15,13 @@ import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetMalBestilling
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetMalBestillingerBrukerIdCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetNavigerTilPersonCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.GetPaginertTestgruppeCommand;
-import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostBestillingFraKriterierCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostBestillingFraIdenterCommand;
+import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostBestillingFraKriterierCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostGjenopprettBestillingCommand;
-import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PutGjenopprettGruppeCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostGjenopprettPersonCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostImportFraPdlBestillingCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PostTestgruppeCommand;
+import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PutGjenopprettGruppeCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PutLeggTilEndreGruppeCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PutLeggTilEndrePersonCommand;
 import no.nav.testnav.dollyfasade.consumer.command.dollybackend.PutTestgruppeCommand;
@@ -48,6 +49,9 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
+import java.util.function.BiFunction;
+
+import static no.nav.testnav.libs.reactivecore.web.WebClientHeader.USER_ID;
 
 @Service
 public class DollyBackendConsumer {
@@ -69,167 +73,160 @@ public class DollyBackendConsumer {
                 .build();
     }
 
-
     public Mono<RsBestillingStatus> bestillingFraKriterier(Long gruppeId, RsDollyBestillingRequest request) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PostBestillingFraKriterierCommand(webClient, gruppeId, request, token.getTokenValue())
-                        .call());
+        return executeWithUser((userId, token) ->
+                new PostBestillingFraKriterierCommand(webClient, gruppeId, request, userId, token).call());
     }
 
-    public Mono<RsBestillingStatus> opprettFraIdenterBestilling(Long gruppeId, RsDollyBestillingFraIdenterRequest request)
-    {
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PostBestillingFraIdenterCommand(webClient, gruppeId, request, token.getTokenValue())
-                        .call());
+    public Mono<RsBestillingStatus> opprettFraIdenterBestilling(Long gruppeId, RsDollyBestillingFraIdenterRequest request) {
+
+        return executeWithUser((userId, token) -> new PostBestillingFraIdenterCommand(webClient, gruppeId, request, userId, token)
+                .call());
     }
 
     public Mono<RsBestillingStatus> importFraPdlBestilling(Long gruppeId, RsDollyImportFraPdlRequest request) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PostImportFraPdlBestillingCommand(webClient, gruppeId, request, token.getTokenValue())
+        return executeWithUser((userId, token) ->  new PostImportFraPdlBestillingCommand(webClient, gruppeId, request, userId, token)
                         .call());
     }
 
-
     public Mono<RsBestillingStatus> getBestillingStatus(Long bestillingId) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new GetBestillingStatusCommand(webClient, bestillingId, token.getTokenValue())
+        return executeWithUser((userId, token) -> new GetBestillingStatusCommand(webClient, bestillingId, userId, token)
                         .call());
     }
 
     public Mono<Void> deleteBestilling(Long bestillingId) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new DeleteBestillingCommand(webClient, bestillingId, token.getTokenValue())
+        return executeWithUser((userId, token) ->  new DeleteBestillingCommand(webClient, bestillingId, userId, token)
                         .call());
     }
 
     public Mono<RsTestgruppe> opprettTestgruppe(RsOpprettEndreTestgruppe createTestgruppeRequest) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PostTestgruppeCommand(webClient, createTestgruppeRequest, token.getTokenValue())
+        return executeWithUser((userId, token) ->  new PostTestgruppeCommand(webClient, createTestgruppeRequest, userId, token)
                         .call());
     }
 
     public Mono<RsTestgruppe> oppdaterTestgruppe(Long gruppeId, RsOpprettEndreTestgruppe testgruppe) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PutTestgruppeCommand(webClient, gruppeId, testgruppe, token.getTokenValue())
+            return executeWithUser((userId, token) -> new PutTestgruppeCommand(webClient, gruppeId, testgruppe, userId, token)
                         .call());
     }
 
 
     public Mono<Void> deleteTestgruppe(Long gruppeId) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new DeleteTestgruppeCommand(webClient, gruppeId, token.getTokenValue())
+        return executeWithUser((userId, token) -> new DeleteTestgruppeCommand(webClient, gruppeId, userId, token)
                         .call());
     }
 
     public Mono<RsTestgruppePage> getAllTestgrupper(Integer pageNo, Integer pageSize, String brukerId) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new GetAllTestgrupperCommand(webClient, pageNo, pageSize, brukerId, token.getTokenValue())
+        return executeWithUser((userId, token) -> new GetAllTestgrupperCommand(webClient, pageNo, pageSize, brukerId, userId, token)
                         .call());
     }
 
     public Mono<RsTestgruppeMedBestillingId> getPaginertTestgruppe(Long gruppeId, Integer pageNo, Integer pageSize, String sortKolonne, String sortRetning) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new GetPaginertTestgruppeCommand(webClient, gruppeId, pageNo, pageSize, sortKolonne, sortRetning, token.getTokenValue())
+        return executeWithUser((userId, token) -> new GetPaginertTestgruppeCommand(webClient, gruppeId, pageNo, pageSize, sortKolonne, sortRetning, userId, token)
                         .call());
     }
 
     public Mono<RsBestillingStatus> gjenopprettGruppe(Long gruppeId, List<String> miljoer) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PutGjenopprettGruppeCommand(webClient, gruppeId, miljoer, token.getTokenValue())
+        return executeWithUser((userId, token) -> new PutGjenopprettGruppeCommand(webClient, gruppeId, miljoer, userId, token)
                         .call());
     }
 
     public Mono<RsBestillingStatus> gjenopprettPerson(String ident, List<String> miljoer) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PostGjenopprettPersonCommand(webClient, ident, miljoer, token.getTokenValue())
+        return executeWithUser((userId, token) -> new PostGjenopprettPersonCommand(webClient, ident, miljoer, userId, token)
                         .call());
     }
 
     public Mono<RsBestillingStatus> gjenopprettBestilling(Long bestillingId, List<String> miljoer) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PostGjenopprettBestillingCommand(webClient, bestillingId, miljoer, token.getTokenValue())
+        return executeWithUser((userId, token) -> new PostGjenopprettBestillingCommand(webClient, bestillingId, miljoer, userId, token)
                         .call());
     }
 
     public Mono<RsBestillingStatus> leggTilPaaGruppe(Long gruppeId, RsDollyBestillingLeggTilPaaGruppe request) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PutLeggTilEndreGruppeCommand(webClient, gruppeId, request, token.getTokenValue())
+        return executeWithUser((userId, token) -> new PutLeggTilEndreGruppeCommand(webClient, gruppeId, request, userId, token)
                         .call());
     }
 
     public Mono<RsBestillingStatus> leggTilPaaPerson(String ident, RsDollyUpdateRequest request) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new PutLeggTilEndrePersonCommand(webClient, ident, request, token.getTokenValue())
+        return executeWithUser((userId, token) -> new PutLeggTilEndrePersonCommand(webClient, ident, request, userId, token)
                         .call());
     }
 
     public Mono<Void> deletePerson(String ident) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new DeletePersonCommand(webClient, ident, token.getTokenValue())
+        return executeWithUser((userId, token) -> new DeletePersonCommand(webClient, ident, userId, token)
                         .call());
     }
 
     public Mono<RsBruker> getCurrentBruker() {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new GetCurrentBrukerCommand(webClient, token.getTokenValue())
+        return executeWithUser((userId, token) -> new GetCurrentBrukerCommand(webClient, userId, token)
                         .call());
     }
 
     public Flux<RsMalBestilling> getMalBestillingerBrukerId(String brukerId) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMapMany(token -> new GetMalBestillingerBrukerIdCommand(webClient, brukerId, token.getTokenValue())
+        return executeManyWithUser((userId, token) -> new GetMalBestillingerBrukerIdCommand(webClient, brukerId, userId, token)
                         .call());
     }
 
     public Mono<RsMalBestillingSimple> getMalBestillingOversikt() {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new GetMalBestillingOversiktCommand(webClient, token.getTokenValue())
+        return executeWithUser((userId, token) -> new GetMalBestillingOversiktCommand(webClient, userId, token)
                         .call());
     }
 
     public Mono<RsWhereAmI> navigerTilIdent(String ident, Integer pageSize) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new GetNavigerTilPersonCommand(webClient, ident, pageSize, token.getTokenValue())
+        return executeWithUser((userId, token) -> new GetNavigerTilPersonCommand(webClient, ident, pageSize, userId, token)
                         .call());
     }
 
     public Flux<GruppeFragment> getGruppeByFragment(String fragment) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMapMany(token -> new GetGruppeByFragmentCommand(webClient, fragment, token.getTokenValue())
+        return executeManyWithUser((userId, token) -> new GetGruppeByFragmentCommand(webClient, fragment, userId, token)
                         .call());
     }
 
     public Flux<BestillingFragment> getBestillingByFragment(String fragment) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMapMany(token -> new GetBestillingByFragmentCommand(webClient, fragment, token.getTokenValue())
+        return executeManyWithUser((userId, token) -> new GetBestillingByFragmentCommand(webClient, fragment, userId, token)
                         .call());
     }
 
     public Mono<Void> stopBestilling(Long bestillingId) {
 
-        return tokenService.exchange(serverProperties)
-                .flatMap(token -> new DeleteStopBestillingCommand(webClient, bestillingId, token.getTokenValue())
+        return executeWithUser((userId, token) -> new DeleteStopBestillingCommand(webClient, bestillingId, userId, token)
                         .call());
+    }
+
+    private <T> Mono<T> executeWithUser(BiFunction<String, String, Mono<T>> operation) {
+
+        return ReactiveRequestContext.getContext()
+                .flatMap(context -> tokenService.exchange(serverProperties)
+                        .flatMap(token -> operation.apply(
+                                context.getHeaders().getFirst(USER_ID),
+                                token.getTokenValue())));
+    }
+
+    private <T> Flux<T> executeManyWithUser(BiFunction<String, String, Flux<T>> operation) {
+
+        return ReactiveRequestContext.getContext()
+                .flatMapMany(context -> tokenService.exchange(serverProperties)
+                        .flatMapMany(token -> operation.apply(
+                                context.getHeaders().getFirst(USER_ID),
+                                token.getTokenValue())));
     }
 }

@@ -23,7 +23,7 @@ import java.lang.annotation.Target;
 import java.util.Locale;
 
 import static java.util.Objects.isNull;
-import static no.nav.testnav.dollyfasade.utility.HeaderConstants.USER_ID;
+import static no.nav.testnav.libs.reactivecore.web.WebClientHeader.USER_ID;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 

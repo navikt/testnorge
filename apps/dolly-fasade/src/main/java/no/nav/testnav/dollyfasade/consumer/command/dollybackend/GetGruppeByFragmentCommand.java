@@ -18,6 +18,7 @@ public class GetGruppeByFragmentCommand implements Callable<Flux<GruppeFragment>
 
     private final WebClient webClient;
     private final String fragment;
+    private final String userid;
     private final String token;
 
     @Override
@@ -29,6 +30,7 @@ public class GetGruppeByFragmentCommand implements Callable<Flux<GruppeFragment>
                         .queryParam("fragment", fragment)
                         .build())
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToFlux(GruppeFragment.class)
                 .retryWhen(WebClientError.is5xxException())

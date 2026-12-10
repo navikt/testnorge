@@ -18,6 +18,7 @@ public class GetBestillingStatusCommand implements Callable<Mono<RsBestillingSta
 
     private final WebClient webClient;
     private final Long bestillingId;
+    private final String userid;
     private final String token;
 
     @Override
@@ -28,6 +29,7 @@ public class GetBestillingStatusCommand implements Callable<Mono<RsBestillingSta
                         .path(DOLLY_BESTILLING_STATUS_QUERY_URL)
                         .build(bestillingId))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
                 .retryWhen(WebClientError.is5xxException())

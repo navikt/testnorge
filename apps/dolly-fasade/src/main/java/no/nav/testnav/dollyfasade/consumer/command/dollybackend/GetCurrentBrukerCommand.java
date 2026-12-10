@@ -17,6 +17,7 @@ public class GetCurrentBrukerCommand implements Callable<Mono<RsBruker>> {
     private static final String DOLLY_BRUKER_URL = "/api/v1/bruker/current";
 
     private final WebClient webClient;
+    private final String userid;
     private final String token;
 
     @Override
@@ -27,6 +28,7 @@ public class GetCurrentBrukerCommand implements Callable<Mono<RsBruker>> {
                         .path(DOLLY_BRUKER_URL)
                         .build())
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(RsBruker.class)
                 .retryWhen(WebClientError.is5xxException())

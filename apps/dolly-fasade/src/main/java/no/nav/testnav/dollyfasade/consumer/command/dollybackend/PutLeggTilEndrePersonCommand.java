@@ -20,6 +20,7 @@ public class PutLeggTilEndrePersonCommand implements Callable<Mono<RsBestillingS
     private final WebClient webClient;
     private final String ident;
     private final RsDollyUpdateRequest request;
+    private final String userid;
     private final String token;
 
     @Override
@@ -30,6 +31,7 @@ public class PutLeggTilEndrePersonCommand implements Callable<Mono<RsBestillingS
                         .path(DOLLY_BACKEND_LEGGTILENDRE_URL)
                         .build(ident))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .bodyValue(request)
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
