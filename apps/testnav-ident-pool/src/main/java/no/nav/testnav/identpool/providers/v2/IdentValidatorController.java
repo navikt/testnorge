@@ -22,6 +22,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.NoSuchElementException;
 
+import static no.nav.testnav.libs.reactivecore.web.WebClientHeader.USER_ID;
 import static org.apache.commons.lang3.BooleanUtils.isTrue;
 
 @Slf4j
@@ -29,8 +30,6 @@ import static org.apache.commons.lang3.BooleanUtils.isTrue;
 @RequiredArgsConstructor
 @RequestMapping("/api/v2/ident/validerflere")
 public class IdentValidatorController {
-
-    private static final String USER_ID = "Nav-Ident";
 
     private final PersonnummerValidatorService personnummerValidatorService;
 
