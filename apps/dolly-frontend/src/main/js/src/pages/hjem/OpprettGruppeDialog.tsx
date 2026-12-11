@@ -38,7 +38,7 @@ export const OpprettGruppeDialog = ({ onClose }: OpprettGruppeDialogProps) => {
 					setIsLoading(false)
 					return
 				}
-				navigate(`/gruppe/${gruppeId}`)
+				void navigate(`/gruppe/${gruppeId}`)
 			})
 			.catch((error: Error) => {
 				setFeilmelding('Noe gikk galt under oppretting av gruppe: ' + error.message)

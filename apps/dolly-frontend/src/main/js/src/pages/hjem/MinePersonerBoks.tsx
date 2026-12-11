@@ -131,6 +131,46 @@ const PersonRad = ({
 	</li>
 )
 
+const PersonUnderlisteInnhold = ({
+	gruppeId,
+	identer,
+	navnPerIdent,
+	loadingPersoner,
+	loadingNavn,
+}: {
+	gruppeId: Gruppe['id']
+	identer: GruppeIdent[]
+	navnPerIdent: Map<string, string>
+	loadingPersoner: boolean
+	loadingNavn: boolean
+}) => {
+	if (loadingPersoner) {
+		return (
+			<IngenPersoner>
+				<Skeleton variant="text" width="50%" />
+			</IngenPersoner>
+		)
+	}
+
+	if (identer.length === 0) {
+		return (
+			<IngenPersoner>
+				<BodyShort textColor="subtle">Ingen personer i gruppen ennå.</BodyShort>
+			</IngenPersoner>
+		)
+	}
+
+	return identer.map((gruppeIdent) => (
+		<PersonRad
+			key={gruppeIdent.ident}
+			gruppeId={gruppeId}
+			ident={gruppeIdent.ident}
+			navn={navnPerIdent.get(gruppeIdent.ident)}
+			loadingNavn={loadingNavn}
+		/>
+	))
+}
+
 const GruppeMedPersoner = ({
 	gruppe,
 	identer,
@@ -158,25 +198,13 @@ const GruppeMedPersoner = ({
 			<ChevronRightIcon aria-hidden fontSize="1.25rem" />
 		</GruppeLenke>
 		<PersonUnderliste aria-label={`Siste personer i ${gruppe.navn}`}>
-			{loadingPersoner ? (
-				<IngenPersoner>
-					<Skeleton variant="text" width="50%" />
-				</IngenPersoner>
-			) : identer.length === 0 ? (
-				<IngenPersoner>
-					<BodyShort textColor="subtle">Ingen personer i gruppen ennå.</BodyShort>
-				</IngenPersoner>
-			) : (
-				identer.map((gruppeIdent) => (
-					<PersonRad
-						key={gruppeIdent.ident}
-						gruppeId={gruppe.id}
-						ident={gruppeIdent.ident}
-						navn={navnPerIdent.get(gruppeIdent.ident)}
-						loadingNavn={loadingNavn}
-					/>
-				))
-			)}
+			<PersonUnderlisteInnhold
+				gruppeId={gruppe.id}
+				identer={identer}
+				navnPerIdent={navnPerIdent}
+				loadingPersoner={loadingPersoner}
+				loadingNavn={loadingNavn}
+			/>
 		</PersonUnderliste>
 	</li>
 )
