@@ -42,4 +42,8 @@ public interface BrukerRepository extends ReactiveCrudRepository<Bruker, Long> {
     Flux<Bruker> findByIdIn(List<Long> brukerIds);
 
     Flux<Bruker> findByBrukerIdIn(List<String> brukere);
+
+    Mono<Bruker> findByEpost(String epost);
+
+    Mono<Bruker> findByNavident(String navident);
 }

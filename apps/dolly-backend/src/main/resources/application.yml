@@ -152,6 +152,11 @@ consumers:
     namespace: dolly
     url: http://testnav-nom-proxy.dolly.svc.cluster.local
     cluster: dev-gcp
+  nom-api:
+    name: nom-api
+    namespace: nom
+    url: https://nom-api.intern.nav.no
+    cluster: prod-gcp
   teamkatalog:
     name: team-catalog-backend
     namespace: org

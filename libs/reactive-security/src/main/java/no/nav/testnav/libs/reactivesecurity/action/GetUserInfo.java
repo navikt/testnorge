@@ -60,6 +60,7 @@ public class GetUserInfo extends JwtResolver implements Callable<Mono<UserInfoEx
                                 nonNull(auth.getT2().get("name")) ?
                                         (String) auth.getT2().get("name") :
                                         (String) auth.getT2().get("azp_name"),
+                                (String) auth.getT2().get("NAVident"),
                                 (String) auth.getT2().get("preferred_username"),
                                 false,
                                 nonNull(auth.getT2().get("groups")) ?
@@ -75,6 +76,7 @@ public class GetUserInfo extends JwtResolver implements Callable<Mono<UserInfoEx
                                 getClaim(jwt, USER_CLAIM_ORG),
                                 (String) auth.getT2().get(JwtClaimNames.ISS),
                                 getClaim(jwt, USER_CLAIM_USERNAME),
+                                null,
                                 getClaim(jwt, USER_CLAIM_EMAIL),
                                 true,
                                 emptyList());

@@ -16,12 +16,20 @@ import static lombok.AccessLevel.PACKAGE;
 @Setter(PACKAGE)
 public class Consumers {
 
+    private ServerProperties altinn3TilgangService;
+    private ServerProperties arbeidssoekerregisteretProxy;
+    private ServerProperties brukerService;
+    private ServerProperties etterlatte;
+    private ServerProperties nomApi;
+    private ServerProperties nomProxy;
+    private ServerProperties safProxy;
+    private ServerProperties teamkatalog;
     private ServerProperties testnavAaregProxy;
     private ServerProperties testnavArbeidsplassenCVProxy;
     private ServerProperties testnavArenaForvalterenProxy;
     private ServerProperties testnavDokarkivProxy;
-    private ServerProperties testnavInntektsmeldingService;
     private ServerProperties testnavDollyProxy;
+    private ServerProperties testnavInntektsmeldingService;
     private ServerProperties testnavKodeverkService;
     private ServerProperties testnavMedlProxy;
     private ServerProperties testnavMiljoerService;
@@ -33,11 +41,4 @@ public class Consumers {
     private ServerProperties testnavPersonService;
     private ServerProperties testnavTpsMessagingService;
     private ServerProperties yrkesskadeProxy;
-    private ServerProperties arbeidssoekerregisteretProxy;
-    private ServerProperties brukerService;
-    private ServerProperties safProxy;
-    private ServerProperties etterlatte;
-    private ServerProperties nomProxy;
-    private ServerProperties teamkatalog;
-    private ServerProperties altinn3TilgangService;
 }

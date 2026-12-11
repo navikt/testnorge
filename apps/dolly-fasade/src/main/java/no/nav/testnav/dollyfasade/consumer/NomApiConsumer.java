@@ -3,7 +3,7 @@ package no.nav.testnav.dollyfasade.consumer;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import no.nav.testnav.dollyfasade.config.Consumers;
-import no.nav.testnav.dollyfasade.consumer.command.nomproxy.PostNomIdentCommand;
+import no.nav.testnav.dollyfasade.consumer.command.nomapi.PostNomIdentCommand;
 import no.nav.testnav.dollyfasade.dto.GraphQLRequest;
 import no.nav.testnav.dollyfasade.dto.NomApiDTO;
 import no.nav.testnav.libs.reactivesecurity.exchange.TokenExchange;

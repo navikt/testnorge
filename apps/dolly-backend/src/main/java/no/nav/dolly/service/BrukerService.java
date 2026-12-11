@@ -9,6 +9,7 @@ import no.nav.dolly.domain.jpa.BrukerFavoritter;
 import no.nav.dolly.domain.jpa.Team;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.exceptions.NotFoundException;
+import no.nav.dolly.libs.security.config.ReactiveRequestContext;
 import no.nav.dolly.repository.BrukerFavoritterRepository;
 import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.TeamBrukerRepository;
@@ -24,8 +25,9 @@ import reactor.core.publisher.Mono;
 
 import static java.util.Objects.isNull;
 import static no.nav.dolly.config.CachingConfig.CACHE_BRUKER;
-import static no.nav.dolly.util.CurrentAuthentication.getAuthUser;
+import static no.nav.testnav.libs.reactivecore.web.WebClientHeader.USER_ID;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @Slf4j
 @Service
@@ -35,6 +37,7 @@ public class BrukerService {
     private final BrukerFavoritterRepository brukerFavoritterRepository;
     private final BrukerRepository brukerRepository;
     private final BrukerServiceConsumer brukerServiceConsumer;
+    private final CurrentAuthenticationService currentAuthenticationService;
     private final GetUserInfo getUserInfo;
     private final TestgruppeRepository testgruppeRepository;
     private final TeamBrukerRepository teamBrukerRepository;
@@ -77,7 +80,7 @@ public class BrukerService {
     @CacheEvict(value = {CACHE_BRUKER}, allEntries = true)
     public Mono<Bruker> createBruker() {
 
-        return getAuthUser(getUserInfo)
+        return currentAuthenticationService.getAuthUser(getUserInfo)
                 .flatMap(brukerRepository::save);
     }
 
@@ -87,7 +90,16 @@ public class BrukerService {
             return getUserInfo.call()
                     .map(UserInfoExtended::id)
                     .flatMap(brukerRepository::findByBrukerId)
-                    .switchIfEmpty(createBruker());
+                    .switchIfEmpty(ReactiveRequestContext.getContext()
+                                    .flatMap(context -> {
+                                        var navIdent = context.getHeaders().getFirst(USER_ID);
+                                        if (isNotBlank(navIdent)) {
+                                            return brukerRepository.findByNavident(navIdent)
+                                                    .switchIfEmpty(createBruker());
+                                        } else {
+                                            return createBruker();
+                                        }
+                                    }));
         } else {
             return brukerRepository.findByBrukerId(brukerId)
                     .switchIfEmpty(createBruker());

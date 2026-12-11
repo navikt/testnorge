@@ -1,4 +1,4 @@
-package no.nav.testnav.dollyfasade.consumer.command.nomproxy;
+package no.nav.testnav.dollyfasade.consumer.command.nomapi;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
