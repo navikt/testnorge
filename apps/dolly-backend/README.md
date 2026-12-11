@@ -51,3 +51,11 @@ Resten av pod-minnet er tilgjengelig for blant annet nettverksbuffere, tråder o
 Pågående opplastinger som bare ligger i minnet, må da startes på nytt.
 
 Gradle-testprosessen har en heap-grense på 1 GiB for å kunne kjøre hele testsuiten med de store dokumenttestene.
+
+## Sletting i Aa-registeret
+
+Ved redigering av en person sletter Dolly det valgte arbeidsforholdet i miljøet som står på raden, med `DELETE /api/v1/aareg/{miljoe}/arbeidsforhold/{navArbeidsforholdId}`. Ved ukjent utfall må brukeren åpne redigeringen på nytt.
+
+Ved sletting av en ident eller gruppe sletter `AaregClient.release` arbeidsforholdene til personen i `q1`, `q2` og `q4`, slik de andre fagsystemene rydder i `release`. Aa-registeret kan da også fjerne tilknyttede testarbeidsforhold i andre roller og via historiske identer. Feil i Aa-registeret stopper ikke den lokale slettingen.
+
+Begge kallene går via `testnav-dolly-proxy`, som krever approllen `aareg-delete` for `dolly-backend`. Slettede arbeidsforhold kan ikke gjenopprettes.

@@ -28,6 +28,8 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
+import java.util.List;
+
 import static java.util.Collections.singleton;
 import static java.util.Collections.singletonList;
 import static org.hamcrest.CoreMatchers.equalTo;
@@ -37,6 +39,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -213,5 +216,17 @@ class AaregClientTest {
                     assertThat(statusCaptor.getAllValues().get(1), is(equalTo("q2: arbforhold=1$OK")));
                 })
                 .verifyComplete();
+    }
+
+    @Test
+    void shouldDeleteArbeidsforholdForPersonInAllSupportedEnvironmentsOnRelease() {
+
+        when(aaregConsumer.slettArbeidsforholdForPerson(eq(IDENT), any())).thenReturn(Mono.empty());
+
+        aaregClient.release(List.of(IDENT));
+
+        verify(aaregConsumer, timeout(1000)).slettArbeidsforholdForPerson(IDENT, "q1");
+        verify(aaregConsumer, timeout(1000)).slettArbeidsforholdForPerson(IDENT, "q2");
+        verify(aaregConsumer, timeout(1000)).slettArbeidsforholdForPerson(IDENT, "q4");
     }
 }

@@ -83,7 +83,12 @@ public class AaregClient implements ClientRegister {
     @Override
     public void release(List<String> identer) {
 
-        // Sletting av arbeidsforhold er pt ikke støttet
+        Flux.fromIterable(MILJOER_SUPPORTED)
+                .flatMap(miljoe -> Flux.fromIterable(identer)
+                        .flatMap(ident -> aaregConsumer.slettArbeidsforholdForPerson(ident, miljoe)))
+                .collectList()
+                .subscribe(_ -> log.info("Slettet arbeidsforhold i Aareg for {} identer", identer.size()),
+                        error -> log.error("Feil ved sletting av arbeidsforhold i Aareg for {} identer", identer.size(), error));
     }
 
     private Mono<BestillingProgress> oppdaterStatus(BestillingProgress progress, String status) {
