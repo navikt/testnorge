@@ -14,23 +14,23 @@ import no.nav.dolly.bestilling.tagshendelseslager.TagsHendelseslagerClient;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.projection.GruppeBestillingIdent;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestilling;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
-import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
-import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
-import no.nav.dolly.metrics.CounterCustomRegistry;
 import no.nav.dolly.opensearch.BestillingDokument;
 import no.nav.dolly.opensearch.service.OpenSearchService;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
+import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.IdentService;
 import no.nav.dolly.service.TransactionHelperService;
 import no.nav.dolly.util.ClearCacheUtil;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.BestillingRequestDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.IdentRequestDTO;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.PersonUpdateRequestDTO;
@@ -66,17 +66,17 @@ public class DollyBestillingService {
     protected final BestillingProgressRepository bestillingProgressRepository;
     protected final BestillingRepository bestillingRepository;
     protected final BestillingService bestillingService;
-    protected final CacheManager cacheManager;
-    protected final CounterCustomRegistry counterCustomRegistry;
-    protected final ErrorStatusDecoder errorStatusDecoder;
+    private final CacheManager cacheManager;
+    private final ErrorStatusDecoder errorStatusDecoder;
     protected final IdentService identService;
-    protected final JsonMapper jsonMapper;
-    protected final List<ClientRegister> clientRegisters;
-    protected final MapperFacade mapperFacade;
-    protected final OpenSearchService openSearchService;
-    protected final PdlDataConsumer pdlDataConsumer;
-    protected final TestgruppeRepository testgruppeRepository;
+    private final JsonMapper jsonMapper;
+    private final List<ClientRegister> clientRegisters;
+    private final MapperFacade mapperFacade;
+    private final OpenSearchService openSearchService;
+    private final PdlDataConsumer pdlDataConsumer;
+    private final TestgruppeRepository testgruppeRepository;
     protected final TransactionHelperService transactionHelperService;
+    private final TransaksjonMappingRepository transaksjonMappingRepository;
 
     @Value("${dolly.client.oppretting.timeout}")
     protected Long opprettPersonTimeout;
@@ -263,6 +263,7 @@ public class DollyBestillingService {
                         return Flux.fromIterable(eksisterendeIdenter)
                                 .concatMap(nyIdent -> bestillingProgressRepository.swapIdent(oppdatertIdent, nyIdent)
                                         .then(bestillingService.swapIdent(oppdatertIdent, nyIdent))
+                                        .then(transaksjonMappingRepository.swapIdent(oppdatertIdent, nyIdent))
                                         .then(identService.deleteIdent(oppdatertIdent)))
                                 .then();
 
@@ -271,22 +272,23 @@ public class DollyBestillingService {
                                !oppdatertIdent.equals(progress.getIdent())) {
                         return identService.swapIdent(oppdatertIdent, progress.getIdent())
                                 .then(bestillingProgressRepository.swapIdent(oppdatertIdent, progress.getIdent()))
-                                .then(bestillingService.swapIdent(oppdatertIdent, progress.getIdent()));
+                                .then(bestillingService.swapIdent(oppdatertIdent, progress.getIdent()))
+                                .then(transaksjonMappingRepository.swapIdent(oppdatertIdent, progress.getIdent()));
 
                     } else {
                         return Mono.empty();
                     }
                 })
                 .then(bestillingRepository.findById(progress.getBestillingId())
-                            .flatMap(bestilling -> testgruppeRepository.findById(bestilling.getGruppeId()))
-                            .map(testgruppe -> DollyPerson.builder()
-                                    .ident(progress.getIdent())
-                                    .master(progress.getMaster())
-                                    .tags(Stream.concat(testgruppe.getTags().stream(),
-                                                    Stream.of(Tags.DOLLY)
-                                                            .filter(_ -> progress.isPdl()))
-                                            .toList())
-                                    .build()));
+                        .flatMap(bestilling -> testgruppeRepository.findById(bestilling.getGruppeId()))
+                        .map(testgruppe -> DollyPerson.builder()
+                                .ident(progress.getIdent())
+                                .master(progress.getMaster())
+                                .tags(Stream.concat(testgruppe.getTags().stream(),
+                                                Stream.of(Tags.DOLLY)
+                                                        .filter(_ -> progress.isPdl()))
+                                        .toList())
+                                .build()));
     }
 
     protected Mono<Bestilling> doFerdig(Bestilling bestilling) {
@@ -350,7 +352,7 @@ public class DollyBestillingService {
 
     private Mono<BestillingProgress> opprettPerson(BestillingRequestDTO pdlRequest, BestillingProgress progress) {
 
-           return endrePerson(() -> pdlDataConsumer.opprettPdl(pdlRequest), progress)
+        return endrePerson(() -> pdlDataConsumer.opprettPdl(pdlRequest), progress)
                 .doOnNext(response -> log.info("Opprettet person med ident ... {}", response.getIdent()));
     }
 

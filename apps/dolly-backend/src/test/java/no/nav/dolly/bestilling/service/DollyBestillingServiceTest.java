@@ -12,11 +12,11 @@ import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.pdldata.PdlPersondata;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
-import no.nav.dolly.metrics.CounterCustomRegistry;
 import no.nav.dolly.opensearch.service.OpenSearchService;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
+import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.IdentService;
 import no.nav.dolly.service.TransactionHelperService;
@@ -73,9 +73,6 @@ class DollyBestillingServiceTest {
     private org.springframework.cache.CacheManager cacheManager;
 
     @Mock
-    private CounterCustomRegistry counterCustomRegistry;
-
-    @Mock
     private ErrorStatusDecoder errorStatusDecoder;
 
     @Mock
@@ -99,6 +96,9 @@ class DollyBestillingServiceTest {
     @Mock
     private TransactionHelperService transactionHelperService;
 
+    @Mock
+    private TransaksjonMappingRepository transaksjonMappingRepository;
+
     private DollyBestillingService dollyBestillingService;
 
     @BeforeEach
@@ -108,7 +108,6 @@ class DollyBestillingServiceTest {
                 bestillingRepository,
                 bestillingService,
                 cacheManager,
-                counterCustomRegistry,
                 errorStatusDecoder,
                 identService,
                 jsonMapper,
@@ -117,7 +116,8 @@ class DollyBestillingServiceTest {
                 openSearchService,
                 pdlDataConsumer,
                 testgruppeRepository,
-                transactionHelperService
+                transactionHelperService,
+                transaksjonMappingRepository
         );
     }
 
@@ -372,15 +372,17 @@ class DollyBestillingServiceTest {
         given(identService.swapIdent(previousIdent, newIdent)).willReturn(Mono.empty());
         given(bestillingProgressRepository.swapIdent(previousIdent, newIdent)).willReturn(Mono.empty());
         given(bestillingService.swapIdent(previousIdent, newIdent)).willReturn(Mono.empty());
+        given(transaksjonMappingRepository.swapIdent(previousIdent, newIdent)).willReturn(Mono.empty());
 
         StepVerifier.create(dollyBestillingService.opprettDollyPersonLeggTil(progress, new RsDollyUtvidetBestilling()))
                 .assertNext(person -> assertThat(person.getIdent()).isEqualTo(newIdent))
                 .verifyComplete();
 
-        var order = inOrder(identService, bestillingProgressRepository, bestillingService);
+        var order = inOrder(identService, bestillingProgressRepository, bestillingService, transaksjonMappingRepository);
         order.verify(identService).swapIdent(previousIdent, newIdent);
         order.verify(bestillingProgressRepository).swapIdent(previousIdent, newIdent);
         order.verify(bestillingService).swapIdent(previousIdent, newIdent);
+        order.verify(transaksjonMappingRepository).swapIdent(previousIdent, newIdent);
         verifyNoInteractions(transactionHelperService);
     }
 
@@ -401,7 +403,8 @@ class DollyBestillingServiceTest {
                 .assertNext(person -> assertThat(person.getIdent()).isEqualTo(IDENT))
                 .verifyComplete();
 
-        verifyNoInteractions(transactionHelperService, identService, bestillingProgressRepository, bestillingService);
+        verifyNoInteractions(transactionHelperService, identService, bestillingProgressRepository, bestillingService,
+                transaksjonMappingRepository);
     }
 
     @Test
@@ -418,7 +421,8 @@ class DollyBestillingServiceTest {
                 .assertNext(person -> assertThat(person.getIdent()).isEqualTo(IDENT))
                 .verifyComplete();
 
-        verifyNoInteractions(transactionHelperService, identService, bestillingProgressRepository, bestillingService);
+        verifyNoInteractions(transactionHelperService, identService, bestillingProgressRepository, bestillingService,
+                transaksjonMappingRepository);
     }
 
     @Test
@@ -437,15 +441,17 @@ class DollyBestillingServiceTest {
         stubPersonGroup();
         given(bestillingProgressRepository.swapIdent(previousIdent, IDENT)).willReturn(Mono.empty());
         given(bestillingService.swapIdent(previousIdent, IDENT)).willReturn(Mono.empty());
+        given(transaksjonMappingRepository.swapIdent(previousIdent, IDENT)).willReturn(Mono.empty());
         given(identService.deleteIdent(previousIdent)).willReturn(Mono.empty());
 
         StepVerifier.create(dollyBestillingService.opprettDollyPersonLeggTil(progress, request))
                 .assertNext(person -> assertThat(person.getIdent()).isEqualTo(IDENT))
                 .verifyComplete();
 
-        var order = inOrder(bestillingProgressRepository, bestillingService, identService);
+        var order = inOrder(bestillingProgressRepository, bestillingService, transaksjonMappingRepository, identService);
         order.verify(bestillingProgressRepository).swapIdent(previousIdent, IDENT);
         order.verify(bestillingService).swapIdent(previousIdent, IDENT);
+        order.verify(transaksjonMappingRepository).swapIdent(previousIdent, IDENT);
         order.verify(identService).deleteIdent(previousIdent);
         order.verifyNoMoreInteractions();
     }

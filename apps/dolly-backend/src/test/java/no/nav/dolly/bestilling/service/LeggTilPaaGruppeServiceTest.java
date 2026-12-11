@@ -5,7 +5,6 @@ import no.nav.dolly.bestilling.personservice.PersonServiceClient;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.jpa.Testident;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.metrics.CounterCustomRegistry;
@@ -13,9 +12,11 @@ import no.nav.dolly.opensearch.service.OpenSearchService;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
+import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.IdentService;
 import no.nav.dolly.service.TransactionHelperService;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -94,6 +95,9 @@ class LeggTilPaaGruppeServiceTest {
     private TransactionHelperService transactionHelperService;
 
     @Mock
+    private TransaksjonMappingRepository transaksjonMappingRepository;
+
+    @Mock
     private CacheManager cacheManager;
 
     private LeggTilPaaGruppeService service;
@@ -118,7 +122,8 @@ class LeggTilPaaGruppeServiceTest {
                 pdlDataConsumer,
                 personServiceClient,
                 testgruppeRepository,
-                transactionHelperService));
+                transactionHelperService,
+                transaksjonMappingRepository));
         ReflectionTestUtils.setField(service, "opprettPersonTimeout", 60L);
 
         bestilling = Bestilling.builder().id(BESTILLING_ID).gruppeId(GRUPPE_ID).build();
