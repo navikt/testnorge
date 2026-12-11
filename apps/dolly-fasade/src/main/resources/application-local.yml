@@ -7,8 +7,10 @@ consumers:
   tenor-search-service:
     url: https://testnav-tenor-search-service.intern.dev.nav.no
   dolly-backend:
+    name: dolly-backend-dev
     url: https://dolly-backend-dev.intern.dev.nav.no
   pdl-forvalter:
+    name: testnav-pdl-forvalter-dev
     url: https://testnav-pdl-forvalter-dev.intern.dev.nav.no
   dolly-search-service:
     url: https://testnav-dolly-search-service.intern.dev.nav.no
