@@ -17,6 +17,7 @@ public class DeletePersonCommand implements Callable<Mono<Void>> {
 
     private final WebClient webClient;
     private final String ident;
+    private final String userid;
     private final String token;
 
     @Override
@@ -27,6 +28,7 @@ public class DeletePersonCommand implements Callable<Mono<Void>> {
                         .path(DOLLY_BACKEND_PERSON_URL)
                         .build(ident))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(Void.class)
                 .retryWhen(WebClientError.is5xxException())

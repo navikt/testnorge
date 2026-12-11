@@ -21,16 +21,19 @@ public class IdentpoolValidatorCommand implements Callable<Flux<ValideringRespon
 
     private final WebClient webClient;
     private final ValideringFlereRequestDTO request;
+    private final String userid;
     private final String token;
 
     @Override
     public Flux<ValideringResponseDTO> call() {
+
         return webClient
                 .post()
                 .uri(builder -> builder.path(VALIDATOR_URL)
                         .build())
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .bodyValue(request)
                 .retrieve()
                 .bodyToFlux(ValideringResponseDTO.class)

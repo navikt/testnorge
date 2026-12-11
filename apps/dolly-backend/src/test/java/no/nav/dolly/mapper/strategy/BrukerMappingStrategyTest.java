@@ -33,6 +33,7 @@ class BrukerMappingStrategyTest {
         var bruker = Bruker.builder()
                 .brukerId("123")
                 .brukernavn("<brukernavn>")
+                .navident("Z123456")
                 .epost("<email>")
                 .brukertype(BrukerType.AZURE)
                 .build();
@@ -41,7 +42,7 @@ class BrukerMappingStrategyTest {
 
         var brukerfavoritter = List.of(testgruppe1, testgruppe2);
         var brukerInfo = new UserInfoExtended(bruker.getBrukerId(), "567", "hvem der?",
-                bruker.getBrukernavn(), bruker.getEpost(),
+                bruker.getBrukernavn(), bruker.getNavident(), bruker.getEpost(),
                 bruker.getBrukertype() == BrukerType.BANKID, List.of("claim1", "claim2"));
 
         var context = MappingContextUtils.getMappingContext();

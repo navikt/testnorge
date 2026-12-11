@@ -44,6 +44,9 @@ class BrukerServiceTest {
     private GetUserInfo getUserInfo;
 
     @Mock
+    private CurrentAuthenticationService currentAuthenticationService;
+
+    @Mock
     private UserInfoExtended userInfo;
 
     @Mock
@@ -99,9 +102,10 @@ class BrukerServiceTest {
     @Test
     void fetchOrCreateBruker_saveKallesVedNotFoundException() {
 
+        var bruker = Bruker.builder().brukerId(BRUKERID2).build();
         when(brukerRepository.findByBrukerId(BRUKERID2)).thenReturn(Mono.empty());
-        when(getUserInfo.call()).thenReturn(Mono.just(userInfo));
-        when(brukerRepository.save(any())).thenReturn(Mono.just(Bruker.builder().brukerId(BRUKERID2).build()));
+        when(currentAuthenticationService.getAuthUser(getUserInfo)).thenReturn(Mono.just(bruker));
+        when(brukerRepository.save(bruker)).thenReturn(Mono.just(bruker));
 
         StepVerifier.create(brukerService.fetchOrCreateBruker(BRUKERID2))
                 .assertNext(bruker1 -> {
@@ -121,6 +125,7 @@ class BrukerServiceTest {
         when(brukerRepository.findByBrukerId(BRUKERID)).thenReturn(Mono.just(bruker));
         when(testgruppeRepository.findById(ID)).thenReturn(Mono.just(testgruppe));
         when(brukerFavoritterRepository.save(any())).thenReturn(Mono.just(BrukerFavoritter.builder().gruppeId(ID).build()));
+        when(currentAuthenticationService.getAuthUser(getUserInfo)).thenReturn(Mono.just(bruker));
         when(getUserInfo.call()).thenReturn(Mono.just(userInfo));
         when(userInfo.id()).thenReturn(BRUKERID);
 
@@ -142,6 +147,7 @@ class BrukerServiceTest {
         when(brukerRepository.findByBrukerId(BRUKERID)).thenReturn(Mono.just(bruker));
         when(brukerFavoritterRepository.deleteByBrukerIdAndGruppeId(ID, ID)).thenReturn(Mono.empty());
         when(testgruppeRepository.findById(ID)).thenReturn(Mono.just(testgruppe));
+        when(currentAuthenticationService.getAuthUser(getUserInfo)).thenReturn(Mono.just(bruker));
         when(getUserInfo.call()).thenReturn(Mono.just(userInfo));
         when(userInfo.id()).thenReturn(BRUKERID);
 

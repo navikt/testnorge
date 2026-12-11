@@ -41,6 +41,9 @@ public class Bruker implements Serializable {
     @Column("brukernavn")
     private String brukernavn;
 
+    @Column("navident")
+    private String navident;
+
     @Column("epost")
     private String epost;
 
@@ -67,6 +70,7 @@ public class Bruker implements Serializable {
                 .append(versjon, bruker.versjon)
                 .append(brukerId, bruker.brukerId)
                 .append(brukernavn, bruker.brukernavn)
+                .append(navident, bruker.navident)
                 .append(epost, bruker.epost)
                 .append(brukertype, bruker.brukertype)
                 .append(representererTeam, bruker.representererTeam)
@@ -80,6 +84,7 @@ public class Bruker implements Serializable {
                 .append(versjon)
                 .append(brukerId)
                 .append(brukernavn)
+                .append(navident)
                 .append(epost)
                 .append(brukertype)
                 .append(representererTeam)
@@ -93,6 +98,7 @@ public class Bruker implements Serializable {
                 ", versjon=" + versjon +
                 ", brukerId='" + brukerId + '\'' +
                 ", brukernavn='" + brukernavn + '\'' +
+                ", navident='" + navident + '\'' +
                 ", epost='" + epost + '\'' +
                 ", brukertype=" + brukertype +
                 ", representererTeam='" + representererTeam + '\'' +

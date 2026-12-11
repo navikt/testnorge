@@ -21,6 +21,7 @@ public class GetAllTestgrupperCommand implements Callable<Mono<RsTestgruppePage>
     private final Integer pageNumber;
     private final Integer pageSize;
     private final String brukerId;
+    private final String userid;
     private final String token;
 
     @Override
@@ -34,6 +35,7 @@ public class GetAllTestgrupperCommand implements Callable<Mono<RsTestgruppePage>
                         .queryParamIfPresent("brukerId", Optional.ofNullable(brukerId))
                         .build(pageNumber))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(RsTestgruppePage.class)
                 .retryWhen(WebClientError.is5xxException())

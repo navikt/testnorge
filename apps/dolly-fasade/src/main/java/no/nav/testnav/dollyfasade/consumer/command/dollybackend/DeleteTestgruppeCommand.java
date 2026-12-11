@@ -17,6 +17,7 @@ public class DeleteTestgruppeCommand implements Callable<Mono<Void>> {
 
     private final WebClient webClient;
     private final Long gruppeId;
+    private final String userid;
     private final String token;
 
     @Override
@@ -27,6 +28,7 @@ public class DeleteTestgruppeCommand implements Callable<Mono<Void>> {
                         .path(DOLLY_BACKEND_GRUPPE_URL)
                         .build(gruppeId))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(Void.class)
                 .retryWhen(WebClientError.is5xxException())

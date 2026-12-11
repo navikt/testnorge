@@ -5,11 +5,15 @@ import org.springframework.http.HttpHeaders;
 
 import java.util.function.Consumer;
 
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
+
 /**
  * Convenience class for configuring {@link org.springframework.web.reactive.function.client.WebClient} instances.
  */
 @UtilityClass
 public class WebClientHeader {
+
+    public static final String USER_ID = "Nav-Ident";
 
     /**
      * Add a bearer token to the headers.
@@ -18,6 +22,19 @@ public class WebClientHeader {
      */
     public static Consumer<HttpHeaders> bearer(String token) {
         return headers -> headers.set(HttpHeaders.AUTHORIZATION, "Bearer " + token);
+    }
+
+    /**
+     * Add a user ID to the headers.
+     * @param userid to add.
+     * @return Consumer that adds the user ID to the headers.
+     */
+    public static Consumer<HttpHeaders> userid(String userid) {
+        return headers -> {
+            if (isNotBlank(userid)) {
+                headers.set(USER_ID, userid);
+            }
+        };
     }
 
     /**

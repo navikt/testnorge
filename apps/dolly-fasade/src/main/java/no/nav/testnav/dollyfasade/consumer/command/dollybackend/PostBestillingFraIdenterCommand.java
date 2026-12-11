@@ -20,6 +20,7 @@ public class PostBestillingFraIdenterCommand implements Callable<Mono<RsBestilli
     private final WebClient webClient;
     private final Long gruppeId;
     private final RsDollyBestillingFraIdenterRequest bestillingRequest;
+    private final String userid;
     private final String token;
 
     @Override
@@ -30,6 +31,7 @@ public class PostBestillingFraIdenterCommand implements Callable<Mono<RsBestilli
                         .path(DOLLY_BACKEND_BESTILLING_URL)
                         .build(gruppeId))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .bodyValue(bestillingRequest)
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)

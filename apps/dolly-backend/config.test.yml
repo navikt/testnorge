@@ -18,6 +18,7 @@ spec:
     inbound:
       rules:
         - application: dolly-auth-local
+        - application: dolly-fasade
         - application: dolly-frontend-dev
         - application: dolly-idporten
         - application: testnav-template-search-service-dev
@@ -52,6 +53,7 @@ spec:
           namespace: dolly
           cluster: prod-gcp
       external:
+        - host: nom-api.intern.nav.no
         - host: teamkatalog-api.intern.nav.no
         - host: testnav-altinn3-tilgang-service.nav.no
         - host: testnav-dolly-proxy.dev-fss-pub.nais.io

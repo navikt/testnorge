@@ -20,6 +20,7 @@ public class PutTestgruppeCommand implements Callable<Mono<RsTestgruppe>> {
     private final WebClient webClient;
     private final Long gruppeId;
     private final RsOpprettEndreTestgruppe request;
+    private final String userid;
     private final String token;
 
     @Override
@@ -30,6 +31,7 @@ public class PutTestgruppeCommand implements Callable<Mono<RsTestgruppe>> {
                         .path(DOLLY_BACKEND_GRUPPE_URL)
                         .build(gruppeId))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .bodyValue(request)
                 .retrieve()
                 .bodyToMono(RsTestgruppe.class)

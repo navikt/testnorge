@@ -236,6 +236,7 @@ class JwtServiceTest {
                 NAV_ORGANIZATION_NUMBER,
                 "issuer",
                 "Azure User",
+                null,
                 "user@nav.no",
                 false,
                 List.of())));
@@ -267,6 +268,7 @@ class JwtServiceTest {
                 NAV_ORGANIZATION_NUMBER,
                 "issuer",
                 username,
+                null,
                 "user@nav.no",
                 false,
                 List.of());

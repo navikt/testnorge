@@ -3,7 +3,6 @@ package no.nav.testnav.libs.reactivesecurity.action;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.libs.security.config.ReactiveRequestContext;
 import no.nav.testnav.libs.securitycore.config.UserConstant;
 import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
@@ -28,7 +27,6 @@ import static no.nav.testnav.libs.securitycore.config.UserConstant.USER_CLAIM_ID
 import static no.nav.testnav.libs.securitycore.config.UserConstant.USER_CLAIM_ORG;
 import static no.nav.testnav.libs.securitycore.config.UserConstant.USER_CLAIM_USERNAME;
 
-@Slf4j
 @Component
 public class GetUserInfo extends JwtResolver implements Callable<Mono<UserInfoExtended>> {
 
@@ -57,9 +55,8 @@ public class GetUserInfo extends JwtResolver implements Callable<Mono<UserInfoEx
                                 (String) auth.getT2().get("oid"),
                                 NAV_ORGANIZATION_NUMBER,
                                 (String) auth.getT2().get(JwtClaimNames.ISS),
-                                nonNull(auth.getT2().get("name")) ?
-                                        (String) auth.getT2().get("name") :
-                                        (String) auth.getT2().get("azp_name"),
+                                (String) auth.getT2().get("name"),
+                                (String) auth.getT2().get("NAVident"),
                                 (String) auth.getT2().get("preferred_username"),
                                 false,
                                 nonNull(auth.getT2().get("groups")) ?
@@ -75,6 +72,7 @@ public class GetUserInfo extends JwtResolver implements Callable<Mono<UserInfoEx
                                 getClaim(jwt, USER_CLAIM_ORG),
                                 (String) auth.getT2().get(JwtClaimNames.ISS),
                                 getClaim(jwt, USER_CLAIM_USERNAME),
+                                null,
                                 getClaim(jwt, USER_CLAIM_EMAIL),
                                 true,
                                 emptyList());
