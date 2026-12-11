@@ -11,12 +11,7 @@ import { personPath } from '../SoekForm'
 import { useFormContext } from 'react-hook-form'
 import { codeToNorskLabel } from '@/utils/DataFormatter'
 
-export const Personinformasjon = ({
-	handleChange,
-	setRequest,
-	lagreSoekRequest,
-	setLagreSoekRequest,
-}: any) => {
+export const Personinformasjon = ({ handleChange, setRequest }: any) => {
 	const formMethods = useFormContext()
 	const { watch, reset } = formMethods
 	const values = watch()
@@ -30,11 +25,7 @@ export const Personinformasjon = ({
 				size="small"
 				placeholder="Velg kjønn ..."
 				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						(val as any)?.value || null,
-						`${personPath}.kjoenn`,
-						`Kjønn: ${codeToNorskLabel(val?.value)}`,
-					)
+					handleChange((val as any)?.value || null, `${personPath}.kjoenn`)
 				}
 			/>
 			<FormSelect
@@ -43,11 +34,7 @@ export const Personinformasjon = ({
 				size="medium"
 				placeholder="Velg personstatus ..."
 				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						(val as any)?.value || null,
-						`${personPath}.personStatus`,
-						`Personstatus: ${codeToNorskLabel(val?.value)}`,
-					)
+					handleChange((val as any)?.value || null, `${personPath}.personStatus`)
 				}
 			/>
 			<FormSelect
@@ -56,11 +43,7 @@ export const Personinformasjon = ({
 				size="medium"
 				placeholder="Velg statsborgerskap ..."
 				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						(val as any)?.value || null,
-						`${personPath}.statsborgerskap`,
-						`Statsborgerskap: ${val?.value}`,
-					)
+					handleChange((val as any)?.value || null, `${personPath}.statsborgerskap`)
 				}
 			/>
 			<FormTextInput
@@ -69,11 +52,7 @@ export const Personinformasjon = ({
 				type="number"
 				size="medium"
 				onBlur={(val: SyntheticEvent) =>
-					handleChange(
-						val?.target?.value || null,
-						`${personPath}.antallStatsborgerskap`,
-						`Antall statsborgerskap: ${val?.target?.value}`,
-					)
+					handleChange(val?.target?.value || null, `${personPath}.antallStatsborgerskap`)
 				}
 			/>
 			<div style={{ margin: '5px 20px 0 -20px' }}>
@@ -88,81 +67,55 @@ export const Personinformasjon = ({
 				placeholder="Skriv inn alder f.o.m ..."
 				type="number"
 				onBlur={(val: SyntheticEvent) =>
-					handleChange(
-						val?.target?.value || null,
-						`${personPath}.alderFom`,
-						`Alder f.o.m.: ${val?.target?.value}`,
-					)
+					handleChange(val?.target?.value || null, `${personPath}.alderFom`)
 				}
 			/>
 			<FormTextInput
 				name={`${personPath}.alderTom`}
 				placeholder="Skriv inn alder t.o.m ..."
 				type="number"
-				onBlur={(val: any) =>
-					handleChange(
-						val?.target?.value || null,
-						`${personPath}.alderTom`,
-						`Alder t.o.m.: ${val?.target?.value}`,
-					)
-				}
+				onBlur={(val: any) => handleChange(val?.target?.value || null, `${personPath}.alderTom`)}
 			/>
 			<FormCheckbox
 				name={`${personPath}.erLevende`}
 				label="Er levende"
-				onChange={(val: any) =>
-					handleChange(val.target.checked, `${personPath}.erLevende`, 'Er levende')
-				}
+				onChange={(val: any) => handleChange(val.target.checked, `${personPath}.erLevende`)}
 				disabled={watch(`${personPath}.erDoed`)}
 			/>
 			<FormCheckbox
 				name={`${personPath}.erDoed`}
 				label="Er død"
-				onChange={(val: any) => handleChange(val.target.checked, `${personPath}.erDoed`, 'Er død')}
+				onChange={(val: any) => handleChange(val.target.checked, `${personPath}.erDoed`)}
 				disabled={watch(`${personPath}.erLevende`)}
 			/>
 			<FormCheckbox
 				data-testid={TestComponentSelectors.TOGGLE_HAR_VERGE}
 				name={`${personPath}.harVerge`}
 				label="Har verge"
-				onChange={(val: any) =>
-					handleChange(val.target.checked, `${personPath}.harVerge`, 'Har verge')
-				}
+				onChange={(val: any) => handleChange(val.target.checked, `${personPath}.harVerge`)}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harInnflytting`}
 				label="Har innflytting"
-				onChange={(val: any) =>
-					handleChange(val.target.checked, `${personPath}.harInnflytting`, 'Har innflytting')
-				}
+				onChange={(val: any) => handleChange(val.target.checked, `${personPath}.harInnflytting`)}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harUtflytting`}
 				label="Har utflytting"
-				onChange={(val: any) =>
-					handleChange(val.target.checked, `${personPath}.harUtflytting`, 'Har utflytting')
-				}
+				onChange={(val: any) => handleChange(val.target.checked, `${personPath}.harUtflytting`)}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harSikkerhetstiltak`}
 				label="Har sikkerhetstiltak"
 				onChange={(val: any) =>
-					handleChange(
-						val.target.checked,
-						`${personPath}.harSikkerhetstiltak`,
-						'Har sikkerhetstiltak',
-					)
+					handleChange(val.target.checked, `${personPath}.harSikkerhetstiltak`)
 				}
 			/>
 			<FormCheckbox
 				name={`${personPath}.harTilrettelagtKommunikasjon`}
 				label="Har tilrettelagt kommunikasjon"
 				onChange={(val: any) =>
-					handleChange(
-						val.target.checked,
-						`${personPath}.harTilrettelagtKommunikasjon`,
-						'Har tilrettelagt kommunikasjon',
-					)
+					handleChange(val.target.checked, `${personPath}.harTilrettelagtKommunikasjon`)
 				}
 			/>
 			<FormCheckbox
@@ -181,19 +134,6 @@ export const Personinformasjon = ({
 					}
 					reset(updatedRequest)
 					setRequest(updatedRequest)
-					let registreSoekValues = lagreSoekRequest?.registreRequest || []
-					if (val.target.checked) {
-						registreSoekValues.push({
-							path: 'registreRequest',
-							value: 'SKJERMING',
-							label: 'Fagsystem: Skjermingsregisteret',
-						})
-					} else {
-						registreSoekValues = registreSoekValues.filter(
-							(item: string) => item.value !== 'SKJERMING',
-						)
-					}
-					setLagreSoekRequest({ ...lagreSoekRequest, registreRequest: registreSoekValues })
 				}}
 			/>
 			<div style={{ marginLeft: '-20px', marginTop: '3px' }}>

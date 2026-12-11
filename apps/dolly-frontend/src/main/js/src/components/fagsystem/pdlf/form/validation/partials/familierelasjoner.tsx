@@ -1,5 +1,10 @@
 import * as Yup from 'yup'
-import { requiredDate, requiredString } from '@/utils/YupValidations'
+import {
+	notFutureDate,
+	requiredDate,
+	requiredNotFutureDate,
+	requiredString,
+} from '@/utils/YupValidations'
 import { testDatoFom, testDatoTom } from '@/components/fagsystem/utils'
 import * as _ from 'lodash-es'
 
@@ -186,8 +191,8 @@ export const sivilstand = Yup.object({
 	type: requiredString,
 	sivilstandsdato: Yup.mixed().when('type', {
 		is: (type) => type === 'SAMBOER',
-		then: () => requiredDate,
-		otherwise: () => testSivilstandsdatoBekreftelsesdato(Yup.mixed().nullable(), 'sivilstandsdato'),
+		then: () => requiredNotFutureDate,
+		otherwise: () => testSivilstandsdatoBekreftelsesdato(notFutureDate, 'sivilstandsdato'),
 	}),
 	relatertVedSivilstand: Yup.string()
 		.test('feltet-mangler', 'Partner er påkrevd', (value, testcontext) => {
@@ -205,8 +210,7 @@ export const sivilstand = Yup.object({
 	bekreftelsesdato: Yup.mixed().when('type', {
 		is: (type) => type === 'SAMBOER',
 		then: () => Yup.mixed().notRequired(),
-		otherwise: () =>
-			testSivilstandsdatoBekreftelsesdato(Yup.mixed().nullable(), 'bekreftelsesdato'),
+		otherwise: () => testSivilstandsdatoBekreftelsesdato(notFutureDate, 'bekreftelsesdato'),
 	}),
 	borIkkeSammen: Yup.boolean().nullable(),
 	nyRelatertPerson: nyPerson,

@@ -43,4 +43,12 @@ public interface TransaksjonMappingRepository extends ReactiveCrudRepository<Tra
             (select b.id from Bestilling b where b.gruppe_id = :gruppeId)
             """)
     Mono<Void> deleteByGruppeId(@Param("gruppeId") Long gruppeId);
+
+    @Modifying
+    @Query("""
+            update Transaksjon_Mapping tm
+            set ident = :nyIdent
+            where tm.ident = :oppdatertIdent
+            """)
+    Mono<Void> swapIdent(@Param("oppdatertIdent") String oppdatertIdent, @Param("nyIdent") String nyIdent);
 }

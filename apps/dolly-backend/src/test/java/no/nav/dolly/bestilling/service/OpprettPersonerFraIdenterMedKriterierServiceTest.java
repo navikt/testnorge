@@ -15,6 +15,7 @@ import no.nav.dolly.opensearch.service.OpenSearchService;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
+import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.IdentService;
 import no.nav.dolly.service.TransactionHelperService;
@@ -92,6 +93,8 @@ class OpprettPersonerFraIdenterMedKriterierServiceTest {
     @Mock
     private TransactionHelperService transactionHelperService;
     @Mock
+    private TransaksjonMappingRepository transaksjonMappingRepository;
+    @Mock
     private ClientRegister clientRegister;
 
     private OpprettPersonerFraIdenterMedKriterierService service;
@@ -118,7 +121,8 @@ class OpprettPersonerFraIdenterMedKriterierServiceTest {
                 pdlDataConsumer,
                 personServiceClient,
                 testgruppeRepository,
-                transactionHelperService));
+                transactionHelperService,
+                transaksjonMappingRepository));
         ReflectionTestUtils.setField(service, "opprettPersonTimeout", 60L);
         bestilling = Bestilling.builder().id(BESTILLING_ID).gruppeId(GRUPPE_ID)
                 .bestKriterier("{}").miljoer("q2").beskrivelse("Test group")

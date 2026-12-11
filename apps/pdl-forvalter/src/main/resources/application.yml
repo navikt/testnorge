@@ -54,3 +54,7 @@ management:
   health:
     elasticsearch:
       enabled: false
+  metrics:
+    distribution:
+      slo:
+        http.server.requests: 5s

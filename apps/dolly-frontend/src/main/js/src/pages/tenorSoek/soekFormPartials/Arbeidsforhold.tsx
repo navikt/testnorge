@@ -19,11 +19,7 @@ export const Arbeidsforhold = ({ handleChange }: any) => {
 				size="xlarge"
 				label="Arbeidsforholdstype"
 				onChange={(val: SyntheticEvent) =>
-					handleChange(
-						val?.value || null,
-						'arbeidsforhold.arbeidsforholdstype',
-						`Arbeidsforholdstype: ${val?.label}`,
-					)
+					handleChange(val?.value || null, 'arbeidsforhold.arbeidsforholdstype')
 				}
 				isLoading={loadingArbeidsforholdstype}
 			/>
@@ -32,11 +28,7 @@ export const Arbeidsforhold = ({ handleChange }: any) => {
 					name="arbeidsforhold.startDatoPeriode.fraOgMed"
 					label="Startdato f.o.m."
 					onChange={(val: SyntheticEvent) =>
-						handleChange(
-							val || null,
-							'arbeidsforhold.startDatoPeriode.fraOgMed',
-							`Arbeidsforhold startdato f.o.m.: ${formatDate(val)}`,
-						)
+						handleChange(val || null, 'arbeidsforhold.startDatoPeriode.fraOgMed')
 					}
 					visHvisAvhuket={false}
 				/>
@@ -44,11 +36,7 @@ export const Arbeidsforhold = ({ handleChange }: any) => {
 					name="arbeidsforhold.startDatoPeriode.tilOgMed"
 					label="Startdato t.o.m."
 					onChange={(val: SyntheticEvent) =>
-						handleChange(
-							val || null,
-							'arbeidsforhold.startDatoPeriode.tilOgMed',
-							`Arbeidsforhold startdato t.o.m.: ${formatDate(val)}`,
-						)
+						handleChange(val || null, 'arbeidsforhold.startDatoPeriode.tilOgMed')
 					}
 					visHvisAvhuket={false}
 				/>
@@ -56,11 +44,7 @@ export const Arbeidsforhold = ({ handleChange }: any) => {
 					name="arbeidsforhold.sluttDatoPeriode.fraOgMed"
 					label="Sluttdato f.o.m."
 					onChange={(val: SyntheticEvent) =>
-						handleChange(
-							val || null,
-							'arbeidsforhold.sluttDatoPeriode.fraOgMed',
-							`Arbeidsforhold sluttdato f.o.m.: ${formatDate(val)}`,
-						)
+						handleChange(val || null, 'arbeidsforhold.sluttDatoPeriode.fraOgMed')
 					}
 					visHvisAvhuket={false}
 				/>
@@ -68,11 +52,7 @@ export const Arbeidsforhold = ({ handleChange }: any) => {
 					name="arbeidsforhold.sluttDatoPeriode.tilOgMed"
 					label="Sluttdato t.o.m."
 					onChange={(val: SyntheticEvent) =>
-						handleChange(
-							val || null,
-							'arbeidsforhold.sluttDatoPeriode.tilOgMed',
-							`Arbeidsforhold sluttdato t.o.m.: ${formatDate(val)}`,
-						)
+						handleChange(val || null, 'arbeidsforhold.sluttDatoPeriode.tilOgMed')
 					}
 					visHvisAvhuket={false}
 				/>
@@ -81,55 +61,35 @@ export const Arbeidsforhold = ({ handleChange }: any) => {
 				name="arbeidsforhold.harPermisjoner"
 				label="Har permisjoner"
 				onChange={(val: any) =>
-					handleChange(
-						val?.target?.checked || undefined,
-						'arbeidsforhold.harPermisjoner',
-						'Arbeidsforhold har permisjoner',
-					)
+					handleChange(val?.target?.checked || undefined, 'arbeidsforhold.harPermisjoner')
 				}
 			/>
 			<FormCheckbox
 				name="arbeidsforhold.harPermitteringer"
 				label="Har permitteringer"
 				onChange={(val: any) =>
-					handleChange(
-						val?.target?.checked || undefined,
-						'arbeidsforhold.harPermitteringer',
-						'Arbeidsforhold har permitteringer',
-					)
+					handleChange(val?.target?.checked || undefined, 'arbeidsforhold.harPermitteringer')
 				}
 			/>
 			<FormCheckbox
 				name="arbeidsforhold.harTimerMedTimeloenn"
 				label="Har timer med timelønn"
 				onChange={(val: any) =>
-					handleChange(
-						val?.target?.checked || undefined,
-						'arbeidsforhold.harTimerMedTimeloenn',
-						'Arbeidsforhold har timer med timelønn',
-					)
+					handleChange(val?.target?.checked || undefined, 'arbeidsforhold.harTimerMedTimeloenn')
 				}
 			/>
 			<FormCheckbox
 				name="arbeidsforhold.harUtenlandsopphold"
 				label="Har utenlandsopphold"
 				onChange={(val: any) =>
-					handleChange(
-						val?.target?.checked || undefined,
-						'arbeidsforhold.harUtenlandsopphold',
-						'Arbeidsforhold har utenlandsopphold',
-					)
+					handleChange(val?.target?.checked || undefined, 'arbeidsforhold.harUtenlandsopphold')
 				}
 			/>
 			<FormCheckbox
 				name="arbeidsforhold.harHistorikk"
 				label="Har historikk"
 				onChange={(val: any) =>
-					handleChange(
-						val?.target?.checked || undefined,
-						'arbeidsforhold.harHistorikk',
-						'Arbeidsforhold har historikk',
-					)
+					handleChange(val?.target?.checked || undefined, 'arbeidsforhold.harHistorikk')
 				}
 			/>
 		</SoekKategori>

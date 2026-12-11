@@ -16,13 +16,7 @@ export const Skattemelding = ({ handleChange }: any) => {
 				name="skattemelding.inntektsaar"
 				options={inntektsaarOptions}
 				label="Inntektsår"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'skattemelding.inntektsaar',
-						`Inntektsår skattemelding: ${val?.label}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'skattemelding.inntektsaar')}
 			/>
 			<FormSelect
 				name="skattemelding.skattemeldingstype"
@@ -30,11 +24,7 @@ export const Skattemelding = ({ handleChange }: any) => {
 				label="Type skattemelding"
 				size="large"
 				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'skattemelding.skattemeldingstype',
-						`Type skattemelding: ${val?.label}`,
-					)
+					handleChange(val?.value || null, 'skattemelding.skattemeldingstype')
 				}
 				isLoading={loadingSkattemeldingstype}
 			/>

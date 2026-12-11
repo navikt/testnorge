@@ -25,6 +25,7 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 public class LedigOrgnummerService {
 
     private static final int MAKS_FORSOEK = 5;
+    private static final String VALGFRITT_OPPSLAGSMILJOE = "q4";
 
     private final OrganisasjonOrgnummerServiceConsumer organisasjonOrgnummerServiceConsumer;
     private final MiljoerServiceConsumer miljoerServiceConsumer;
@@ -68,10 +69,15 @@ public class LedigOrgnummerService {
                 .filter(iMiljoe -> {
                     var organisasjon = iMiljoe.getValue();
                     if (nonNull(organisasjon) && isNotBlank(organisasjon.getError())) {
-                        log.warn("Klarte ikke å sjekke orgnummer {} i miljø {}: {}",
-                                orgnummer, iMiljoe.getKey(), organisasjon.getError());
-                        throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
-                                "Kan ikke bekrefte at orgnummer %s er ledig i miljø %s".formatted(orgnummer, iMiljoe.getKey()));
+                        var miljoe = iMiljoe.getKey();
+                        if (VALGFRITT_OPPSLAGSMILJOE.equals(miljoe)) {
+                            log.warn("Klarte ikke å sjekke om organisasjonsnummeret er ledig i {}. Bestillingen kan fortsette uten bekreftelse fra dette miljøet.",
+                                    VALGFRITT_OPPSLAGSMILJOE);
+                        } else {
+                            log.warn("Klarte ikke å sjekke om organisasjonsnummeret er ledig i miljø {}.", miljoe);
+                            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                                    "Kan ikke bekrefte at orgnummer %s er ledig i miljø %s".formatted(orgnummer, miljoe));
+                        }
                     }
                     return nonNull(organisasjon) && isNotBlank(organisasjon.getOrgnummer());
                 })

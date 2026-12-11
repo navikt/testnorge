@@ -1,12 +1,11 @@
 import useSWR from 'swr'
 import { fetcher } from '@/api'
 import { Mal, OversiktResponse } from '@/utils/hooks/useMaler'
+import { SoekMalType, templateSearchMalerUrl } from '@/components/ui/soekMaler/soekMalTyper'
 
-const templateSearchServiceUrl = '/testnav-template-search-service/api/v1/tenor/maler/personer'
-
-export const useSoekMalerOversikt = () => {
+export const useSoekMalerOversikt = (soekType: SoekMalType) => {
 	const { data, isLoading, error, mutate } = useSWR<OversiktResponse, Error>(
-		`${templateSearchServiceUrl}/oversikt`,
+		`${templateSearchMalerUrl(soekType)}/oversikt`,
 		fetcher,
 	)
 	return {
@@ -17,9 +16,9 @@ export const useSoekMalerOversikt = () => {
 	}
 }
 
-export const useSoekMalerBruker = (brukerId?: string) => {
+export const useSoekMalerBruker = (soekType: SoekMalType, brukerId?: string) => {
 	const { data, isLoading, error, mutate } = useSWR<Mal[], Error>(
-		brukerId ? `${templateSearchServiceUrl}/brukerId/${brukerId}` : null,
+		brukerId ? `${templateSearchMalerUrl(soekType)}/brukerId/${brukerId}` : null,
 		fetcher,
 	)
 

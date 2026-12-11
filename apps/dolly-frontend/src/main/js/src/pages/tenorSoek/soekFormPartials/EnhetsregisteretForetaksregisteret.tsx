@@ -16,11 +16,7 @@ export const EnhetsregisteretForetaksregisteret = ({ handleChangeList }: any) =>
 					size="grow"
 					label="Roller"
 					onChange={(val: SyntheticEvent) =>
-						handleChangeList(
-							val?.map((item: any) => item.value) || null,
-							'roller',
-							'Rolle i Enhetsregisteret/Foretaksregisteret',
-						)
+						handleChangeList(val?.map((item: any) => item.value) || null, 'roller')
 					}
 					isLoading={loadingRoller}
 				/>
