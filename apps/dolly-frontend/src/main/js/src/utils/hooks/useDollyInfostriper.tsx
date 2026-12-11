@@ -24,7 +24,7 @@ export interface UpdateInfostripeInput extends CreateInfostripeInput {
 	id: number
 }
 
-const INFOSTRIPE_URL = '/dolly-backend/api/v1/infostripe'
+const INFOSTRIPE_URL = '/testnav-varslinger-service/api/v1/infostripe'
 const FUTURE_KEY = `${INFOSTRIPE_URL}?inkluderFremtidige=true`
 
 export const useDollyInfostriper = (inkluderFremtidige = false) => {
@@ -41,9 +41,8 @@ export const useDollyInfostriper = (inkluderFremtidige = false) => {
 	)
 
 	const revalidateAll = useCallback(async () => {
-		await mutate()
-		await globalMutate(FUTURE_KEY)
-	}, [mutate])
+		await Promise.all([globalMutate(INFOSTRIPE_URL), globalMutate(FUTURE_KEY)])
+	}, [])
 
 	const createInfostripe = useCallback(
 		async (input: CreateInfostripeInput) => {

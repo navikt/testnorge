@@ -28,6 +28,9 @@ spec:
       allowAllUsers: true
       enabled: true
       tenant: nav.no
+      claims:
+        groups:
+          - id: '728ae02e-04e8-48b9-ab65-ee6233b5003f'
   gcp:
     sqlInstances:
       - type: POSTGRES_15
