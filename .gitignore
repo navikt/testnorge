@@ -20,6 +20,8 @@ navikt/*/lib/
 docs/.antora-cache/
 docs/build/
 docs/public/
+docs/modules/ROOT/partials/eksterne-koblinger-tabell.adoc
+docs/modules/ROOT/attachments/eksterne-koblinger.xlsx
 
 *.DS_Store
 

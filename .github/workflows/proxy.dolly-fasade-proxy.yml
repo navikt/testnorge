@@ -1,0 +1,27 @@
+name: dolly-fasade-proxy
+
+on:
+  push:
+    paths:
+      - .github/workflows/proxy.dolly-fasade-proxy.yml
+      - libs/reactive-core/**
+      - libs/reactive-proxy/**
+      - libs/reactive-security/**
+      - libs/security-core/**
+      - libs/testing/**
+      - plugins/**
+      - Dockerfile
+      - Dockerfile.dockerignore
+      - proxies/dolly-fasade-proxy/**
+
+jobs:
+  workflow:
+    uses: ./.github/workflows/common.workflow.backend.yml
+    with:
+      working-directory: "proxies/dolly-fasade-proxy"
+      deploy-tag: "#deploy-dolly-fasade-proxy"
+    permissions:
+      contents: read
+      id-token: write
+    secrets: inherit
+

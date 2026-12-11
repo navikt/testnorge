@@ -1,13 +1,13 @@
 package no.nav.dolly.mapper;
 
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.dolly.domain.resultset.RsStatusRapport;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsStatusRapport;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static no.nav.dolly.domain.resultset.SystemTyper.INST2;
-import static no.nav.dolly.domain.resultset.SystemTyper.INST_KDI;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.INST2;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.INST_KDI;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsInAnyOrder;

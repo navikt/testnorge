@@ -4,9 +4,11 @@ import ma.glasnost.orika.CustomMapper;
 import ma.glasnost.orika.MapperFactory;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.arbeidssoekerregisteret.dto.ArbeidssoekerregisteretRequest;
-import no.nav.dolly.domain.resultset.arbeidssoekerregistrering.RsArbeidssoekerregisteret;
 import no.nav.dolly.mapper.MappingStrategy;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arbeidssoekerregistrering.RsArbeidssoekerregisteret;
 import org.springframework.stereotype.Component;
+
+import static java.util.Objects.nonNull;
 
 @Component
 public class ArbeidssoekerregisteretMappingStrategy implements MappingStrategy {
@@ -20,6 +22,13 @@ public class ArbeidssoekerregisteretMappingStrategy implements MappingStrategy {
 
                         var ident = (String) context.getProperty("ident");
                         request.setIdentitetsnummer(ident);
+                        if (nonNull(request.getJobbsituasjonsdetaljer())) {
+                            request.getJobbsituasjonsdetaljer().setGjelderFraDato(null);
+                            request.getJobbsituasjonsdetaljer().setGjelderTilDato(null);
+                            request.getJobbsituasjonsdetaljer().setSisteArbeidsdag(null);
+                            request.getJobbsituasjonsdetaljer().setSisteDagMedLoenn(null);
+                            request.getJobbsituasjonsdetaljer().setStillingsprosent(null);
+                        }
                     }
                 })
                 .byDefault()

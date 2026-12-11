@@ -1,7 +1,6 @@
 package no.nav.dolly.provider;
 
 import io.swagger.v3.oas.annotations.Operation;
-import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.bestilling.service.GjenopprettGruppeService;
 import no.nav.dolly.bestilling.service.ImportAvPersonerFraPdlService;
@@ -9,22 +8,22 @@ import no.nav.dolly.bestilling.service.LeggTilPaaGruppeService;
 import no.nav.dolly.bestilling.service.OpprettPersonerByKriterierService;
 import no.nav.dolly.bestilling.service.OpprettPersonerFraIdenterMedKriterierService;
 import no.nav.dolly.domain.jpa.Testgruppe;
-import no.nav.dolly.domain.jpa.Testident;
-import no.nav.dolly.domain.projection.GruppeFragment;
-import no.nav.dolly.domain.resultset.RsDollyBestillingFraIdenterRequest;
-import no.nav.dolly.domain.resultset.RsDollyBestillingLeggTilPaaGruppe;
-import no.nav.dolly.domain.resultset.RsDollyBestillingRequest;
-import no.nav.dolly.domain.resultset.RsDollyImportFraPdlRequest;
-import no.nav.dolly.domain.resultset.entity.bestilling.RsBestillingStatus;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsIdentMaster;
 import no.nav.dolly.domain.resultset.entity.testgruppe.RsLockTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsOpprettEndreTestgruppe;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppeMedBestillingId;
-import no.nav.dolly.domain.resultset.entity.testgruppe.RsTestgruppePage;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.SplittGruppeService;
 import no.nav.dolly.service.TestgruppeService;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingFraIdenterRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingLeggTilPaaGruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyImportFraPdlRequest;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.GruppeFragment;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsOpprettEndreTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppe;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppeMedBestillingId;
+import no.nav.testnav.libs.dto.dollybackend.v1.gruppe.RsTestgruppePage;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
@@ -50,9 +49,8 @@ import java.util.Set;
 import static no.nav.dolly.config.CachingConfig.CACHE_BESTILLING;
 import static no.nav.dolly.config.CachingConfig.CACHE_GRUPPE;
 
-@Slf4j
 @RestController
-@RequestMapping(value = "api/v1/gruppe")
+@RequestMapping(value = "/api/v1/gruppe")
 public class TestgruppeController extends AbstractJwtClaimsExtractor {
 
     private final BestillingService bestillingService;
@@ -88,10 +86,15 @@ public class TestgruppeController extends AbstractJwtClaimsExtractor {
     @Transactional
     @PutMapping(value = "/{gruppeId}")
     @Operation(description = "Oppdater testgruppe")
-    public Mono<Testgruppe> oppdaterTestgruppe(@PathVariable("gruppeId") Long gruppeId,
-                                               @RequestBody RsOpprettEndreTestgruppe testgruppe) {
+    public Mono<RsTestgruppe> oppdaterTestgruppe(@PathVariable("gruppeId") Long gruppeId,
+                                                 @RequestBody RsOpprettEndreTestgruppe testgruppe) {
 
-        return testgruppeService.oppdaterTestgruppe(gruppeId, testgruppe);
+        return testgruppeService.oppdaterTestgruppe(gruppeId, testgruppe)
+                .map(testgruppe1 -> {
+                    var context = MappingContextUtils.getMappingContext();
+                    context.setProperty("bruker", testgruppe1.getSistEndretAv());
+                    return mapperFacade.map(testgruppe1, RsTestgruppe.class, context);
+                });
     }
 
     @CacheEvict(value = CACHE_GRUPPE, allEntries = true)
@@ -100,7 +103,7 @@ public class TestgruppeController extends AbstractJwtClaimsExtractor {
     @Operation(description = "Legg til ident paa gruppe")
     public Mono<String> leggTilIdent(@PathVariable("gruppeId") Long gruppeId,
                                      @PathVariable("ident") String ident,
-                                     @RequestParam Testident.Master master) {
+                                     @RequestParam no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Identmaster master) {
 
         return testgruppeService.leggTilIdent(gruppeId, ident, master);
     }
@@ -130,13 +133,13 @@ public class TestgruppeController extends AbstractJwtClaimsExtractor {
     @Transactional
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(description = "Opprett testgruppe")
-    public Mono<RsTestgruppeMedBestillingId> opprettTestgruppe(@RequestBody RsOpprettEndreTestgruppe createTestgruppeRequest) {
+    public Mono<RsTestgruppe> opprettTestgruppe(@RequestBody RsOpprettEndreTestgruppe createTestgruppeRequest) {
 
         return testgruppeService.opprettTestgruppe(createTestgruppeRequest)
                 .map(testgruppe -> {
                     var context = MappingContextUtils.getMappingContext();
                     context.setProperty("bruker", testgruppe.getOpprettetAv());
-                    return mapperFacade.map(testgruppe, RsTestgruppeMedBestillingId.class, context);
+                    return mapperFacade.map(testgruppe, RsTestgruppe.class, context);
                 });
     }
 

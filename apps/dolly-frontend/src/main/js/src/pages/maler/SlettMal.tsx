@@ -4,7 +4,8 @@ import { TrashIcon } from '@navikt/aksel-icons'
 import React from 'react'
 import { DollyApi } from '@/service/Api'
 import { MalType } from '@/pages/maler/Maloversikt'
-import { tenorSlettPersonMal } from '@/service/services/templatesearch/TemplateSearch'
+import { slettSoekMal } from '@/service/services/templatesearch/TemplateSearch'
+import { getSoekMalConfig } from '@/pages/maler/soekMalConfig'
 
 interface SlettMalProps {
 	id: number
@@ -14,13 +15,15 @@ interface SlettMalProps {
 
 export const SlettMal = ({ id, type, mutate }: SlettMalProps) => {
 	const slettMal = () => {
+		const soekMalKonfig = getSoekMalConfig(type)
+		if (soekMalKonfig) {
+			return slettSoekMal(soekMalKonfig.soekType, id).then(() => mutate())
+		}
 		switch (type) {
 			case MalType.ORGANISASJON:
 				return DollyApi.slettMalOrganisasjon(id).then(() => mutate())
 			case MalType.PERSON:
 				return DollyApi.slettMal(id).then(() => mutate())
-			case MalType.TENORSOEK:
-				return tenorSlettPersonMal(id).then(() => mutate())
 			default:
 				return null
 		}

@@ -8,7 +8,7 @@ import ma.glasnost.orika.MappingContext;
 import ma.glasnost.orika.MappingException;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.projection.BestillingBrukerFragment;
-import no.nav.dolly.domain.resultset.RsDollyBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestilling;
 import no.nav.dolly.mapper.MappingStrategy;
 import no.nav.dolly.opensearch.BestillingDokument;
 import org.springframework.stereotype.Component;

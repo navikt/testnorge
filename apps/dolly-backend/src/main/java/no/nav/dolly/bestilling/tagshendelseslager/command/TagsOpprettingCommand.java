@@ -3,7 +3,7 @@ package no.nav.dolly.bestilling.tagshendelseslager.command;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.bestilling.tagshendelseslager.dto.TagsOpprettingResponse;
-import no.nav.dolly.domain.resultset.Tags;
+import no.nav.testnav.libs.dto.dollybackend.v1.systemtype.Tags;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
 import no.nav.testnav.libs.reactivecore.web.WebClientHeader;
 import org.springframework.http.HttpStatus;

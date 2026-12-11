@@ -38,6 +38,7 @@ import {
 	personFragmentSearchMock,
 	skjermingMock,
 	soekMalerBrukerMock,
+	dollySoekMalerBrukerMock,
 	soekMalerOversiktMock,
 	tagsMock,
 	tenorSearchOversiktMock,
@@ -120,10 +121,13 @@ const tenorTestdataOversikt = new RegExp(
 	/testnav-tenor-search-service\/api\/v1\/tenor\/testdata\/oversikt\?antall=10&side=0/,
 )
 const soekMalerOversikt = new RegExp(
-	/testnav-template-search-service\/api\/v1\/tenor\/maler\/personer\/oversikt/,
+	/testnav-template-search-service\/api\/v1\/(tenor|dolly)\/maler\/personer\/oversikt/,
 )
-const soekMalerBruker = new RegExp(
+const tenorSoekMalerBruker = new RegExp(
 	/testnav-template-search-service\/api\/v1\/tenor\/maler\/personer\/brukerId/,
+)
+const dollySoekMalerBruker = new RegExp(
+	/testnav-template-search-service\/api\/v1\/dolly\/maler\/personer\/brukerId/,
 )
 
 const mockRoutes: RouteInfo[] = [
@@ -191,7 +195,8 @@ const mockRoutes: RouteInfo[] = [
 	{ url: tenorTestdataAlleFelter, response: tenorSearchTestdataMock },
 	{ url: tenorTestdataOversikt, response: tenorSearchOversiktMock },
 	{ url: soekMalerOversikt, response: soekMalerOversiktMock },
-	{ url: soekMalerBruker, response: soekMalerBrukerMock },
+	{ url: tenorSoekMalerBruker, response: soekMalerBrukerMock },
+	{ url: dollySoekMalerBruker, response: dollySoekMalerBrukerMock },
 	{ url: '**/dolly-logg', response: [] },
 	{
 		url: '**/session/csrf',

@@ -2,7 +2,7 @@ package no.nav.dolly.provider;
 
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.domain.jpa.Bestilling;
-import no.nav.dolly.domain.resultset.entity.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
 import no.nav.dolly.service.BestillingEventPublisher;
 import no.nav.dolly.service.BestillingService;
 import org.junit.jupiter.api.Test;

@@ -14,5 +14,4 @@ public class TexasProxyApplication {
                 .initializers(new NaisEnvironmentApplicationContextInitializer())
                 .run(args);
     }
-
 }

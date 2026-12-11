@@ -5,7 +5,7 @@ import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.pensjonforvalter.domain.AlderspensjonSoknadRequest;
 import no.nav.dolly.domain.PdlPerson;
 import no.nav.dolly.domain.PdlPersonBolk;
-import no.nav.dolly.domain.resultset.pensjon.PensjonData;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.pensjon.PensjonData;
 import no.nav.dolly.mapper.strategy.LocalDateCustomMapping;
 import no.nav.dolly.mapper.utils.MapperTestUtils;
 import no.nav.testnav.libs.dto.pdlforvalter.v1.FullPersonDTO;

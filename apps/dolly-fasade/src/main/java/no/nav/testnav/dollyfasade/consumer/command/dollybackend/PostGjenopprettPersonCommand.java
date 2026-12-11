@@ -1,0 +1,39 @@
+package no.nav.testnav.dollyfasade.consumer.command.dollybackend;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import no.nav.testnav.libs.dto.dollybackend.v1.bestilling.RsBestillingStatus;
+import no.nav.testnav.libs.reactivecore.web.WebClientError;
+import no.nav.testnav.libs.reactivecore.web.WebClientHeader;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.Callable;
+
+@Slf4j
+@RequiredArgsConstructor
+public class PostGjenopprettPersonCommand implements Callable<Mono<RsBestillingStatus>> {
+
+    private static final String DOLLY_BACKEND_GJENOPPRETT_URL = "/api/v1/ident/gjenopprett/{ident}";
+
+    private final WebClient webClient;
+    private final String ident;
+    private final List<String> miljoer;
+    private final String token;
+
+    @Override
+    public Mono<RsBestillingStatus> call() {
+        return webClient
+                .post()
+                .uri(uriBuilder -> uriBuilder
+                        .path(DOLLY_BACKEND_GJENOPPRETT_URL)
+                        .queryParamIfPresent("miljoer", Optional.ofNullable(miljoer))
+                        .build(ident))
+                .headers(WebClientHeader.bearer(token))
+                .retrieve()
+                .bodyToMono(RsBestillingStatus.class)
+                .doOnError(WebClientError.logTo(log));
+    }
+}

@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: testnav-dolly-fasade-proxy
+    description: Proxy for dolly-fasade; muliggjør token med trygdeetaten.no tenant for kall til dolly-fasade
+  config:
+    import: "dolly-application.yml"
+  security:
+    oauth2:
+      resourceserver:
+        aad:
+          issuer-uri: ${AZURE_OPENID_CONFIG_ISSUER}
+        tokenx:
+          issuer-uri: ${TOKEN_X_ISSUER}
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            response-timeout: 30s
+
+consumers:
+  dolly-fasade:
+    name: dolly-fasade
+    namespace: dolly
+    url: http://dolly-fasade.dolly.svc.cluster.local
+    cluster: dev-gcp

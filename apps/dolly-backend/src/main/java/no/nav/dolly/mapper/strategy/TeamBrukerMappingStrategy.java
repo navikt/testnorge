@@ -6,8 +6,8 @@ import ma.glasnost.orika.MapperFactory;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.domain.jpa.Team;
 import no.nav.dolly.domain.jpa.TeamBruker;
-import no.nav.dolly.domain.resultset.entity.bruker.RsBrukerUtenFavoritter;
-import no.nav.dolly.domain.resultset.entity.team.RsTeamWithBrukere;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsBrukerUtenFavoritter;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.RsTeamWithBrukere;
 import no.nav.dolly.mapper.MappingStrategy;
 import org.springframework.stereotype.Component;
 

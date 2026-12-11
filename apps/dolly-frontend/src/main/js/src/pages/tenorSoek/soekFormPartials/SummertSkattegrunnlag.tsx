@@ -20,11 +20,7 @@ export const SummertSkattegrunnlag = ({ handleChange }: any) => {
 				options={inntektsaarOptions}
 				label="Inntektsår"
 				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'summertSkattegrunnlag.inntektsaar',
-						`Summert skattegrunnlag inntektsår: ${val?.label}`,
-					)
+					handleChange(val?.value || null, 'summertSkattegrunnlag.inntektsaar')
 				}
 			/>
 			<FormSelect
@@ -32,11 +28,7 @@ export const SummertSkattegrunnlag = ({ handleChange }: any) => {
 				options={createOptions(stadieOptions?.data)}
 				label="Stadie"
 				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'summertSkattegrunnlag.stadietype',
-						`Summert skattegrunnlag stadie: ${val?.label}`,
-					)
+					handleChange(val?.value || null, 'summertSkattegrunnlag.stadietype')
 				}
 				isLoading={loadingStadie}
 			/>
@@ -46,11 +38,7 @@ export const SummertSkattegrunnlag = ({ handleChange }: any) => {
 				label="Type oppgjør"
 				size="large"
 				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'summertSkattegrunnlag.oppgjoerstype',
-						`Summert skattegrunnlag type oppgjør: ${val?.label}`,
-					)
+					handleChange(val?.value || null, 'summertSkattegrunnlag.oppgjoerstype')
 				}
 				isLoading={loadingTypeOppgjoer}
 			/>
@@ -60,11 +48,7 @@ export const SummertSkattegrunnlag = ({ handleChange }: any) => {
 				label="Teknisk navn"
 				size="xxlarge"
 				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'summertSkattegrunnlag.tekniskNavn',
-						`Summert skattegrunnlag teknisk navn: ${val?.label}`,
-					)
+					handleChange(val?.value || null, 'summertSkattegrunnlag.tekniskNavn')
 				}
 				isLoading={loadingTekniskNavn}
 			/>
@@ -77,7 +61,6 @@ export const SummertSkattegrunnlag = ({ handleChange }: any) => {
 						handleChange(
 							val?.target?.value || null,
 							'summertSkattegrunnlag.alminneligInntektFoerSaerfradragBeloep.fraOgMed',
-							`Summert skattegrunnlag inntekt før fradrag f.o.m.: ${val?.target?.value}`,
 						)
 					}
 					visHvisAvhuket={false}
@@ -90,7 +73,6 @@ export const SummertSkattegrunnlag = ({ handleChange }: any) => {
 						handleChange(
 							val?.target?.value || null,
 							'summertSkattegrunnlag.alminneligInntektFoerSaerfradragBeloep.tilOgMed',
-							`Summert skattegrunnlag inntekt før fradrag t.o.m.: ${val?.target?.value}`,
 						)
 					}
 					visHvisAvhuket={false}

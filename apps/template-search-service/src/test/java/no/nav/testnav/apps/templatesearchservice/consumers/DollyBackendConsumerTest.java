@@ -2,7 +2,6 @@ package no.nav.testnav.apps.templatesearchservice.consumers;
 
 import no.nav.testnav.apps.templatesearchservice.config.Consumers;
 import no.nav.testnav.apps.templatesearchservice.consumers.dto.DollyTeamDTO;
-import no.nav.testnav.apps.templatesearchservice.exception.DollyBackendUnavailableException;
 import no.nav.testnav.libs.reactivesecurity.exchange.TokenExchange;
 import no.nav.testnav.libs.securitycore.domain.AccessToken;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;
@@ -19,6 +18,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.reactive.function.client.ClientRequest;
 import org.springframework.web.reactive.function.client.ClientResponse;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
@@ -29,6 +29,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
 
 @ExtendWith(MockitoExtension.class)
 class DollyBackendConsumerTest {
@@ -98,7 +99,7 @@ class DollyBackendConsumerTest {
         var consumer = consumer(properties, new AtomicReference<>(), HttpStatus.OK, "");
 
         StepVerifier.create(consumer.getRepresentererTeamBrukerId())
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
     }
 
@@ -109,7 +110,7 @@ class DollyBackendConsumerTest {
         var consumer = consumer(properties, new AtomicReference<>(), HttpStatus.SERVICE_UNAVAILABLE, "");
 
         StepVerifier.create(consumer.getRepresentererTeamBrukerId())
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
     }
 
@@ -121,7 +122,7 @@ class DollyBackendConsumerTest {
         var consumer = consumer(properties, request, HttpStatus.OK, "{}");
 
         StepVerifier.create(consumer.getRepresentererTeamBrukerId())
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
 
         assertThat(request.get()).isNull();
@@ -135,7 +136,7 @@ class DollyBackendConsumerTest {
         var consumer = consumer(properties, request, HttpStatus.OK, "{}");
 
         StepVerifier.create(consumer.getRepresentererTeamBrukerId())
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
 
         assertThat(request.get()).isNull();
@@ -195,7 +196,7 @@ class DollyBackendConsumerTest {
         var consumer = consumer(properties, new AtomicReference<>(), HttpStatus.valueOf(status), "");
 
         StepVerifier.create(consumer.getTeams())
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
     }
 
@@ -206,7 +207,7 @@ class DollyBackendConsumerTest {
         var consumer = consumer(properties, new AtomicReference<>(), HttpStatus.OK, "not-json");
 
         StepVerifier.create(consumer.getTeams())
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
     }
 
@@ -220,7 +221,7 @@ class DollyBackendConsumerTest {
 
         StepVerifier.withVirtualTime(consumer::getTeams)
                 .thenAwait(Duration.ofSeconds(11))
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
     }
 
@@ -232,7 +233,7 @@ class DollyBackendConsumerTest {
         var consumer = consumer(properties, request, HttpStatus.OK, "[]");
 
         StepVerifier.create(consumer.getTeams())
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
 
         assertThat(request.get()).isNull();
@@ -246,7 +247,7 @@ class DollyBackendConsumerTest {
         var consumer = consumer(properties, request, HttpStatus.OK, "[]");
 
         StepVerifier.create(consumer.getTeams())
-                .expectError(DollyBackendUnavailableException.class)
+                .expectErrorSatisfies(error -> assertThat(error).hasFieldOrPropertyWithValue("statusCode", SERVICE_UNAVAILABLE))
                 .verify();
 
         assertThat(request.get()).isNull();

@@ -6,6 +6,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -44,7 +45,7 @@ public class Bruker implements Serializable {
     private String epost;
 
     @Column("brukertype")
-    private Brukertype brukertype;
+    private BrukerType brukertype;
 
     @Column("representerer_team")
     private Long representererTeam;
@@ -97,6 +98,4 @@ public class Bruker implements Serializable {
                 ", representererTeam='" + representererTeam + '\'' +
                 '}';
     }
-
-    public enum Brukertype {AZURE, BANKID, TEAM}
 }

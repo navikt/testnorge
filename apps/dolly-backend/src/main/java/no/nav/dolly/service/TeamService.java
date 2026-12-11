@@ -3,7 +3,6 @@ package no.nav.dolly.service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.domain.jpa.Bruker;
-import no.nav.dolly.domain.jpa.Bruker.Brukertype;
 import no.nav.dolly.domain.jpa.Team;
 import no.nav.dolly.domain.jpa.TeamBruker;
 import no.nav.dolly.domain.resultset.entity.team.RsTeam;
@@ -12,6 +11,7 @@ import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BrukerRepository;
 import no.nav.dolly.repository.TeamBrukerRepository;
 import no.nav.dolly.repository.TeamRepository;
+import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import org.apache.commons.lang3.BooleanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,7 +54,7 @@ public class TeamService {
         return assertTeamMember(team)
                 .then(brukerRepository.save(Bruker.builder()
                                 .brukernavn(team.getNavn())
-                                .brukertype(Brukertype.TEAM)
+                                .brukertype(BrukerType.TEAM)
                                 .build())
                         .flatMap(brukerTeam -> {
                             brukerTeam.setBrukerId("team-bruker-id-%d".formatted(brukerTeam.getId()));

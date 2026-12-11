@@ -18,6 +18,7 @@ spec:
     inbound:
       rules:
         - application: dolly-auth-local
+        - application: dolly-fasade
         - application: dolly-frontend
         - application: mcp-dolly
           namespace: copilot

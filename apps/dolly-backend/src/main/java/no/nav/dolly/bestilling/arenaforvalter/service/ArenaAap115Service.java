@@ -8,7 +8,7 @@ import no.nav.dolly.bestilling.arenaforvalter.ArenaUtils;
 import no.nav.dolly.bestilling.arenaforvalter.dto.Aap115Request;
 import no.nav.dolly.bestilling.arenaforvalter.dto.Aap115Response;
 import no.nav.dolly.bestilling.arenaforvalter.dto.ArenaVedtakOperasjoner;
-import no.nav.dolly.domain.resultset.arenaforvalter.Arenadata;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.Arenadata;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;

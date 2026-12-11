@@ -18,26 +18,14 @@ export const BeregnetSkatt = ({ handleChange }: any) => {
 				name="beregnetSkatt.inntektsaar"
 				options={inntektsaarOptions}
 				label="Inntektsår"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'beregnetSkatt.inntektsaar',
-						`Beregnet skatt inntektsår: ${val?.label}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'beregnetSkatt.inntektsaar')}
 			/>
 			<FormSelect
 				name="beregnetSkatt.oppgjoerstype"
 				options={createOptions(typeOppgjoerOptions?.data)}
 				label="Type oppgjør"
 				size="large"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value || null,
-						'beregnetSkatt.oppgjoerstype',
-						`Beregnet skatt type oppgjør: ${val?.label}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value || null, 'beregnetSkatt.oppgjoerstype')}
 				isLoading={loadingTypeOppgjoer}
 			/>
 			<FormSelect
@@ -45,13 +33,7 @@ export const BeregnetSkatt = ({ handleChange }: any) => {
 				options={Options('boolean')}
 				size="small"
 				label="Har pensjonsgivende inntekt"
-				onChange={(val: any) =>
-					handleChange(
-						val?.value,
-						'beregnetSkatt.pensjonsgivendeInntekt',
-						`Har pensjonsgivende inntekt: ${oversettBoolean(val?.value)}`,
-					)
-				}
+				onChange={(val: any) => handleChange(val?.value, 'beregnetSkatt.pensjonsgivendeInntekt')}
 			/>
 		</SoekKategori>
 	)

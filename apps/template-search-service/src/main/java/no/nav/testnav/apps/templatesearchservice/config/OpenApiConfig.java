@@ -1,5 +1,6 @@
 package no.nav.testnav.apps.templatesearchservice.config;
 
+import io.swagger.v3.core.converter.ModelConverters;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
@@ -7,11 +8,15 @@ import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.info.License;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
+import org.springdoc.core.customizers.OpenApiCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.Arrays;
+import java.util.stream.Stream;
 
+import no.nav.testnav.apps.templatesearchservice.domain.DollySoekRequest;
+import no.nav.testnav.apps.templatesearchservice.domain.TenorRequest;
 import no.nav.testnav.libs.reactivecore.config.ApplicationProperties;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebFilter;
@@ -49,6 +54,13 @@ public class OpenApiConfig implements WebFilter {
                                 .url("https://opensource.org/licenses/MIT")
                         )
                 );
+    }
+
+    @Bean
+    public OpenApiCustomizer soekKriterierSchemaCustomizer() {
+        return openApi -> Stream.of(TenorRequest.class, DollySoekRequest.class)
+                .map(ModelConverters.getInstance()::readAll)
+                .forEach(schemas -> schemas.forEach(openApi.getComponents()::addSchemas));
     }
 
     @Override

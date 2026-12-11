@@ -1,11 +1,11 @@
 package no.nav.dolly.provider;
 
-import no.nav.dolly.domain.resultset.aareg.RsAareg;
-import no.nav.dolly.domain.resultset.aareg.RsAnsettelsesPeriode;
-import no.nav.dolly.domain.resultset.aareg.RsArbeidsavtale;
-import no.nav.dolly.domain.resultset.aareg.RsOrganisasjon;
-import no.nav.dolly.domain.resultset.kontoregister.BankkontoData;
-import no.nav.dolly.domain.resultset.pdldata.PdlPersondata;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAareg;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAnsettelsesPeriode;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsArbeidsavtale;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsOrganisasjon;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.kontoregister.BankkontoData;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.pdldata.PdlPersondata;
 import no.nav.dolly.opensearch.BestillingDokument;
 import no.nav.dolly.opensearch.service.OpenSearchService;
 import no.nav.testnav.libs.dto.kontoregister.v1.BankkontonrUtlandDTO;

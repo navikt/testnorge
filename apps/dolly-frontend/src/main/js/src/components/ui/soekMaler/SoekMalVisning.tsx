@@ -1,35 +1,25 @@
+import { Fragment } from 'react'
 import { TitleValue } from '@/components/ui/titleValue/TitleValue'
 import * as _ from 'lodash-es'
-import {
-	arbeidInntektPaths,
-	folkeregisteretPaths,
-	pensjonPaths,
-	skattPaths,
-	virksomhetPaths,
-} from '@/pages/tenorSoek/soekFormTabs/soekFormPaths'
 import { arrayToString, codeToNorskLabel, formatDate, oversettBoolean } from '@/utils/DataFormatter'
 
 const UGRUPPERT = 'annet'
 
-const pathGroups: Record<string, string[]> = {
-	...folkeregisteretPaths,
-	...skattPaths,
-	...arbeidInntektPaths,
-	...pensjonPaths,
-	...virksomhetPaths,
-}
+export type SoekMalPathGroups = Record<string, string[]>
 
-const pathToHeading: Record<string, string> = Object.entries(pathGroups).reduce(
-	(acc, [heading, paths]) => {
-		paths.forEach((path) => {
-			acc[path] = heading
-		})
-		return acc
-	},
-	{} as Record<string, string>,
-)
+const getPathToHeading = (pathGroups: SoekMalPathGroups): Record<string, string> =>
+	Object.entries(pathGroups).reduce(
+		(acc, [heading, paths]) => {
+			paths.forEach((path) => {
+				acc[path] = heading
+			})
+			return acc
+		},
+		{} as Record<string, string>,
+	)
 
-const headingOrder = [...Object.keys(pathGroups), UGRUPPERT]
+const labelUtenOverskrift = (path: string, heading: string) =>
+	path.startsWith(`${heading}.`) ? path.slice(heading.length + 1) : path
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
 	typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -68,35 +58,44 @@ const flattenKriterier = (
 	})
 }
 
-const groupKriterier = (soekKriterier: Record<string, unknown>) => {
+const groupKriterier = (
+	soekKriterier: Record<string, unknown>,
+	pathGroups: SoekMalPathGroups,
+	getLabel: (path: string, heading: string) => string,
+) => {
+	const pathToHeading = getPathToHeading(pathGroups)
 	const grupper = _.groupBy(
 		flattenKriterier(soekKriterier),
 		(entry) => pathToHeading[entry.title] ?? UGRUPPERT,
 	)
-	return headingOrder
+	return _.uniq([...Object.keys(pathGroups), UGRUPPERT])
 		.filter((heading) => grupper[heading]?.length)
 		.map((heading) => ({
 			heading,
 			entries: grupper[heading].map((entry) => ({
 				...entry,
-				label: entry.title.startsWith(`${heading}.`)
-					? entry.title.slice(heading.length + 1)
-					: entry.title,
+				label: getLabel(entry.title, heading),
 			})),
 		}))
 }
 
 interface SoekMalVisningProps {
 	soekKriterier: Record<string, unknown>
+	pathGroups: SoekMalPathGroups
+	getLabel?: (path: string, heading: string) => string
 }
 
-export const SoekMalVisning = ({ soekKriterier }: SoekMalVisningProps) => {
+export const SoekMalVisning = ({
+	soekKriterier,
+	pathGroups,
+	getLabel = labelUtenOverskrift,
+}: SoekMalVisningProps) => {
 	return (
 		<div className="bestilling-visning">
-			{groupKriterier(soekKriterier).map(({ heading, entries }) => (
-				<>
+			{groupKriterier(soekKriterier, pathGroups, getLabel).map(({ heading, entries }) => (
+				<Fragment key={heading}>
 					<h4 style={{ marginTop: 0 }}>{codeToNorskLabel(heading)}</h4>
-					<div key={heading} className="bestilling-blokk" style={{ marginBottom: '20px' }}>
+					<div className="bestilling-blokk" style={{ marginBottom: '20px' }}>
 						<div className="flexbox--flex-wrap">
 							{entries.map(({ title, label, value }) => (
 								<TitleValue
@@ -107,7 +106,7 @@ export const SoekMalVisning = ({ soekKriterier }: SoekMalVisningProps) => {
 							))}
 						</div>
 					</div>
-				</>
+				</Fragment>
 			))}
 		</div>
 	)

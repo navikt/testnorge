@@ -2492,6 +2492,23 @@ export const soekMalerBrukerMock = [
 	},
 ]
 
+export const dollySoekMalerBrukerMock = [
+	{
+		id: 201,
+		malNavn: 'Mitt Dolly-søk',
+		soekKriterier: {
+			registreRequest: ['AAREG', 'INST2'],
+			personRequest: {
+				kjoenn: 'KVINNE',
+				harBarn: true,
+				adresse: {
+					kommunenummer: '0301',
+				},
+			},
+		},
+	},
+]
+
 export const henvendelseTemagrupperMock = [
 	{ kode: 'ARBD', navn: 'Arbeid' },
 	{ kode: 'HELSE', navn: 'Helse' },
