@@ -134,7 +134,7 @@ class BrukerControllerTest {
         when(brukerRepository.findAll()).thenReturn(Flux.just(Bruker.builder().id(1L).build()));
         when(getUserInfo.call()).thenReturn(Mono.just(userInfoExtended));
 
-        StepVerifier.create(controller.getCurrentBruker("Z123456"))
+        StepVerifier.create(controller.getCurrentBruker())
                 .assertNext(resultat ->
                         assertThat(resultat.getBrukerId(), is(BRUKERID)))
                 .verifyComplete();
