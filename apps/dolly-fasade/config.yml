@@ -22,7 +22,7 @@ spec:
         - application: mcp-dolly
           namespace: copilot
           cluster: dev-gcp
-        - application: testnav-dolly-fasade-proxy
+        - application: testnav-dolly-fasade-proxy-nav
         - application: testnav-oversikt-frontend
     outbound:
       rules:
