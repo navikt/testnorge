@@ -64,9 +64,6 @@ spec:
       rules:
         - application: dolly-backend
           cluster: dev-gcp
-          permissions:
-            roles:
-              - aareg-delete
         - application: dolly-backend-dev
           cluster: dev-gcp
         - application: dolly-frontend
