@@ -3,13 +3,13 @@ import useSWR from 'swr'
 import { fetcher } from '@/api'
 import { csrfFetch } from '@/api/csrf'
 
-export interface CreateNyhetInput {
+export interface OpprettNyhetInput {
 	title: string
 	beskrivelse: string
 	message: string
 }
 
-export interface Nyhet extends CreateNyhetInput {
+export interface Nyhet extends OpprettNyhetInput {
 	id: number
 }
 
@@ -24,14 +24,14 @@ export const useSisteNyhet = () => {
 }
 
 export const useDollyNyheter = () => {
-	const createNyhet = useCallback(async (input: CreateNyhetInput) => {
+	const opprettNyhet = useCallback(async (input: OpprettNyhetInput) => {
 		const resp = await csrfFetch(NYHET_URL, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(input),
 		})
-		if (!resp.ok) throw new Error(`Create failed ${resp.status}`)
+		if (!resp.ok) throw new Error(`Failed ${resp.status}`)
 	}, [])
 
-	return { createNyhet }
+	return { opprettNyhet }
 }

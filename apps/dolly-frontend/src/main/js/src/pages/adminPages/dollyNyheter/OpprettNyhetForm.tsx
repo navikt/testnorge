@@ -1,25 +1,25 @@
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { Button, HStack, InlineMessage, Textarea, TextField, VStack } from '@navikt/ds-react'
-import { CreateNyhetInput, useDollyNyheter } from '@/utils/hooks/useDollyNyheter'
+import { OpprettNyhetInput, useDollyNyheter } from '@/utils/hooks/useDollyNyheter'
 
 const TITTEL_MAKS_LENGDE = 50
 const BESKRIVELSE_MAKS_LENGDE = 100
 const MELDING_MAKS_LENGDE = 2000
 
-const tommeVerdier: CreateNyhetInput = {
+const initialValues: OpprettNyhetInput = {
 	title: '',
 	beskrivelse: '',
 	message: '',
 }
 
-export const CreateNyhetForm = () => {
-	const { createNyhet } = useDollyNyheter()
+export const OpprettNyhetForm = () => {
+	const { opprettNyhet } = useDollyNyheter()
 	const [serverError, setServerError] = useState<string | null>(null)
 	const [success, setSuccess] = useState(false)
 
-	const { handleSubmit, reset, control, formState } = useForm<CreateNyhetInput>({
-		defaultValues: tommeVerdier,
+	const { handleSubmit, reset, control, formState } = useForm<OpprettNyhetInput>({
+		defaultValues: initialValues,
 	})
 
 	const nullstillMeldinger = () => {
@@ -27,12 +27,12 @@ export const CreateNyhetForm = () => {
 		setSuccess(false)
 	}
 
-	const onSubmit = async (data: CreateNyhetInput) => {
+	const onSubmit = async (data: OpprettNyhetInput) => {
 		nullstillMeldinger()
 		try {
-			await createNyhet(data)
+			await opprettNyhet(data)
 			setSuccess(true)
-			reset(tommeVerdier)
+			reset(initialValues)
 		} catch (e: any) {
 			setServerError(e.message || 'Ukjent feil')
 		}
@@ -58,7 +58,6 @@ export const CreateNyhetForm = () => {
 						/>
 					)}
 				/>
-
 				<Controller
 					name="beskrivelse"
 					control={control}
@@ -79,7 +78,6 @@ export const CreateNyhetForm = () => {
 						/>
 					)}
 				/>
-
 				<Controller
 					name="message"
 					control={control}
@@ -108,7 +106,7 @@ export const CreateNyhetForm = () => {
 						variant="secondary"
 						disabled={formState.isSubmitting}
 						onClick={() => {
-							reset(tommeVerdier)
+							reset(initialValues)
 							nullstillMeldinger()
 						}}
 					>
@@ -116,7 +114,7 @@ export const CreateNyhetForm = () => {
 					</Button>
 					{serverError && (
 						<InlineMessage status="error">
-							{`Klarte ikke å opprette nyhet: ${serverError.replace(/\?\S*/, '')}`}
+							{`Oppretting av nyhet feilet: ${serverError.replace(/\?\S*/, '')}`}
 						</InlineMessage>
 					)}
 					{success && <InlineMessage status="success">Nyhet opprettet</InlineMessage>}

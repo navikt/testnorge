@@ -1,14 +1,14 @@
 import { Link as RouterLink } from 'react-router'
 import styled from 'styled-components'
 
-export const HjemLenkeliste = styled.ul`
+export const HjemGruppeListe = styled.ul`
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	border-top: 1px solid var(--ax-border-neutral-subtle);
 `
 
-export const HjemListeLenke = styled(RouterLink)`
+export const HjemSoekLenker = styled(RouterLink)`
 	display: flex;
 	align-items: center;
 	gap: var(--ax-space-12);

@@ -15,7 +15,7 @@ import { Gruppe, GruppeIdent, useGrupper } from '@/utils/hooks/useGruppe'
 import useBoolean from '@/utils/hooks/useBoolean'
 import { OpprettGruppeDialog } from '@/pages/hjem/OpprettGruppeDialog'
 import { HJEM_IKON_STOERRELSE, HjemBoks } from '@/pages/hjem/HjemBoks'
-import { HjemLenkeliste, HjemListeLenke, HjemListeTekst } from '@/pages/hjem/HjemLenkeliste'
+import { HjemGruppeListe, HjemSoekLenker, HjemListeTekst } from '@/pages/hjem/HjemStyling'
 
 const ANTALL_GRUPPER = 2
 const ANTALL_PERSONER_PER_GRUPPE = 2
@@ -28,12 +28,12 @@ const PersonUnderliste = styled.ul`
 	padding: 0;
 `
 
-const PersonLenke = styled(HjemListeLenke)`
+const PersonLenke = styled(HjemSoekLenker)`
 	padding-left: var(--ax-space-40);
 	padding-block: var(--ax-space-12);
 `
 
-const GruppeLenke = styled(HjemListeLenke)`
+const GruppeLenke = styled(HjemSoekLenker)`
 	&& {
 		background-color: var(--ax-bg-accent-soft);
 	}
@@ -247,7 +247,7 @@ const GrupperMedPersoner = ({
 	}
 
 	return (
-		<HjemLenkeliste aria-label="Siste grupper med personer">
+		<HjemGruppeListe aria-label="Siste grupper med personer">
 			{grupper.map((gruppe) => (
 				<GruppeMedPersoner
 					key={gruppe.id}
@@ -258,7 +258,7 @@ const GrupperMedPersoner = ({
 					loadingNavn={loadingNavn}
 				/>
 			))}
-		</HjemLenkeliste>
+		</HjemGruppeListe>
 	)
 }
 

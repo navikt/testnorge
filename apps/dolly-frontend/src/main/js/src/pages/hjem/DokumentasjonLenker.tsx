@@ -3,7 +3,7 @@ import { BookIcon, LightBulbIcon, QuestionmarkCircleIcon } from '@navikt/aksel-i
 
 const DOKUMENTASJON_URL = 'https://navikt.github.io/testnorge/testnav/latest/index.html'
 
-const DOKUMENTASJON_KORT = [
+const DOKUMENTASJON_LENKER = [
 	{
 		tittel: 'Retningslinjer',
 		href: `${DOKUMENTASJON_URL}#dolly_retningslinjer`,
@@ -21,9 +21,9 @@ const DOKUMENTASJON_KORT = [
 	},
 ]
 
-export const DokumentasjonKort = () => (
+export const DokumentasjonLenker = () => (
 	<HGrid columns={{ xs: 1, md: 3 }} gap="space-16">
-		{DOKUMENTASJON_KORT.map(({ tittel, href, ikon: Ikon }) => (
+		{DOKUMENTASJON_LENKER.map(({ tittel, href, ikon: Ikon }) => (
 			<LinkCard key={tittel}>
 				<LinkCard.Icon>
 					<Ikon aria-hidden fontSize="2rem" />
