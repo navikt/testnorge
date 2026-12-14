@@ -16,7 +16,6 @@ import no.nav.dolly.repository.TeamRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
-import no.nav.testnav.libs.securitycore.domain.UserInfoExtended;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -48,31 +47,30 @@ public class BrukerService {
     }
 
     public Mono<Bruker> fetchOrCreateBruker(String brukerId) {
-
-        if (isBlank(brukerId)) {
-            return getUserInfo.call()
-                    .map(UserInfoExtended::id)
-                    .flatMap(this::fetchBrukerOrTeam)
-                    .switchIfEmpty(createBruker());
-        } else {
-            return fetchBrukerOrTeam(brukerId)
-                    .switchIfEmpty(createBruker());
-        }
+        return getUserInfo.call()
+                .flatMap(auth -> {
+                    if (isNotBlank(auth.brukernavn())) {
+                        return brukerRepository.findByBrukerId(isNotBlank(brukerId) ? brukerId : auth.id());
+                    } else {
+                        return ReactiveRequestContext.getContext()
+                                .flatMap(context -> {
+                                    var navIdent = context.getHeaders().getFirst(USER_ID);
+                                    return isNotBlank(navIdent) ?
+                                            brukerRepository.findByNavident(navIdent) :
+                                            Mono.empty();
+                                });
+                    }
+                })
+                .switchIfEmpty(createBruker())
+                .flatMap(bruker -> isNull(bruker.getRepresentererTeam()) ?
+                        Mono.just(bruker) :
+                        teamRepository.findById(bruker.getRepresentererTeam())
+                                .flatMap(team -> brukerRepository.findById(team.getBrukerId())));
     }
 
     public Mono<Bruker> fetchOrCreateBruker() {
 
         return fetchOrCreateBruker(null);
-    }
-
-    private Mono<Bruker> fetchBrukerOrTeam(String brukerId) {
-
-        return brukerRepository.findByBrukerId(brukerId)
-                .flatMap(bruker -> isNull(bruker.getRepresentererTeam()) ?
-                        Mono.just(bruker) :
-                        teamRepository.findById(bruker.getRepresentererTeam())
-                                .flatMap(team -> brukerRepository.findById(team.getBrukerId())))
-                .switchIfEmpty(createBruker());
     }
 
     @CacheEvict(value = {CACHE_BRUKER}, allEntries = true)

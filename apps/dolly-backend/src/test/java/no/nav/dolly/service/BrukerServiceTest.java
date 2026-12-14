@@ -2,10 +2,12 @@ package no.nav.dolly.service;
 
 import no.nav.dolly.domain.jpa.Bruker;
 import no.nav.dolly.domain.jpa.BrukerFavoritter;
+import no.nav.dolly.domain.jpa.Team;
 import no.nav.dolly.domain.jpa.Testgruppe;
 import no.nav.dolly.exceptions.NotFoundException;
 import no.nav.dolly.repository.BrukerFavoritterRepository;
 import no.nav.dolly.repository.BrukerRepository;
+import no.nav.dolly.repository.TeamRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
 import no.nav.testnav.libs.dto.dollybackend.v1.bruker.BrukerType;
 import no.nav.testnav.libs.reactivesecurity.action.GetUserInfo;
@@ -55,6 +57,9 @@ class BrukerServiceTest {
 
     @Mock
     private TestgruppeRepository testgruppeRepository;
+
+    @Mock
+    private TeamRepository teamRepository;
 
     @InjectMocks
     private BrukerService brukerService;
@@ -160,6 +165,8 @@ class BrukerServiceTest {
     void fetchOrCreateBruker_saveKallesVedNotFoundException() {
 
         var bruker = Bruker.builder().brukerId(BRUKERID2).build();
+        when(getUserInfo.call()).thenReturn(Mono.just(userInfo));
+        when(userInfo.brukernavn()).thenReturn("brukernavn");
         when(brukerRepository.findByBrukerId(BRUKERID2)).thenReturn(Mono.empty());
         when(currentAuthenticationService.getAuthUser(getUserInfo)).thenReturn(Mono.just(bruker));
         when(brukerRepository.save(bruker)).thenReturn(Mono.just(bruker));
@@ -185,6 +192,7 @@ class BrukerServiceTest {
         when(currentAuthenticationService.getAuthUser(getUserInfo)).thenReturn(Mono.just(bruker));
         when(getUserInfo.call()).thenReturn(Mono.just(userInfo));
         when(userInfo.id()).thenReturn(BRUKERID);
+        when(userInfo.brukernavn()).thenReturn("brukernavn");
 
         StepVerifier.create(brukerService.leggTilFavoritt(ID))
                 .assertNext(hentetBruker -> {
@@ -207,6 +215,7 @@ class BrukerServiceTest {
         when(currentAuthenticationService.getAuthUser(getUserInfo)).thenReturn(Mono.just(bruker));
         when(getUserInfo.call()).thenReturn(Mono.just(userInfo));
         when(userInfo.id()).thenReturn(BRUKERID);
+        when(userInfo.brukernavn()).thenReturn("brukernavn");
 
         StepVerifier.create(brukerService.fjernFavoritt(ID))
                 .assertNext(hentetBruker -> {
@@ -215,5 +224,34 @@ class BrukerServiceTest {
                     verify(brukerFavoritterRepository).deleteByBrukerIdAndGruppeId(ID, ID);
                 })
                 .verifyComplete();
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void shouldResolveActiveTeamForHeaderBruker(boolean brukerExists) {
+
+        var bruker = Bruker.builder().id(ID).brukerId(BRUKERID).representererTeam(2L).build();
+        var team = Team.builder().id(2L).brukerId(3L).build();
+        var teamBruker = Bruker.builder().id(3L).brukerId("team-bruker-id-2").build();
+        var request = MockServerHttpRequest.get("/api/v1/bruker/current")
+                .header(USER_ID, "Z123456")
+                .build();
+        when(getUserInfo.call()).thenReturn(Mono.just(userInfo));
+        when(userInfo.brukernavn()).thenReturn(null);
+        when(brukerRepository.findByNavident("Z123456"))
+                .thenReturn(brukerExists ? Mono.just(bruker) : Mono.empty());
+        when(currentAuthenticationService.getAuthUser(getUserInfo)).thenReturn(Mono.just(bruker));
+        if (!brukerExists) {
+            when(brukerRepository.save(bruker)).thenReturn(Mono.just(bruker));
+        }
+        when(teamRepository.findById(2L)).thenReturn(Mono.just(team));
+        when(brukerRepository.findById(3L)).thenReturn(Mono.just(teamBruker));
+
+        StepVerifier.create(brukerService.fetchOrCreateBruker(BRUKERID2)
+                        .contextWrite(context -> context.put("requestContext", request)))
+                .expectNext(teamBruker)
+                .verifyComplete();
+
+        verify(brukerRepository, never()).findByBrukerId(any());
     }
 }
