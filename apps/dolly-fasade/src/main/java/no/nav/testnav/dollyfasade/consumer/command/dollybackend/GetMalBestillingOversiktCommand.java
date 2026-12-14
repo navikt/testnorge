@@ -17,6 +17,7 @@ public class GetMalBestillingOversiktCommand implements Callable<Mono<RsMalBesti
     private static final String DOLLY_MAL_BESTILLING_OVERSIKT_URL = "/api/v1/malbestilling/oversikt";
 
     private final WebClient webClient;
+    private final String userid;
     private final String token;
 
     @Override
@@ -27,6 +28,7 @@ public class GetMalBestillingOversiktCommand implements Callable<Mono<RsMalBesti
                         .path(DOLLY_MAL_BESTILLING_OVERSIKT_URL)
                         .build())
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(RsMalBestillingSimple.class)
                 .retryWhen(WebClientError.is5xxException())

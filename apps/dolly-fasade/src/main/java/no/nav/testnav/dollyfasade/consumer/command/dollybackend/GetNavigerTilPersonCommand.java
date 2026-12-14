@@ -21,6 +21,7 @@ public class GetNavigerTilPersonCommand implements Callable<Mono<RsWhereAmI>> {
     private final WebClient webClient;
     private final String ident;
     private final Integer pageSize;
+    private final String userid;
     private final String token;
 
     @Override
@@ -32,6 +33,7 @@ public class GetNavigerTilPersonCommand implements Callable<Mono<RsWhereAmI>> {
                         .queryParamIfPresent("pageSize", ofNullable(pageSize))
                         .build(ident))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(RsWhereAmI.class)
                 .retryWhen(WebClientError.is5xxException())

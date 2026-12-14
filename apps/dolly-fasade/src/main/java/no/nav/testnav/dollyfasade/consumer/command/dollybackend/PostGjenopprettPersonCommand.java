@@ -21,6 +21,7 @@ public class PostGjenopprettPersonCommand implements Callable<Mono<RsBestillingS
     private final WebClient webClient;
     private final String ident;
     private final List<String> miljoer;
+    private final String userid;
     private final String token;
 
     @Override
@@ -32,6 +33,7 @@ public class PostGjenopprettPersonCommand implements Callable<Mono<RsBestillingS
                         .queryParamIfPresent("miljoer", Optional.ofNullable(miljoer))
                         .build(ident))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
                 .doOnError(WebClientError.logTo(log));

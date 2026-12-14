@@ -22,7 +22,7 @@ spec:
         - application: mcp-dolly
           namespace: copilot
           cluster: dev-gcp
-        - application: testnav-dolly-fasade-proxy
+        - application: testnav-dolly-fasade-proxy-nav
         - application: testnav-oversikt-frontend
     outbound:
       rules:
@@ -34,6 +34,8 @@ spec:
         - application: testnav-tenor-search-service
         - application: logging
           namespace: nais-system
+      external:
+        - host: nom-api.intern.nav.no
   azure:
     application:
       allowAllUsers: true
