@@ -47,7 +47,6 @@ public class VarslingerController {
 
     @DeleteMapping("/{varslingId}")
     public void deleteVarslinger(@PathVariable("varslingId") String varslingId) {
-        // TODO: Returnerer alltid 200, selv om varslingId ikke finnes. Burde det returneres 404?
         varslingerAdapter.delete(varslingId);
     }
 
