@@ -67,7 +67,17 @@ const EnLinjesTittel = styled(Heading)`
 
 const SoekWrapper = styled.div`
 	.finnperson-container.skjemaelement {
-		width: fit-content;
+		width: 100%;
+		max-width: 482px;
+
+		> div {
+			width: 100%;
+			min-width: 0;
+		}
+	}
+
+	.person-search__control {
+		min-width: 0;
 	}
 
 	.navigering-feilmelding {
