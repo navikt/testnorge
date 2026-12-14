@@ -64,6 +64,7 @@ class CurrentSoekMalUserServiceTest {
                 "889640782",
                 "issuer",
                 "BankID-bruker",
+                null,
                 "epost",
                 true,
                 List.of());
@@ -93,7 +94,7 @@ class CurrentSoekMalUserServiceTest {
         when(getAuthenticatedToken.call()).thenReturn(Mono.just(
                 Token.builder().clientCredentials(false).build()));
         when(getUserInfo.call()).thenReturn(Mono.just(new UserInfoExtended(
-                "azure-user-id", null, "issuer", "Azure-bruker", "epost", false, List.of())));
+                "azure-user-id", null, "issuer", "Azure-bruker", null, "epost", false, List.of())));
 
         StepVerifier.create(currentUserService.getAuthenticatedUser())
                 .expectNext(new SoekMalOwner(
@@ -113,6 +114,7 @@ class CurrentSoekMalUserServiceTest {
                 null,
                 "issuer",
                 "Azure-bruker",
+                null,
                 "epost",
                 false,
                 List.of());
@@ -156,6 +158,7 @@ class CurrentSoekMalUserServiceTest {
                 "889640782",
                 "issuer",
                 "BankID-bruker",
+                null,
                 "epost",
                 true,
                 List.of());
@@ -177,6 +180,7 @@ class CurrentSoekMalUserServiceTest {
                 null,
                 "issuer",
                 "Azure-bruker",
+                null,
                 "epost",
                 false,
                 List.of());
@@ -203,6 +207,7 @@ class CurrentSoekMalUserServiceTest {
                 null,
                 "issuer",
                 "Første bruker",
+                null,
                 "epost",
                 false,
                 List.of());
@@ -211,6 +216,7 @@ class CurrentSoekMalUserServiceTest {
                 null,
                 "issuer",
                 "Andre bruker",
+                null,
                 "epost",
                 false,
                 List.of());
@@ -244,6 +250,7 @@ class CurrentSoekMalUserServiceTest {
                 null,
                 "issuer",
                 "Azure-bruker",
+                null,
                 "epost",
                 false,
                 List.of());
@@ -266,6 +273,7 @@ class CurrentSoekMalUserServiceTest {
                 null,
                 "issuer",
                 "Azure-bruker",
+                null,
                 "epost",
                 false,
                 List.of());
@@ -326,6 +334,6 @@ class CurrentSoekMalUserServiceTest {
 
     private static UserInfoExtended azureUserInfo() {
         return new UserInfoExtended(
-                "azure-user-id", null, "issuer", "Azure-bruker", "epost", false, List.of());
+                "azure-user-id", null, "issuer", "Azure-bruker", null, "epost", false, List.of());
     }
 }

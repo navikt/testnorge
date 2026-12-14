@@ -344,7 +344,7 @@ class SoekMalRepositoryTest {
 
     private static UserInfoExtended azureUser(String userId) {
         return new UserInfoExtended(
-                userId, "889640782", "issuer", "Testbruker", "epost", false, List.of());
+                userId, "889640782", "issuer", "Testbruker", null, "epost", false, List.of());
     }
 
     private static SoekMal template(
