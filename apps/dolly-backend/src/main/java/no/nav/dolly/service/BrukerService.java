@@ -1,7 +1,6 @@
 package no.nav.dolly.service;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.consumer.brukerservice.BrukerServiceConsumer;
 import no.nav.dolly.consumer.brukerservice.dto.BrukereDTO;
 import no.nav.dolly.domain.jpa.Bruker;
@@ -29,7 +28,6 @@ import static no.nav.testnav.libs.reactivecore.web.WebClientHeader.USER_ID;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class BrukerService {
@@ -86,24 +84,22 @@ public class BrukerService {
 
     public Mono<Bruker> fetchBrukerWithoutTeam(String brukerId) {
 
-        if (isBlank(brukerId)) {
-            return getUserInfo.call()
-                    .map(UserInfoExtended::id)
-                    .flatMap(brukerRepository::findByBrukerId)
-                    .switchIfEmpty(ReactiveRequestContext.getContext()
-                                    .flatMap(context -> {
-                                        var navIdent = context.getHeaders().getFirst(USER_ID);
-                                        if (isNotBlank(navIdent)) {
-                                            return brukerRepository.findByNavident(navIdent)
-                                                    .switchIfEmpty(createBruker());
-                                        } else {
-                                            return createBruker();
-                                        }
-                                    }));
-        } else {
-            return brukerRepository.findByBrukerId(brukerId)
-                    .switchIfEmpty(createBruker());
-        }
+        // Hensikten er å fremtvinge identifkasjon fra USER_ID-header når brukernavn ikke eksisterer i sikkerhetstoken
+        return getUserInfo.call()
+                .flatMap(auth ->
+                        isNotBlank(auth.brukernavn()) ? Mono.just(auth) : Mono.empty())
+                .flatMap(auth ->
+                        brukerRepository.findByBrukerId(isBlank(brukerId) ? auth.id() : brukerId))
+                .switchIfEmpty(ReactiveRequestContext.getContext()
+                        .flatMap(context -> {
+                            var navIdent = context.getHeaders().getFirst(USER_ID);
+                            if (isNotBlank(navIdent)) {
+                                return brukerRepository.findByNavident(navIdent)
+                                        .switchIfEmpty(createBruker());
+                            } else {
+                                return createBruker();
+                            }
+                        }));
     }
 
     public Mono<Bruker> fetchBrukerWithoutTeam() {
