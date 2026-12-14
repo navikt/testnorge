@@ -7,6 +7,7 @@ import no.nav.dolly.bestilling.pdldata.PdlDataConsumer;
 import no.nav.dolly.bestilling.personservice.PersonServiceClient;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingProgress;
+import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
@@ -39,6 +40,7 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 public class OpprettPersonerFraIdenterMedKriterierService extends DollyBestillingService {
 
     private final AvailCheckService availCheckService;
+    private final CounterCustomRegistry counterCustomRegistry;
     private final PersonServiceClient personServiceClient;
 
     public OpprettPersonerFraIdenterMedKriterierService(
@@ -57,14 +59,14 @@ public class OpprettPersonerFraIdenterMedKriterierService extends DollyBestillin
             PdlDataConsumer pdlDataConsumer,
             PersonServiceClient personServiceClient,
             TestgruppeRepository testgruppeRepository,
-            TransactionHelperService transactionHelperService
+            TransactionHelperService transactionHelperService,
+            TransaksjonMappingRepository transaksjonMappingRepository
     ) {
         super(
                 bestillingProgressRepository,
                 bestillingRepository,
                 bestillingService,
                 cacheManager,
-                counterCustomRegistry,
                 errorStatusDecoder,
                 identService,
                 jsonMapper,
@@ -73,8 +75,10 @@ public class OpprettPersonerFraIdenterMedKriterierService extends DollyBestillin
                 openSearchService,
                 pdlDataConsumer,
                 testgruppeRepository,
-                transactionHelperService
+                transactionHelperService,
+                transaksjonMappingRepository
         );
+        this.counterCustomRegistry = counterCustomRegistry;
         this.availCheckService = availCheckService;
         this.personServiceClient = personServiceClient;
     }
