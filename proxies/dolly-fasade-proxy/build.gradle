@@ -4,8 +4,8 @@ plugins {
 
 sonarqube {
     properties {
-        property "sonar.projectKey", "testnav-dolly-fasade-proxy"
-        property "sonar.projectName", "testnav-dolly-fasade-proxy"
+        property "sonar.projectKey", "dolly-fasade-proxy"
+        property "sonar.projectName", "dolly-fasade-proxy"
     }
 }
 

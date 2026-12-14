@@ -22,4 +22,5 @@ public class Consumers {
     private ServerProperties personService;
     private ServerProperties pdlForvalter;
     private ServerProperties tenorSearchService;
+    private ServerProperties nomApi;
 }

@@ -20,6 +20,7 @@ public class PostImportFraPdlBestillingCommand implements Callable<Mono<RsBestil
     private final WebClient webClient;
     private final Long gruppeId;
     private final RsDollyImportFraPdlRequest bestillingRequest;
+    private final String userid;
     private final String token;
 
     @Override
@@ -30,6 +31,7 @@ public class PostImportFraPdlBestillingCommand implements Callable<Mono<RsBestil
                         .path(DOLLY_BACKEND_BESTILLING_URL)
                         .build(gruppeId))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .bodyValue(bestillingRequest)
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)

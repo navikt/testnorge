@@ -23,6 +23,7 @@ public class GetPaginertTestgruppeCommand implements Callable<Mono<RsTestgruppeM
     private final Integer pageSize;
     private final String sortKolonne;
     private final String sortRetning;
+    private final String userid;
     private final String token;
 
     @Override
@@ -36,6 +37,7 @@ public class GetPaginertTestgruppeCommand implements Callable<Mono<RsTestgruppeM
                         .queryParamIfPresent("sortRetning", Optional.ofNullable(sortRetning))
                         .build(gruppeId, pageNumber))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(RsTestgruppeMedBestillingId.class)
                 .retryWhen(WebClientError.is5xxException())
