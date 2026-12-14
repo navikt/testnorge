@@ -23,6 +23,7 @@ public class PostGjenopprettBestillingCommand implements Callable<Mono<RsBestill
     private final WebClient webClient;
     private final Long bestillingId;
     private final List<String> miljoer;
+    private final String userid;
     private final String token;
 
     @Override
@@ -35,6 +36,7 @@ public class PostGjenopprettBestillingCommand implements Callable<Mono<RsBestill
                                 String.join(",", miljoer) : null))
                         .build(bestillingId))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
                 .doOnError(WebClientError.logTo(log));

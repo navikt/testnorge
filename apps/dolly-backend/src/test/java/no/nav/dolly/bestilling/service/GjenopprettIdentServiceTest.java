@@ -10,12 +10,12 @@ import no.nav.dolly.domain.projection.GruppeBestillingIdent;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
-import no.nav.dolly.metrics.CounterCustomRegistry;
 import no.nav.dolly.opensearch.service.OpenSearchService;
 import no.nav.dolly.repository.BestillingProgressRepository;
 import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.IdentRepository;
 import no.nav.dolly.repository.TestgruppeRepository;
+import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.dolly.service.BestillingService;
 import no.nav.dolly.service.IdentService;
 import no.nav.dolly.service.TransactionHelperService;
@@ -68,8 +68,6 @@ class GjenopprettIdentServiceTest {
     @Mock
     private CacheManager cacheManager;
     @Mock
-    private CounterCustomRegistry counterCustomRegistry;
-    @Mock
     private ErrorStatusDecoder errorStatusDecoder;
     @Mock
     private IdentRepository identRepository;
@@ -88,6 +86,8 @@ class GjenopprettIdentServiceTest {
     @Mock
     private TransactionHelperService transactionHelperService;
     @Mock
+    private TransaksjonMappingRepository transaksjonMappingRepository;
+    @Mock
     private ClientRegister clientRegister;
 
     private GjenopprettIdentService service;
@@ -103,7 +103,6 @@ class GjenopprettIdentServiceTest {
                 bestillingRepository,
                 bestillingService,
                 cacheManager,
-                counterCustomRegistry,
                 errorStatusDecoder,
                 identRepository,
                 identService,
@@ -114,7 +113,8 @@ class GjenopprettIdentServiceTest {
                 pdlDataConsumer,
                 personServiceClient,
                 testgruppeRepository,
-                transactionHelperService));
+                transactionHelperService,
+                transaksjonMappingRepository));
         ReflectionTestUtils.setField(service, "opprettPersonTimeout", 60L);
         bestilling = Bestilling.builder().id(BESTILLING_ID).gjenopprettetFraIdent(IDENT).miljoer("q1").build();
         progress = progress(3L);
