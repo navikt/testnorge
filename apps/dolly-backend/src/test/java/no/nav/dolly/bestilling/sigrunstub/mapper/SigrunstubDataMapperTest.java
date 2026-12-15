@@ -6,15 +6,20 @@ import ma.glasnost.orika.MappingContext;
 import ma.glasnost.orika.impl.DefaultMapperFactory;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubPensjonsgivendeInntektRequest;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubSummertskattegrunnlagRequest;
+import no.nav.dolly.config.JsonMapperConfig;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.mapper.strategy.OffsetDateTimeCustomMapping;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.RsPensjonsgivendeForFolketrygden;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.RsSummertSkattegrunnlag;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering.Aksjesparekonto;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering.Eiendom;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering.Generisk;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering.Kjoeretoey;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering.Konto;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering.LoennOgTilsvarendeYtelser;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering.Spesifisering;
+import no.nav.testnav.libs.reactivecore.config.JacksonAutoConfiguration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -31,6 +36,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.util.ReflectionTestUtils.getField;
 
 class SigrunstubDataMapperTest {
 
@@ -165,6 +171,7 @@ class SigrunstubDataMapperTest {
     void shouldPreserveSpecificationSubtype(String type, Class<?> expectedClass) {
 
         var spesifisering = jsonMapper.readValue("{\"type\":\"%s\"}".formatted(type), Spesifisering.class);
+        assertThat(getField(spesifisering, "type")).isEqualTo(type);
         var source = RsSummertSkattegrunnlag.builder()
                 .inntektsaar("2025")
                 .grunnlag(List.of(grunnlag("formue", "testgrunnlag", 100, spesifisering)))
@@ -174,10 +181,63 @@ class SigrunstubDataMapperTest {
         var mappedSpesifisering = result.getGrunnlag().getFirst().getSpesifisering().getFirst();
 
         assertThat(mappedSpesifisering).isExactlyInstanceOf(expectedClass);
+        assertThat(getField(mappedSpesifisering, "type")).isEqualTo(type);
         assertThat(mappedSpesifisering).usingRecursiveComparison().isEqualTo(spesifisering);
         var json = jsonMapper.readTree(jsonMapper.writeValueAsString(result));
         assertThat(json.path("grunnlag").get(0).path("spesifisering").get(0).path("type").asString())
                 .isEqualTo(type);
+    }
+
+    @Test
+    void shouldPreserveTypesFromIncomingBestillingThroughOutboundRequest() {
+
+        var productionJsonMapper = new JsonMapperConfig(new JacksonAutoConfiguration().dollyDateTimeModule())
+                .jsonMapper();
+        var bestilling = productionJsonMapper.readValue("""
+                {
+                  "sigrunstubSummertSkattegrunnlag": [
+                    {
+                      "ajourholdstidspunkt": "2024-02-01T06:00:00",
+                      "grunnlag": [
+                        {
+                          "andelOverfoertFraBarn": 1,
+                          "beloep": 9500000,
+                          "kategori": "inntekt",
+                          "spesifisering": [{"type": "LoennOgTilsvarendeYtelser"}],
+                          "tekniskNavn": "samletLoennsinntektMedTrygdeavgiftspliktOgMedTrekkplikt"
+                        },
+                        {
+                          "beloep": 600000,
+                          "kategori": "",
+                          "spesifisering": [{"type": "Aksjesparekonto"}],
+                          "tekniskNavn": "formuesverdiForKontanterIAksjesparekonto"
+                        }
+                      ]
+                    }
+                  ]
+                }
+                """, RsDollyUtvidetBestilling.class);
+
+        var grunnlag = bestilling.getSigrunstubSummertSkattegrunnlag().getFirst().getGrunnlag();
+        var loenn = grunnlag.getFirst().getSpesifisering().getFirst();
+        var aksjesparekonto = grunnlag.get(1).getSpesifisering().getFirst();
+        assertThat(loenn).isExactlyInstanceOf(LoennOgTilsvarendeYtelser.class);
+        assertThat(loenn.getType()).isEqualTo("LoennOgTilsvarendeYtelser");
+        assertThat(getField(loenn, "type")).isEqualTo("LoennOgTilsvarendeYtelser");
+        assertThat(aksjesparekonto).isExactlyInstanceOf(Aksjesparekonto.class);
+        assertThat(aksjesparekonto.getType()).isEqualTo("Aksjesparekonto");
+        assertThat(getField(aksjesparekonto, "type")).isEqualTo("Aksjesparekonto");
+
+        var request = SigrunstubSummertskattegrunnlagRequest.builder()
+                .summertskattegrunnlag(mapper.mapAsList(bestilling.getSigrunstubSummertSkattegrunnlag(),
+                        SigrunstubSummertskattegrunnlagRequest.Summertskattegrunnlag.class, context))
+                .build();
+        var json = jsonMapper.readTree(productionJsonMapper.writeValueAsString(request));
+        var mappedGrunnlag = json.path("summertskattegrunnlag").get(0).path("grunnlag");
+        assertThat(mappedGrunnlag.get(0).path("spesifisering").get(0).path("type").asString())
+                .isEqualTo("LoennOgTilsvarendeYtelser");
+        assertThat(mappedGrunnlag.get(1).path("spesifisering").get(0).path("type").asString())
+                .isEqualTo("Aksjesparekonto");
     }
 
     @Test

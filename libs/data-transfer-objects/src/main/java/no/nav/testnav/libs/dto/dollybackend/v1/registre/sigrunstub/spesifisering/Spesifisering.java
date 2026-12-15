@@ -1,6 +1,7 @@
 package no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -8,7 +9,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes({
         @JsonSubTypes.Type(value = AksjeIAksjonaerregisteret.class, name = "AksjeIAksjonaerregisteret"),
         @JsonSubTypes.Type(value = AksjeIkkeIAksjonaerregisteret.class, name = "AksjeIkkeIAksjonaerregisteret"),
@@ -57,6 +58,13 @@ import lombok.experimental.SuperBuilder;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @NoArgsConstructor
 public abstract class Spesifisering {
+
+    private String type;
+
+    @JsonProperty("type")
+    public void setType(String type) {
+        this.type = type;
+    }
 
     @Schema(description = "Type av spesifisering for Grunnlag")
     public abstract String getType();
