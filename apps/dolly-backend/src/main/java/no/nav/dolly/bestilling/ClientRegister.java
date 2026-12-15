@@ -12,4 +12,8 @@ public interface ClientRegister {
     Mono<BestillingProgress> gjenopprett(RsDollyUtvidetBestilling bestilling, DollyPerson dollyPerson, BestillingProgress progress);
 
     void release(List<String> identer);
+
+    default Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+        return Mono.empty();
+    }
 }
