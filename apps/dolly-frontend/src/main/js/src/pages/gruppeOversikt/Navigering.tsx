@@ -46,6 +46,12 @@ const customAsyncSelectStyles = {
 	container: (provided: any) => ({
 		...provided,
 		width: '480px',
+		position: 'relative',
+		zIndex: 10,
+	}),
+	menu: (provided: any) => ({
+		...provided,
+		zIndex: 11,
 	}),
 	input: (provided: any) => ({
 		...provided,
