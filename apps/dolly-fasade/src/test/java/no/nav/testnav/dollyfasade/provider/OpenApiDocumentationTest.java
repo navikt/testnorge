@@ -23,7 +23,10 @@ class OpenApiDocumentationTest {
 
     @BeforeAll
     void fetchDocumentation() {
-        document = webTestClient.get()
+        document = webTestClient.mutate()
+                .codecs(configurer -> configurer.defaultCodecs().maxInMemorySize(4 * 1024 * 1024))
+                .build()
+                .get()
                 .uri("/v3/api-docs")
                 .exchange()
                 .expectStatus().isOk()
