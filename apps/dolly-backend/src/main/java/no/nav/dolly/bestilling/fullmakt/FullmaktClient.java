@@ -90,11 +90,12 @@ public class FullmaktClient implements ClientRegister {
 
         Flux.fromIterable(identer)
                 .flatMap(ident -> fullmaktConsumer.getFullmaktData(ident)
-                        .doOnNext(response -> log.info("Fullmakt response for {}: {}", ident, response))
-                        .map(FullmaktPostResponse.Fullmakt::getFullmaktId)
-                        .flatMap(fullmaktsId -> fullmaktConsumer.deleteFullmaktData(ident, fullmaktsId)))
+                        .mapNotNull(FullmaktPostResponse.Fullmakt::getFullmaktUuid)
+                        .filter(fullmaktUuid -> !isBlank(fullmaktUuid))
+                        .flatMap(fullmaktUuid -> fullmaktConsumer.deleteFullmaktData(ident, fullmaktUuid)))
                 .collectList()
-                .subscribe(_ -> log.info("Fullmakt, slettet {} identer", identer.size()));
+                .subscribe(_ -> log.info("Fullmakt, sletting ferdig for {} identer", identer.size()),
+                        error -> log.error("Fullmakt, sletting avbrutt: {}", error.getClass().getSimpleName()));
     }
 
     private Mono<BestillingProgress> oppdaterStatus(BestillingProgress progress, String status) {
