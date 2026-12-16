@@ -1,0 +1,8 @@
+query($navident: String!) {
+    ressurs(where: {navident: $navident}) {
+        navident
+        visningsnavn
+        epost
+        primaryTelefon
+    }
+}

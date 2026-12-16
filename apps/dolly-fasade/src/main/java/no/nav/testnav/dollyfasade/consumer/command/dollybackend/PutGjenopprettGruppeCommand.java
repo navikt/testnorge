@@ -23,6 +23,7 @@ public class PutGjenopprettGruppeCommand implements Callable<Mono<RsBestillingSt
     private final WebClient webClient;
     private final Long gruppeId;
     private final List<String> miljoer;
+    private final String userid;
     private final String token;
 
     @Override
@@ -35,6 +36,7 @@ public class PutGjenopprettGruppeCommand implements Callable<Mono<RsBestillingSt
                                 String.join(",", miljoer) : null))
                         .build(gruppeId))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToMono(RsBestillingStatus.class)
                 .doOnError(WebClientError.logTo(log));

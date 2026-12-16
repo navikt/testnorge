@@ -20,11 +20,11 @@ import static no.nav.dolly.domain.CommonKeysAndUtils.HEADER_NAV_CONSUMER_ID;
 @RequiredArgsConstructor
 public class DeleteFullmaktDataCommand implements Callable<Mono<HttpStatusCode>> {
 
-    private static final String DELETE_FULLMAKT_URL = "/fullmakt/api/fullmakt/{fullmaktId}";
+    private static final String DELETE_FULLMAKT_URL = "/fullmakt/api/v2/ekstern/fullmakt/{fullmaktUuid}";
 
     private final WebClient webClient;
     private final String ident;
-    private final Integer fullmaktId;
+    private final String fullmaktUuid;
     private final String token;
 
     public Mono<HttpStatusCode> call() {
@@ -32,7 +32,7 @@ public class DeleteFullmaktDataCommand implements Callable<Mono<HttpStatusCode>>
                 .delete()
                 .uri(uriBuilder -> uriBuilder
                         .path(DELETE_FULLMAKT_URL)
-                        .build(fullmaktId))
+                        .build(fullmaktUuid))
                 .header(HEADER_NAV_CALL_ID, RequestHeaderUtil.getNavCallId())
                 .header(HEADER_NAV_CONSUMER_ID, CONSUMER)
                 .header("fnr", ident)

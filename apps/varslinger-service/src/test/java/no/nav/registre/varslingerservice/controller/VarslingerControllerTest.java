@@ -89,10 +89,10 @@ class VarslingerControllerTest {
     }
 
     @Test
-    void deleteNonexistingWarning()
+    void shouldReturnNotFoundWhenDeletingUnknownWarning()
             throws Exception {
         mvc.perform(delete("/api/v1/varslinger/{id}", "some-nonexisting-id"))
-                .andExpect(status().isOk());
+                .andExpect(status().isNotFound());
     }
 
     @Test

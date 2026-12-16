@@ -18,6 +18,7 @@ public class GetMalBestillingerBrukerIdCommand implements Callable<Flux<RsMalBes
 
     private final WebClient webClient;
     private final String brukerId;
+    private final String userid;
     private final String token;
 
     @Override
@@ -28,6 +29,7 @@ public class GetMalBestillingerBrukerIdCommand implements Callable<Flux<RsMalBes
                         .path(DOLLY_MAL_BESTILLING_BRUKER_ID_URL)
                         .build(brukerId))
                 .headers(WebClientHeader.bearer(token))
+                .headers(WebClientHeader.userid(userid))
                 .retrieve()
                 .bodyToFlux(RsMalBestilling.class)
                 .retryWhen(WebClientError.is5xxException())

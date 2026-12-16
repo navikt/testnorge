@@ -17,60 +17,39 @@ import Paaske from '@/components/ui/background/backgrounds/Paaske.svg'
 import Sommer from '@/components/ui/background/backgrounds/Sommer.svg'
 // @ts-ignore
 import Faarikaal from '@/components/ui/background/backgrounds/Faarikaal.svg'
+
 import '@/snow.scss'
 import '@/rain.scss'
 import '@/flowers.scss'
 import { NEDBOER_TYPE, useWeatherFyrstikkAlleen } from '@/utils/hooks/useWeather'
 import * as _ from 'lodash-es'
+import {
+	getSesong,
+	getSesongBakgrunnsfarge,
+	isChristmas,
+	isEaster,
+	Sesong,
+} from '@/components/ui/background/sesong'
 
-const month = new Date().getMonth() // Ulik de andre, Januar=0, Februar=1...
-const day = new Date().getDate()
-const weekDay = new Date().getDay()
-
-const isHalloween = (month === 9 && day > 14) || (month === 10 && day === 0)
-const isSpring = month >= 2 && month <= 4
-const isSummer = month >= 5 && month <= 7
-const isFall = month >= 8 && month <= 10
-const isWinter = month === 0 || month === 1
-const isChristmas = month === 11
-const isEaster = (month === 2 && day >= 30) || (month === 3 && day <= 6)
-const isFaarikaal = month === 8 && day > 23 && weekDay === 4
+const bakgrunnsbilder: Record<Sesong, string> = {
+	paaske: Paaske,
+	vaar: Spring,
+	sommer: Sommer,
+	halloween: Halloween,
+	faarikaal: Faarikaal,
+	hoest: Fall,
+	vinter: Winter,
+	jul: Christmas,
+	standard: Default,
+}
 
 const DefaultBackground = styled.div`
-	background-image: url(${() => {
-		if (isEaster) {
-			return Paaske
-		} else if (isSpring) {
-			return Spring
-		} else if (isSummer) {
-			return Sommer
-		} else if (isHalloween) {
-			return Halloween
-		} else if (isFaarikaal) {
-			return Faarikaal
-		} else if (isFall) {
-			return Fall
-		} else if (isWinter) {
-			return Winter
-		} else if (isChristmas) {
-			return Christmas
-		}
-		return Default
-	}});
+	background-image: url(${() => bakgrunnsbilder[getSesong()]});
 	background-size: 100%;
 	overflow: hidden;
 	background-repeat: no-repeat;
 	background-position: center bottom;
-	background-color: ${() => {
-		if (isHalloween) {
-			return '#c0b2d2'
-		} else if (isWinter) {
-			return '#0C6B99'
-		} else if (isChristmas) {
-			return '#005077'
-		}
-		return '#cce4ee'
-	}};
+	background-color: ${() => getSesongBakgrunnsfarge()};
 `
 
 const animateNedboer = (millimeterNedboer: number, nedBoerType: NEDBOER_TYPE) => {

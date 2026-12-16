@@ -1,7 +1,7 @@
 package no.nav.testnav.dollyfasade.consumer;
 
 import jakarta.validation.Valid;
-import lombok.extern.slf4j.Slf4j;
+import no.nav.dolly.libs.security.config.ReactiveRequestContext;
 import no.nav.testnav.dollyfasade.config.Consumers;
 import no.nav.testnav.dollyfasade.consumer.command.identpool.IdentpoolValidatorCommand;
 import no.nav.testnav.libs.dto.identpool.v2.ValideringFlereRequestDTO;
@@ -15,7 +15,8 @@ import reactor.core.publisher.Flux;
 
 import java.util.List;
 
-@Slf4j
+import static no.nav.testnav.libs.reactivecore.web.WebClientHeader.USER_ID;
+
 @Service
 public class IdentpoolConsumer {
 
@@ -39,7 +40,11 @@ public class IdentpoolConsumer {
     public Flux<ValideringResponseDTO> validerflere(@Valid @RequestBody List<String> identer) {
 
         var request = new ValideringFlereRequestDTO(String.join(",", identer));
-        return tokenService.exchange(serverProperties)
-                .flatMapMany(token -> new IdentpoolValidatorCommand(webClient, request, token.getTokenValue()).call());
+
+        return ReactiveRequestContext.getContext()
+                .flatMapMany(context -> tokenService.exchange(serverProperties)
+                                .flatMapMany(token -> new IdentpoolValidatorCommand(webClient, request,
+                                        context.getHeaders().getFirst(USER_ID),
+                                        token.getTokenValue()).call()));
     }
 }

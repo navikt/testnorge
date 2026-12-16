@@ -7,6 +7,7 @@ import no.nav.dolly.bestilling.pdldata.PdlDataConsumer;
 import no.nav.dolly.bestilling.personservice.PersonServiceClient;
 import no.nav.dolly.domain.jpa.Bestilling;
 import no.nav.dolly.domain.jpa.BestillingProgress;
+import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.exceptions.DollyFunctionalException;
@@ -39,6 +40,7 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 @Service
 public class OpprettPersonerByKriterierService extends DollyBestillingService {
 
+    private final CounterCustomRegistry counterCustomRegistry;
     private final PersonServiceClient personServiceClient;
 
     public OpprettPersonerByKriterierService(
@@ -56,14 +58,14 @@ public class OpprettPersonerByKriterierService extends DollyBestillingService {
             PdlDataConsumer pdlDataConsumer,
             PersonServiceClient personServiceClient,
             TestgruppeRepository testgruppeRepository,
-            TransactionHelperService transactionHelperService
+            TransactionHelperService transactionHelperService,
+            TransaksjonMappingRepository transaksjonMappingRepository
     ) {
         super(
                 bestillingProgressRepository,
                 bestillingRepository,
                 bestillingService,
                 cacheManager,
-                counterCustomRegistry,
                 errorStatusDecoder,
                 identService,
                 jsonMapper,
@@ -72,8 +74,10 @@ public class OpprettPersonerByKriterierService extends DollyBestillingService {
                 openSearchService,
                 pdlDataConsumer,
                 testgruppeRepository,
-                transactionHelperService
+                transactionHelperService,
+                transaksjonMappingRepository
         );
+        this.counterCustomRegistry = counterCustomRegistry;
         this.personServiceClient = personServiceClient;
     }
 

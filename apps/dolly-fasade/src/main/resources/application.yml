@@ -21,7 +21,11 @@ spring:
       - Hente en oversikt over bestillingsmaler
       - Hente informasjon om pålogget bruker
 
-      Tilgang krever et Entra ID-token for nav.no-tenant.
+      Tilgang krever et Entra ID-token for nav.no tenant. 
+      
+      Hvis sikkerhetstoken mangler brukeridentifikasjon må request header også inneholde "Nav-Ident" med navident for utførende bruker. Dette vil bli assosiert med pålogget bruker.
+      
+      For tilgang med trygdeetaten.no tenant utfør kallet gjennom vår dolly-fasade-proxy, som håndterer token exchange.
   config:
     import: "dolly-application.yml"
   security:
@@ -31,15 +35,12 @@ spring:
           issuer-uri: ${AZURE_OPENID_CONFIG_ISSUER}
   main:
     allow-bean-definition-overriding: true
-
-
-management:
-  health:
-    elasticsearch:
-      enabled: false
-
-spring.jmx.enabled: true
-server.tomcat.mbeanregistry.enabled: true
+  web:
+    error:
+      include-message: always
+  tomcat:
+    mbeanregistry:
+      enabled: true
 
 consumers:
   ident-pool:
@@ -72,3 +73,8 @@ consumers:
     namespace: dolly
     name: testnav-dolly-search-service
     url: http://testnav-dolly-search-service.dolly.svc.cluster.local
+  nom-api:
+    name: nom-api
+    namespace: nom
+    url: https://nom-api.intern.nav.no
+    cluster: prod-gcp

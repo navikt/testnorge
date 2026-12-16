@@ -5,8 +5,9 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import no.nav.testnav.libs.dto.identpool.v2.ValideringFlereRequestDTO;
+import no.nav.dolly.libs.security.config.ReactiveRequestContext;
 import no.nav.testnav.identpool.service.PersonnummerValidatorService;
+import no.nav.testnav.libs.dto.identpool.v2.ValideringFlereRequestDTO;
 import no.nav.testnav.libs.dto.identpool.v2.ValideringResponseDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.security.core.context.ReactiveSecurityContextHolder;
@@ -19,6 +20,9 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.util.NoSuchElementException;
+
+import static no.nav.testnav.libs.reactivecore.web.WebClientHeader.USER_ID;
 import static org.apache.commons.lang3.BooleanUtils.isTrue;
 
 @Slf4j
@@ -60,6 +64,14 @@ public class IdentValidatorController {
                 .map(JwtAuthenticationToken.class::cast)
                 .map(JwtAuthenticationToken::getTokenAttributes)
                 .mapNotNull(map -> (String) map.get("NAVident"))
-                .switchIfEmpty(Mono.just("Ukjent"));
+                .filter(StringUtils::isNotBlank)
+                .switchIfEmpty(ReactiveRequestContext.getContext()
+                        .mapNotNull(context -> context.getHeaders().getFirst(USER_ID))
+                        .filter(StringUtils::isNotBlank)
+                        .onErrorResume(NoSuchElementException.class, exception -> {
+                            log.warn("Request header {} ikke tilgjengelig for identifikasjon av bruker.", USER_ID, exception);
+                            return Mono.empty();
+                        })
+                        .defaultIfEmpty("Ukjent"));
     }
 }
