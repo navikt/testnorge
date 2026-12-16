@@ -31,7 +31,7 @@ class Aareg {
             return spec -> spec
                     .path("/aareg/%s/**".formatted(env.code))
                     .and()
-                    .method(HttpMethod.POST, HttpMethod.PUT)
+                    .method(HttpMethod.POST, HttpMethod.PUT, HttpMethod.DELETE)
                     .filters(f -> f
                             .stripPrefix(2)
                             .filter(authenticationFilter)

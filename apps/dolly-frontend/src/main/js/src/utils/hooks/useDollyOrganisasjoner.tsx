@@ -277,7 +277,7 @@ export const useArbeidsforhold = (ident: string, harAaregBestilling: boolean, mi
 	const miljoer = miljoe ? [miljoe] : (filteredEnvironments ?? [])
 	const shouldFetch = !!(ident && harAaregBestilling && miljoer.length > 0)
 
-	const { data, isLoading, error } = useSWR<Array<MiljoDataListe>, Error>(
+	const { data, isLoading, error, mutate } = useSWR<Array<MiljoDataListe>, Error>(
 		shouldFetch ? [getArbeidsforholdUrl(miljoer), { 'Nav-Personident': ident }] : null,
 		([urlList, headers]: [ReturnType<typeof getArbeidsforholdUrl>, Record<string, string>]) =>
 			multiFetcherAareg(urlList, headers),
@@ -285,6 +285,7 @@ export const useArbeidsforhold = (ident: string, harAaregBestilling: boolean, mi
 
 	return {
 		arbeidsforhold: data?.sort?.((a, b) => a.miljo.localeCompare(b.miljo)),
+		muterArbeidsforhold: mutate,
 		loading: isLoading,
 		error: error,
 	}
