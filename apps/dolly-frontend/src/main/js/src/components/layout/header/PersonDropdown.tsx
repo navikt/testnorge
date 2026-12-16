@@ -36,6 +36,7 @@ export const PersonDropdown = () => {
 		)
 	const gruppe =
 		aktivGruppe.gruppe && !aktivGruppe.gruppe.erLaast ? aktivGruppe.gruppe : nyesteAapneGruppe
+	
 	const harIngenGrupper =
 		!gruppeId &&
 		!egneGrupper.loading &&
