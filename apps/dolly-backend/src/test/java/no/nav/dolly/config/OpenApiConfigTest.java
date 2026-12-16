@@ -31,9 +31,19 @@ class OpenApiConfigTest {
             var schemaName = subtype.value().getAnnotation(io.swagger.v3.oas.annotations.media.Schema.class).name();
             assertThat(schemas).containsKey(schemaName);
             Schema<?> schema = schemas.get(schemaName);
+            assertThat(schema.getTitle()).as(schemaName).isEqualTo(schemaName);
             var type = schema.getProperties().get("type");
+            assertThat(type.getDescription()).isEqualTo("Alltid \"" + subtype.name() + "\"");
             assertThat(type.getExample()).as(schemaName).isEqualTo(subtype.name());
             assertThat(type.getEnum()).isEqualTo(List.of(subtype.name()));
+            assertThat(schema.getAllOf()).as(schemaName).anySatisfy(part -> {
+                Schema<?> composedSchema = part;
+                assertThat(composedSchema.getProperties()).containsKey("type");
+                var composedType = composedSchema.getProperties().get("type");
+                assertThat(composedType.getDescription()).isEqualTo("Alltid \"" + subtype.name() + "\"");
+                assertThat(composedType.getExample()).isEqualTo(subtype.name());
+                assertThat(composedType.getEnum()).isEqualTo(List.of(subtype.name()));
+            });
         }
 
         Schema<?> kjoeretoey = schemas.get("Kjoeretoey");
