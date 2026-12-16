@@ -4,7 +4,7 @@ import { FormSelect } from '@/components/ui/form/inputs/select/Select'
 import { FormTextInput } from '@/components/ui/form/inputs/textInput/TextInput'
 import { Hjelpetekst } from '@/components/hjelpetekst/Hjelpetekst'
 
-export const KjoeretoeyArrayForm = ({ path }) => (
+export const SpesifiseringArrayForm = ({ path }) => (
 	<FormDollyFieldArray
 		name={path}
 		header="Spesifisering"

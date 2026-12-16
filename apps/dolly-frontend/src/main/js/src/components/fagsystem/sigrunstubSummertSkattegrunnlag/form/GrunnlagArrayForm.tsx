@@ -1,6 +1,6 @@
 import { FormDollyFieldArray } from '@/components/ui/form/fieldArray/DollyFieldArray'
 import { getInitialGrunnlag } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/Form'
-import { KjoeretoeyArrayForm } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/KjoeretoeyArrayForm'
+import { SpesifiseringArrayForm } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/SpesifiseringArrayForm'
 import { FormSelect } from '@/components/ui/form/inputs/select/Select'
 import { FormTextInput } from '@/components/ui/form/inputs/textInput/TextInput'
 
@@ -38,7 +38,7 @@ export const GrunnlagArrayForm = ({ path, header }) => (
 				/>
 				<FormTextInput name={`${grunnlagPath}.beloep`} label="Beløp" type={'number'} />
 
-				<KjoeretoeyArrayForm path={`${grunnlagPath}.spesifisering`} />
+				<SpesifiseringArrayForm path={`${grunnlagPath}.spesifisering`} />
 			</div>
 		)}
 	</FormDollyFieldArray>

@@ -2,7 +2,7 @@ import { Vis } from '@/components/bestillingsveileder/VisAttributt'
 import Panel from '@/components/ui/panel/Panel'
 import { erForsteEllerTest, usePanelError } from '@/components/ui/form/formUtils'
 import { FormDollyFieldArray } from '@/components/ui/form/fieldArray/DollyFieldArray'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { ErrorBoundary } from '@/components/ui/appError/ErrorBoundary'
 import { useFormContext } from 'react-hook-form'
 import { validation } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/validation'
@@ -11,6 +11,7 @@ import { FormSelect } from '@/components/ui/form/inputs/select/Select'
 import { getYearRangeOptions } from '@/utils/DataFormatter'
 import { FormCheckbox } from '@/components/ui/form/inputs/checbox/Checkbox'
 import { DollyDatepicker } from '@/components/ui/form/inputs/datepicker/Datepicker'
+import { useSummertSkattegrunnlagVeiledning } from '@/utils/hooks/useSigrunstub'
 
 export const getInitialSummertSkattegrunnlag = () => {
 	return {
@@ -55,6 +56,16 @@ export const stadieKodeverk = 'Skattegrunnlag stadie'
 
 export const SigrunstubSummertSkattegrunnlagForm = () => {
 	const formMethods = useFormContext()
+	const { veiledning, error: veiledningError } = useSummertSkattegrunnlagVeiledning()
+
+	useEffect(() => {
+		if (veiledning) {
+			console.log('Summert skattegrunnlag veiledning: ', veiledning)
+		}
+		if (veiledningError) {
+			console.error('Feil ved henting av summert skattegrunnlag veiledning: ', veiledningError)
+		}
+	}, [veiledning, veiledningError])
 
 	return (
 		<Vis attributt={sigrunstubSummertSkattegrunnlagAttributt}>

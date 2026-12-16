@@ -60,6 +60,19 @@ export const useSummertSkattegrunnlag = (ident, harSummertSkattegrunnlag, retryC
 	}
 }
 
+export const useSummertSkattegrunnlagVeiledning = () => {
+	const { data, isLoading, error } = useSWRImmutable<any, Error>(
+		[`${getSigrunstubBaseUrl()}/v2/summertskattegrunnlag/veiledning`, { 'Nav-Call-Id': 'dolly' }],
+		([url, headers]) => fetcher(url, headers),
+	)
+
+	return {
+		veiledning: data,
+		loading: isLoading,
+		error: error,
+	}
+}
+
 export const useSekvensnummer = (ident) => {
 	const endpoint = `${getSigrunstubBaseUrl()}/sekvensnummer/${ident}`
 	const { data, error, isLoading } = useSWR(ident ? endpoint : null, (url) => fetcher(url))
