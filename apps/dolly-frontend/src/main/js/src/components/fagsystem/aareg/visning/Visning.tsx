@@ -16,6 +16,7 @@ import { formatDate } from '@/utils/DataFormatter'
 import React from 'react'
 import { getFagsystemTimeoutTitle } from '@/components/fagsystem/utils'
 import { InlineMessage } from '@navikt/ds-react'
+import { SlettArbeidsforhold } from './partials/SlettArbeidsforhold'
 
 type AaregVisningProps = {
 	ident?: string
@@ -26,6 +27,7 @@ type AaregVisningProps = {
 	bestillinger?: Array<any>
 	tilgjengeligMiljoe?: string
 	timedOutFagsystemer?: string[]
+	onArbeidsforholdSlettet?: () => unknown
 }
 
 type MiljoDataListe = {
@@ -36,6 +38,8 @@ type MiljoDataListe = {
 
 type ArbeidsforholdArray = {
 	data?: Array<Arbeidsforhold>
+	miljo?: string
+	onSlettet?: () => unknown
 }
 
 type Arbeidsforhold = {
@@ -48,6 +52,7 @@ type Arbeidsforhold = {
 	permisjonPermitteringer?: Array<unknown>
 	utenlandsopphold?: Array<unknown>
 	arbeidsforholdId: string
+	navArbeidsforholdId?: number
 	sporingsinformasjon?: { opprettetAv?: string }
 	varsler?: any[]
 }
@@ -75,7 +80,7 @@ export const sjekkManglerAaregData = (aaregData: Array<MiljoDataListe>) => {
 	)
 }
 
-const Arbeidsforhold = ({ data }: ArbeidsforholdArray) => {
+const Arbeidsforhold = ({ data, miljo, onSlettet }: ArbeidsforholdArray) => {
 	if (!data) return null
 	const sortedData = data
 		?.slice()
@@ -92,6 +97,16 @@ const Arbeidsforhold = ({ data }: ArbeidsforholdArray) => {
 			{(arbeidsforhold, idx) => (
 				<React.Fragment>
 					<div className="person-visning_content" key={idx}>
+						{miljo && onSlettet && arbeidsforhold.navArbeidsforholdId && (
+							<div style={{ marginLeft: 'auto', order: 1 }}>
+								<SlettArbeidsforhold
+									key={arbeidsforhold.navArbeidsforholdId}
+									miljo={miljo}
+									navArbeidsforholdId={arbeidsforhold.navArbeidsforholdId}
+									onSlettet={onSlettet}
+								/>
+							</div>
+						)}
 						<TitleValue title="Arbeidsforhold-ID" value={arbeidsforhold.arbeidsforholdId} />
 						{arbeidsforhold.ansettelsesperiode && (
 							<>
@@ -148,6 +163,7 @@ export const AaregVisning = ({
 	bestillinger,
 	tilgjengeligMiljoe,
 	timedOutFagsystemer = [],
+	onArbeidsforholdSlettet,
 }: AaregVisningProps) => {
 	const { bestilteMiljoer } = useBestilteMiljoer(bestillingIdListe, 'AAREG')
 	if (loading) return <Loading label="Laster Aareg-data" />
@@ -199,7 +215,7 @@ export const AaregVisning = ({
 						forsteMiljo={forsteMiljo}
 						data={filteredData || arbeidsforhold}
 					>
-						<Arbeidsforhold />
+						<Arbeidsforhold onSlettet={onArbeidsforholdSlettet} />
 					</MiljoTabs>
 				</ErrorBoundary>
 			)}

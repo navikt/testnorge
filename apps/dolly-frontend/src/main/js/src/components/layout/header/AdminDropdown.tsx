@@ -5,6 +5,7 @@ import {
 	FingerButtonIcon,
 	InformationSquareIcon,
 	LineGraphIcon,
+	SparklesIcon,
 	TenancyIcon,
 } from '@navikt/aksel-icons'
 import { ActionMenuWrapper, DropdownStyledLink } from './ActionMenuWrapper'
@@ -18,6 +19,7 @@ export const AdminDropdown = () => {
 			location?.pathname === '/orgtilgang' ||
 				location?.pathname === '/levendearbeidsforhold' ||
 				location?.pathname === '/infostriper' ||
+				location?.pathname === '/nyheter' ||
 				location?.pathname === '/dashboard' ||
 				location?.pathname === '/brukeradferd',
 		)
@@ -46,6 +48,10 @@ export const AdminDropdown = () => {
 			<PreloadableActionMenuItem route="/infostriper" style={{ color: '#212529' }}>
 				<InformationSquareIcon title="a11y-title" fontSize="1.5rem" />
 				<DropdownStyledLink href="/infostriper">Administrer infostriper</DropdownStyledLink>
+			</PreloadableActionMenuItem>
+			<PreloadableActionMenuItem route="/nyheter" style={{ color: '#212529' }}>
+				<SparklesIcon title="a11y-title" fontSize="1.5rem" />
+				<DropdownStyledLink href="/nyheter">Administrer nyheter</DropdownStyledLink>
 			</PreloadableActionMenuItem>
 		</ActionMenuWrapper>
 	)

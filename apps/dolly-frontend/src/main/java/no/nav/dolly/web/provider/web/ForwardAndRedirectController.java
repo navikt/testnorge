@@ -72,6 +72,7 @@ public class ForwardAndRedirectController {
                 .andRoute(RequestPredicates.GET("/orgtilgang/**"), indexHandler)
                 .andRoute(RequestPredicates.GET("/levendearbeidsforhold/**"), indexHandler)
                 .andRoute(RequestPredicates.GET("/infostriper/**"), indexHandler)
+                .andRoute(RequestPredicates.GET("/nyheter/**"), indexHandler)
                 .andRoute(RequestPredicates.GET("/nyansettelser/**"), indexHandler)
                 .andRoute(RequestPredicates.GET("/identvalidator/**"), indexHandler)
                 .andRoute(RequestPredicates.GET("/oversikt/**"), indexHandler);

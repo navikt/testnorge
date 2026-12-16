@@ -19,7 +19,7 @@ type Props = {
 	onCancel: Function
 }
 
-const validation = Yup.object().shape({
+export const gruppeValidation = Yup.object().shape({
 	navn: Yup.string().trim().required('Gi gruppen et navn').max(30, 'Maksimalt 30 bokstaver'),
 	hensikt: Yup.string()
 		.trim()
@@ -44,7 +44,7 @@ export const RedigerGruppe = ({ gruppeId, onCancel }: Props) => {
 	const formMethods = useForm({
 		mode: 'onChange',
 		defaultValues: initialValues,
-		resolver: yupResolver(validation),
+		resolver: yupResolver(gruppeValidation),
 	})
 
 	const handleCreateGruppe = () => {

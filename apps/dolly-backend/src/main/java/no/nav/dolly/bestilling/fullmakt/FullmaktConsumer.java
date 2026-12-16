@@ -66,11 +66,11 @@ public class FullmaktConsumer extends ConsumerStatus {
                         token.getTokenValue()).call());
     }
 
-    @Timed(name = "providers", tags = { "operation", "fullmakt_getData" })
-    public Mono<HttpStatusCode> deleteFullmaktData(String ident, Integer fullmaktId) {
+    @Timed(name = "providers", tags = { "operation", "fullmakt_deleteData" })
+    public Mono<HttpStatusCode> deleteFullmaktData(String ident, String fullmaktUuid) {
 
         return tokenService.exchange(serverProperties)
-                .flatMap(token -> new DeleteFullmaktDataCommand(webClient, ident, fullmaktId,
+                .flatMap(token -> new DeleteFullmaktDataCommand(webClient, ident, fullmaktUuid,
                         token.getTokenValue()).call());
     }
 

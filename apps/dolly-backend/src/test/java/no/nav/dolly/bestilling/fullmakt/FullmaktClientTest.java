@@ -17,6 +17,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
@@ -29,6 +30,7 @@ import static java.util.Collections.singletonList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -37,6 +39,7 @@ class FullmaktClientTest {
     private static final String NAVN = "Fornavn Etternavn";
     private static final String IDENT = "12345611111";
     private static final String RELASJON_IDENT = "12345622222";
+    private static final String FULLMAKT_UUID = "3f2c8f4e-1b7a-4c2e-9a51-2d6f0e8b7c11";
 
     @Mock
     private TransactionHelperService transactionHelperService;
@@ -98,5 +101,28 @@ class FullmaktClientTest {
                     assertEquals(NAVN, argumentCaptor.getValue().getFirst().getFullmektigsNavn());
                 })
                 .verifyComplete();
+    }
+
+    @Test
+    void shouldContinueDeletingFullmakterAfterMissingAndBlankUuids() {
+
+        var otherFullmaktUuid = "d343e37f-9f22-4ab0-80a4-96ddc3cdd245";
+
+        when(fullmaktConsumer.getFullmaktData(IDENT)).thenReturn(Flux.just(
+                FullmaktPostResponse.Fullmakt.builder().status("Internal Server Error").build(),
+                FullmaktPostResponse.Fullmakt.builder().fullmaktUuid(" ").build(),
+                FullmaktPostResponse.Fullmakt.builder().fullmaktId(1).fullmaktUuid(FULLMAKT_UUID).build()));
+        when(fullmaktConsumer.getFullmaktData(RELASJON_IDENT)).thenReturn(Flux.just(
+                FullmaktPostResponse.Fullmakt.builder().fullmaktUuid(otherFullmaktUuid).build()));
+        when(fullmaktConsumer.deleteFullmaktData(IDENT, FULLMAKT_UUID)).thenReturn(Mono.just(HttpStatus.NO_CONTENT));
+        when(fullmaktConsumer.deleteFullmaktData(RELASJON_IDENT, otherFullmaktUuid)).thenReturn(Mono.just(HttpStatus.NO_CONTENT));
+
+        fullmaktClient.release(List.of(IDENT, RELASJON_IDENT));
+
+        verify(fullmaktConsumer).getFullmaktData(IDENT);
+        verify(fullmaktConsumer).getFullmaktData(RELASJON_IDENT);
+        verify(fullmaktConsumer).deleteFullmaktData(IDENT, FULLMAKT_UUID);
+        verify(fullmaktConsumer).deleteFullmaktData(RELASJON_IDENT, otherFullmaktUuid);
+        verifyNoMoreInteractions(fullmaktConsumer);
     }
 }

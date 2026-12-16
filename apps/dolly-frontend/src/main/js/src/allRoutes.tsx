@@ -7,6 +7,7 @@ import { Bestillingsveileder } from '@/components/bestillingsveileder/Bestilling
 const OrganisasjonTenorSoekPage = lazyWithPreload(
 	() => import('@/pages/organisasjoner/OrganisasjonTenorSoek/OrganisasjonTenorSoekPage'),
 )
+const HjemPage = lazyWithPreload(() => import('@/pages/hjem/HjemPage'))
 const NyansettelserPage = lazyWithPreload(() => import('@/pages/nyansettelser/NyansettelserPage'))
 const GruppeOversikt = lazyWithPreload(() => import('@/pages/gruppeOversikt/GruppeOversikt'))
 const Organisasjon = lazyWithPreload(() => import('@/pages/organisasjoner/Organisasjoner'))
@@ -21,6 +22,9 @@ const LevendeArbeidsforholdPage = lazyWithPreload(
 )
 const InfostripePage = lazyWithPreload(
 	() => import('@/pages/adminPages/dollyInfostriper/DollyInfostripePage'),
+)
+const NyheterPage = lazyWithPreload(
+	() => import('@/pages/adminPages/dollyNyheter/DollyNyheterPage'),
 )
 const ApiOversiktPage = lazyWithPreload(() => import('@/pages/apiOversikt/ApiOversiktPage'))
 const TeamOversiktPage = lazyWithPreload(() => import('@/pages/teamOversikt/TeamOversiktPage'))
@@ -40,7 +44,7 @@ const allRoutes = [
 		handle: {
 			crumb: () => 'Hjem',
 		},
-		element: () => <Navigate to="/gruppe" />,
+		element: HjemPage,
 	},
 	{
 		path: '/gruppe',
@@ -139,6 +143,11 @@ const allRoutes = [
 		path: '/infostriper',
 		handle: { crumb: () => 'Dolly infostriper' },
 		element: InfostripePage,
+	},
+	{
+		path: '/nyheter',
+		handle: { crumb: () => 'Administrer nyheter' },
+		element: NyheterPage,
 	},
 	{
 		path: '/dashboard',

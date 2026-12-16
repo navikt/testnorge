@@ -179,6 +179,7 @@ const PersonVisning = (props: PersonVisningProps) => {
 		loading: loadingAareg,
 		arbeidsforhold,
 		error: aaregError,
+		muterArbeidsforhold,
 	} = useArbeidsforhold(
 		ident.ident,
 		harAaregBestilling(bestillingerFagsystemer) || ident?.master === 'PDL',
@@ -707,6 +708,7 @@ const PersonVisning = (props: PersonVisningProps) => {
 						bestillinger={bestillingListe}
 						tilgjengeligMiljoe={tilgjengeligMiljoe}
 						timedOutFagsystemer={timedOutFagsystemer}
+						onArbeidsforholdSlettet={iLaastGruppe ? undefined : () => muterArbeidsforhold()}
 					/>
 				)}
 				<SigrunstubPensjonsgivendeVisning

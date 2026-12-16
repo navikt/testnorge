@@ -165,5 +165,5 @@ test('should handle new BankID user flow', async ({ page }) => {
 
 	await page.getByRole('button', { name: 'Gå videre til Dolly' }).click()
 
-	await expect(page).toHaveURL('/gruppe')
+	await expect(page).toHaveURL('/')
 })
