@@ -32,6 +32,7 @@ import static no.nav.dolly.bestilling.aareg.util.AaregUtility.getMaxArbeidsforho
 import static no.nav.dolly.bestilling.aareg.util.AaregUtility.isEqualArbeidsforhold;
 import static no.nav.dolly.bestilling.aareg.util.AaregUtility.isNyttArbeidsforhold;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.getInfoVenter;
+import static no.nav.dolly.util.EnvironmentValidationUtil.validateEnvironments;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Slf4j
@@ -48,6 +49,13 @@ public class AaregClient implements ClientRegister {
     private final ErrorStatusDecoder errorStatusDecoder;
     private final MapperFacade mapperFacade;
     private final TransactionHelperService transactionHelperService;
+
+    @Override
+    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+        return validateEnvironments(bestilling,
+                bestilling.getAareg().stream().anyMatch(aareg -> nonNull(aareg.getArbeidsgiver())),
+                "arbeidsforhold i Aareg");
+    }
 
     @Override
     public Mono<BestillingProgress> gjenopprett(RsDollyUtvidetBestilling bestilling, DollyPerson dollyPerson, BestillingProgress progress) {

@@ -3,7 +3,11 @@ package no.nav.dolly.bestilling.arenaforvalter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.bestilling.ClientRegister;
-import no.nav.dolly.bestilling.arenaforvalter.service.*;
+import no.nav.dolly.bestilling.arenaforvalter.service.ArenaAap115Service;
+import no.nav.dolly.bestilling.arenaforvalter.service.ArenaAapService;
+import no.nav.dolly.bestilling.arenaforvalter.service.ArenaBrukerService;
+import no.nav.dolly.bestilling.arenaforvalter.service.ArenaDagpengerService;
+import no.nav.dolly.bestilling.arenaforvalter.service.ArenaStansYtelseService;
 import no.nav.dolly.bestilling.arenaforvalter.utils.ArenaEksisterendeVedtakUtil;
 import no.nav.dolly.config.ApplicationConfig;
 import no.nav.dolly.domain.jpa.BestillingProgress;
@@ -23,8 +27,14 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.nonNull;
-import static no.nav.dolly.bestilling.arenaforvalter.utils.ArenaStatusUtil.*;
+import static no.nav.dolly.bestilling.arenaforvalter.utils.ArenaStatusUtil.AAP;
+import static no.nav.dolly.bestilling.arenaforvalter.utils.ArenaStatusUtil.AAP115;
+import static no.nav.dolly.bestilling.arenaforvalter.utils.ArenaStatusUtil.ANDREFEIL;
+import static no.nav.dolly.bestilling.arenaforvalter.utils.ArenaStatusUtil.BRUKER;
+import static no.nav.dolly.bestilling.arenaforvalter.utils.ArenaStatusUtil.DAGPENGER;
+import static no.nav.dolly.bestilling.arenaforvalter.utils.ArenaStatusUtil.fmtResponse;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.getInfoVenter;
+import static no.nav.dolly.util.EnvironmentValidationUtil.validateEnvironments;
 
 @Slf4j
 @Service
@@ -43,6 +53,11 @@ public class ArenaForvalterClient implements ClientRegister {
     private final ArenaForvalterConsumer arenaForvalterConsumer;
     private final ArenaStansYtelseService arenaStansYtelseService;
     private final TransactionHelperService transactionHelperService;
+
+    @Override
+    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+        return validateEnvironments(bestilling, nonNull(bestilling.getArenaforvalter()), "Arena-data");
+    }
 
     @Override
     public Mono<BestillingProgress> gjenopprett(RsDollyUtvidetBestilling bestilling, DollyPerson dollyPerson, BestillingProgress progress) {

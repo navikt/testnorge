@@ -29,6 +29,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
@@ -190,6 +191,11 @@ public class InntektstubClient implements ClientRegister {
 
         inntektstubConsumer.deleteInntekter(identer)
                 .subscribe(_ -> log.info("Slettet identer fra Inntektstub"));
+    }
+
+    @Override
+    public Set<String> getBestillingsfelter() {
+        return Set.of("inntekter", "inntektstub");
     }
 
     @Override

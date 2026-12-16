@@ -41,6 +41,7 @@ import static java.util.Collections.emptySet;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.getInfoVenter;
+import static no.nav.dolly.util.EnvironmentValidationUtil.validateEnvironments;
 import static org.apache.commons.lang3.BooleanUtils.isTrue;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
@@ -63,6 +64,13 @@ public class InstdataClient implements ClientRegister {
     private final TransactionHelperService transactionHelperService;
     private final TransaksjonMappingRepository transaksjonMappingRepository;
     private final BestillingRepository bestillingRepository;
+
+    @Override
+    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+        return validateEnvironments(bestilling,
+                !bestilling.getInstdata().isEmpty() || nonNull(bestilling.getInstdataKdi()),
+                "institusjonsopphold eller fengselsopphold");
+    }
 
     @Override
     public Mono<BestillingProgress> gjenopprett(RsDollyUtvidetBestilling bestilling, DollyPerson dollyPerson, BestillingProgress progress) {
@@ -290,11 +298,11 @@ public class InstdataClient implements ClientRegister {
                                         .zipWith(Mono.just(status)))
                                 .map(Tuple2::getT2);
                     } else {
-                        return (!newInstdata.isEmpty() ? saveTransaksjonId(newInstdata.stream()
-                                        .map(InstdataDTO::getOppholdId)
-                                        .collect(Collectors.toSet()),
-                                instdata.getFirst().getNorskident(), miljoe, bestillingId) :
-                                Mono.just(new TransaksjonMapping()))
+                        return (newInstdata.isEmpty() ? Mono.just(new TransaksjonMapping()) :
+                                saveTransaksjonId(newInstdata.stream()
+                                                .map(InstdataDTO::getOppholdId)
+                                                .collect(Collectors.toSet()),
+                                        instdata.getFirst().getNorskident(), miljoe, bestillingId))
                                 .map(_ -> "%s:oppholdId=1$OK".formatted(miljoe));
                     }
                 });

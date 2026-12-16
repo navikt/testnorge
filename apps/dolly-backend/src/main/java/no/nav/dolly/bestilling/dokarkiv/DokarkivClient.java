@@ -42,6 +42,7 @@ import static java.util.Objects.nonNull;
 import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.DOKARKIV;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.encodeStatus;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.getInfoVenter;
+import static no.nav.dolly.util.EnvironmentValidationUtil.validateEnvironments;
 import static org.apache.commons.lang3.BooleanUtils.isFalse;
 import static org.apache.commons.lang3.BooleanUtils.isTrue;
 import static org.apache.commons.lang3.StringUtils.isBlank;
@@ -65,6 +66,11 @@ public class DokarkivClient implements ClientRegister {
     private final SafConsumer safConsumer;
     private final TransactionHelperService transactionHelperService;
     private final TransaksjonMappingService transaksjonMappingService;
+
+    @Override
+    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+        return validateEnvironments(bestilling, !bestilling.getDokarkiv().isEmpty(), "dokumenter i Dokarkiv");
+    }
 
     @Override
     public Mono<BestillingProgress> gjenopprett(RsDollyUtvidetBestilling bestilling, DollyPerson dollyPerson, BestillingProgress progress) {
