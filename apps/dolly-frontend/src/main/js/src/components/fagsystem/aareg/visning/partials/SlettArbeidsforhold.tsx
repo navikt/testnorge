@@ -20,7 +20,7 @@ export const SlettArbeidsforhold = ({
 		setSletter(true)
 		setFeilmelding('')
 		const response = await Request.delete(
-			`/dolly-backend/api/v1/aareg/${miljo}/arbeidsforhold/${navArbeidsforholdId}`,
+			`/testnav-dolly-proxy/aareg/${miljo}/api/v1/arbeidsforhold/${navArbeidsforholdId}`,
 		).catch(() => null)
 		setSletter(false)
 		if (!response?.ok) {

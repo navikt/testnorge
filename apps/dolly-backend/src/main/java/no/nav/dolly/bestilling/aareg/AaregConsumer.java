@@ -2,7 +2,6 @@ package no.nav.dolly.bestilling.aareg;
 
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.bestilling.ConsumerStatus;
-import no.nav.dolly.bestilling.aareg.command.ArbeidsforholdDeleteCommand;
 import no.nav.dolly.bestilling.aareg.command.ArbeidsforholdGetCommand;
 import no.nav.dolly.bestilling.aareg.command.ArbeidsforholdPostCommand;
 import no.nav.dolly.bestilling.aareg.command.ArbeidsforholdPutCommand;
@@ -68,14 +67,6 @@ public class AaregConsumer extends ConsumerStatus {
         return tokenService.exchange(serverProperties)
                 .flatMap(token ->
                         new ArbeidsforholdGetCommand(webClient, miljoe, ident, token.getTokenValue()).call());
-    }
-
-    @Timed(name = "providers", tags = {"operation", "aareg_slettArbeidforhold"})
-    public Mono<Void> slettArbeidsforhold(String miljoe, long navArbeidsforholdId) {
-
-        return tokenService.exchange(serverProperties)
-                .flatMap(token ->
-                        new ArbeidsforholdDeleteCommand(webClient, miljoe, navArbeidsforholdId, token.getTokenValue()).call());
     }
 
     @Timed(name = "providers", tags = {"operation", "aareg_slettArbeidforholdPerson"})

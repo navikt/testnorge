@@ -22,7 +22,7 @@ describe('SlettArbeidsforhold', () => {
 		await bekreftSletting()
 
 		expect(Request.delete).toHaveBeenCalledExactlyOnceWith(
-			'/dolly-backend/api/v1/aareg/q1/arbeidsforhold/123',
+			'/testnav-dolly-proxy/aareg/q1/api/v1/arbeidsforhold/123',
 		)
 		await vi.waitFor(() => expect(onSlettet).toHaveBeenCalledOnce())
 	})
