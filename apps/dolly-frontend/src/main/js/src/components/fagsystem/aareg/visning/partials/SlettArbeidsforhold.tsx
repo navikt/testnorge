@@ -34,11 +34,15 @@ export const SlettArbeidsforhold = ({
 		<div>
 			<BekreftSlettDialog
 				tittel="Er du sikker på at du vil slette arbeidsforholdet?"
-				beskrivelse={`Du er i ferd med å slette arbeidsforholdet fra Aa-registeret i ${miljo}. Denne handlingen kan ikke angres.`}
+				beskrivelse={`Du er i ferd med å slette arbeidsforholdet fra Aa-registeret i ${miljo}. Arbeidsforholdet legges inn igjen hvis personen gjenopprettes.`}
 				onBekreft={slett}
 				disabled={sletter}
 			/>
-			{feilmelding && <div className="error-message">{feilmelding}</div>}
+			{feilmelding && (
+				<div className="error-message" role="alert">
+					{feilmelding}
+				</div>
+			)}
 		</div>
 	)
 }

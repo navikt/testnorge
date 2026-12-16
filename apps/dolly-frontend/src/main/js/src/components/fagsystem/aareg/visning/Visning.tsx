@@ -100,6 +100,7 @@ const Arbeidsforhold = ({ data, miljo, onSlettet }: ArbeidsforholdArray) => {
 						{miljo && onSlettet && arbeidsforhold.navArbeidsforholdId && (
 							<div style={{ marginLeft: 'auto', order: 1 }}>
 								<SlettArbeidsforhold
+									key={arbeidsforhold.navArbeidsforholdId}
 									miljo={miljo}
 									navArbeidsforholdId={arbeidsforhold.navArbeidsforholdId}
 									onSlettet={onSlettet}

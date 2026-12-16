@@ -58,4 +58,4 @@ I personvisningen kan brukeren slette ett arbeidsforhold i miljøet som vises. F
 
 Ved sletting av en ident eller gruppe sletter `AaregClient.release` arbeidsforholdene til personen i `q1`, `q2` og `q4`, slik de andre fagsystemene rydder i `release`. Aa-registeret kan da også fjerne tilknyttede testarbeidsforhold i andre roller og via historiske identer. Feil i Aa-registeret stopper ikke den lokale slettingen.
 
-Begge kallene går via skriveruten for Aareg i `testnav-dolly-proxy`. Slettede arbeidsforhold kan ikke gjenopprettes.
+Begge kallene går via skriveruten for Aareg i `testnav-dolly-proxy`. Gjenoppretting av personen legger arbeidsforholdene fra bestillingene inn igjen.

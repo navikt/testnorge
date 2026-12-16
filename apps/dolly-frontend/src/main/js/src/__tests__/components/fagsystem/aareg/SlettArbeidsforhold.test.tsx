@@ -34,7 +34,9 @@ describe('SlettArbeidsforhold', () => {
 
 		await bekreftSletting()
 
-		expect(await screen.findByText(/Kunne ikke slette arbeidsforholdet/)).toBeTruthy()
+		expect((await screen.findByRole('alert')).textContent).toMatch(
+			/Kunne ikke slette arbeidsforholdet/,
+		)
 		expect(onSlettet).not.toHaveBeenCalled()
 	})
 })
