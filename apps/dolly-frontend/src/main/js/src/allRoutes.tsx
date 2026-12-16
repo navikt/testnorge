@@ -71,6 +71,13 @@ const allRoutes = [
 		element: Bestillingsveileder,
 	},
 	{
+		path: '/bestilling',
+		handle: {
+			crumb: () => 'Opprett personer',
+		},
+		element: Bestillingsveileder,
+	},
+	{
 		path: '/organisasjoner',
 		handle: {
 			crumb: () => 'Organisasjoner',

@@ -68,6 +68,7 @@ import {
 	ThumbUpFillIcon,
 	WrenchIcon,
 	XMarkIcon,
+	BriefcaseIcon,
 } from '@navikt/aksel-icons'
 
 import ProblemTriangle from '@/assets/icons/custom/ProblemTriangle.svg?raw'
@@ -190,6 +191,7 @@ export const icons = {
 	'file-code': FileCodeIcon,
 	cv: FileTextIcon,
 	ansettelse: PersonPlusIcon,
+	'briefcase': BriefcaseIcon,
 	'rediger-person': PersonPencilIcon,
 	salesforce: CloudIcon,
 }

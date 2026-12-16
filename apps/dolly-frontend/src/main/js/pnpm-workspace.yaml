@@ -3,8 +3,5 @@ allowBuilds:
   esbuild: true
 minimumReleaseAge: 2880
 
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-
 overrides:
   'minimatch@>=7.0.0 <11.0.1': ^11.0.1

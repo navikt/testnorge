@@ -25,6 +25,7 @@ export const Bestillingsveileder = () => {
 	const { gruppeId }: any = useParams()
 	const erOrganisasjon = location?.state?.opprettOrganisasjon
 	const importPersoner = location?.state?.importPersoner
+	const bestillingUtenGruppe = location?.pathname === '/bestilling'
 
 	const defaultState = { antall: '1', identtype: 'FNR', id2032: false, mal: null }
 	const effectiveState = location.state ?? defaultState
@@ -78,7 +79,7 @@ export const Bestillingsveileder = () => {
 		}
 	}, [navigateRoot])
 
-	if (!erOrganisasjon && !gruppeId && !importPersoner) {
+	if (!erOrganisasjon && !gruppeId && !importPersoner && !bestillingUtenGruppe) {
 		setNavigateRoot(true)
 		return null
 	}
