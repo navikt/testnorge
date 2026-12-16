@@ -1,13 +1,18 @@
 package no.nav.dolly.config;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.info.License;
+import io.swagger.v3.oas.models.media.StringSchema;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering.Spesifisering;
 import no.nav.testnav.libs.reactivecore.config.ApplicationProperties;
+import org.springdoc.core.customizers.OpenApiCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.server.ServerWebExchange;
@@ -16,10 +21,34 @@ import org.springframework.web.server.WebFilterChain;
 import reactor.core.publisher.Mono;
 
 import java.util.Arrays;
+import java.util.List;
+
+import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
 
 
 @Configuration
 public class OpenApiConfig implements WebFilter {
+
+    @Bean
+    public OpenApiCustomizer sigrunstubSpesifiseringTypes() {
+        return openApi -> {
+            if (isNull(openApi.getComponents()) || isNull(openApi.getComponents().getSchemas())) {
+                return;
+            }
+
+            var schemas = openApi.getComponents().getSchemas();
+            for (var subtype : Spesifisering.class.getAnnotation(JsonSubTypes.class).value()) {
+                var schemaName = subtype.value().getAnnotation(Schema.class).name();
+                var schema = schemas.get(schemaName);
+                if (nonNull(schema)) {
+                    schema.addProperty("type", new StringSchema()
+                            ._enum(List.of(subtype.name()))
+                            .example(subtype.name()));
+                }
+            }
+        };
+    }
 
     @Bean
     public OpenAPI openApi(ApplicationProperties applicationProperties) {

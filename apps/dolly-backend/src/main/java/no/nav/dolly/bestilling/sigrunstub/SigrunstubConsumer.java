@@ -1,5 +1,6 @@
 package no.nav.dolly.bestilling.sigrunstub;
 
+import io.swagger.v3.core.util.Json;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.bestilling.ConsumerStatus;
 import no.nav.dolly.bestilling.sigrunstub.command.SigrunstubPensjonsgivendeDeleteCommand;
@@ -88,7 +89,7 @@ public class SigrunstubConsumer extends ConsumerStatus {
     @Timed(name = "providers", tags = {"operation", "sigrun_createSummertSkattegrunnlag"})
     public Mono<SigrunstubResponse> createSigrunstubSummertSkattegrunnlag(SigrunstubSummertskattegrunnlagRequest request) {
 
-        log.info("Post summert skattegrunnlag til Sigrunstub med data {}", request);
+        log.info("Post summert skattegrunnlag til Sigrunstub med data {}", Json.pretty(request));
 
         return tokenService.exchange(serverProperties)
                 .flatMap(token ->

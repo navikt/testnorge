@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering.Spesifisering;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -43,25 +44,7 @@ public class SigrunstubSummertskattegrunnlagRequest {
         private Integer andelOverfoertFraBarn;
         private Integer beloep;
         private String kategori;
-        private List<Kjoeretoey> spesifisering;
+        private List<Spesifisering> spesifisering;
         private String tekniskNavn;
-    }
-
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class Kjoeretoey {
-
-        private String type;
-        private String aarForFoerstegangsregistrering;
-        private Integer antattMarkedsverdi;
-        private Integer antattVerdiSomNytt;
-        private Integer beloep;
-        private Double eierandel;
-        private String fabrikatnavn;
-        private Integer formuesverdi;
-        private Integer formuesverdiForFormuesandel;
-        private String registreringsnummer;
     }
 }
