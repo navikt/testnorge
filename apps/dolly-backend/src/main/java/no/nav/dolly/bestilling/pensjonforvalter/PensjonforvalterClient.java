@@ -31,6 +31,8 @@ import static no.nav.dolly.bestilling.pensjonforvalter.utils.PensjonforvalterUti
 import static no.nav.dolly.bestilling.pensjonforvalter.utils.PensjonforvalterUtils.SYSTEM;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.encodeStatus;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.getInfoVenter;
+import static no.nav.dolly.util.EnvironmentValidationUtil.validateEnvironments;
+import static java.util.Objects.isNull;
 
 @Slf4j
 @Service
@@ -44,6 +46,19 @@ public class PensjonforvalterClient implements ClientRegister {
     private final PensjonVedtakService pensjonVedtakService;
     private final PensjonforvalterConsumer pensjonforvalterConsumer;
     private final TransactionHelperService transactionHelperService;
+
+    @Override
+    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+        var pensjon = bestilling.getPensjonforvalter();
+        if (isNull(pensjon)) {
+            return Mono.empty();
+        }
+        return validateEnvironments(bestilling,
+                pensjon.hasInntekt() || pensjon.hasGenerertInntekt() || pensjon.hasTp() ||
+                        pensjon.hasPensjonsavtale() || pensjon.hasAlderspensjon() || pensjon.hasNyUttaksgrad() ||
+                        pensjon.hasUforetrygd() || pensjon.hasAfpOffentlig(),
+                "pensjonsdata");
+    }
 
     @Override
     public Mono<BestillingProgress> gjenopprett(RsDollyUtvidetBestilling bestilling, DollyPerson dollyPerson, BestillingProgress progress) {

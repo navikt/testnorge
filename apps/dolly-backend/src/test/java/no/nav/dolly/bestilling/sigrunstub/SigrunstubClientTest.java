@@ -4,14 +4,20 @@ import ma.glasnost.orika.MapperFacade;
 import ma.glasnost.orika.MappingContext;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubPensjonsgivendeInntektRequest;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubResponse;
+import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubVeilledningDTO;
+import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubVeilledningDTO.VeiledningRegel;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyBestillingRequest;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.RsPensjonsgivendeForFolketrygden;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.RsSummertSkattegrunnlag;
 import no.nav.dolly.service.TransactionHelperService;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.InjectMocks;
@@ -20,9 +26,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import static java.util.Collections.singletonList;
+import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -121,5 +130,70 @@ class SigrunstubClientTest {
                 .verifyComplete();
 
         verify(sigrunStubConsumer).updatePensjonsgivendeInntekt(anyList());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "abc", "2024x", "2147483648", "0", "-2024"})
+    void shouldReportInvalidIncomeYearOnceWithoutRangeErrors(String inntektsaar) {
+
+        var request = validationRequest(inntektsaar);
+
+        StepVerifier.create(sigrunStubClient.validate(request))
+                .assertNext(message -> {
+                    assertThat(message).containsOnlyOnce("Inntektsår")
+                            .doesNotContain("utenfor gyldig periode");
+                    assertThat(message).contains(isBlank(inntektsaar)
+                            ? "er ikke satt" : "er ikke et gyldig årstall");
+                })
+                .verifyComplete();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"2020", "2024", "2025"})
+    void shouldAcceptIncomeYearsWithinInclusiveRuleBounds(String inntektsaar) {
+
+        StepVerifier.create(sigrunStubClient.validate(validationRequest(inntektsaar)))
+                .expectNext("")
+                .verifyComplete();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"2019", "2026"})
+    void shouldValidateIncomeYearRangeForAllGroundLists(String inntektsaar) {
+
+        StepVerifier.create(sigrunStubClient.validate(validationRequest(inntektsaar)))
+                .assertNext(message -> assertThat(message)
+                        .contains("Inntektsår " + inntektsaar, "utenfor gyldig periode",
+                                "oppgjørstype fastland", "oppgjørstype kildeskattPaaLoenn", "oppgjørstype svalbard")
+                        .doesNotContain("er ikke satt", "er ikke et gyldig årstall"))
+                .verifyComplete();
+    }
+
+    private RsDollyBestillingRequest validationRequest(String inntektsaar) {
+
+        var regel = VeiledningRegel.builder()
+                .tekniskNavn("samletLoennsinntekt")
+                .kategori("-")
+                .oppgjoerstype(List.of("fastland", "kildeskattPaaLoenn", "svalbard"))
+                .spesifikasjonstype(List.of())
+                .fradato(LocalDate.of(2020, 1, 1))
+                .tildato(LocalDate.of(2025, 12, 31))
+                .build();
+        when(sigrunStubConsumer.getVeiledning()).thenReturn(Mono.just(SigrunstubVeilledningDTO.builder()
+                .veiledningRegel(List.of(regel))
+                .build()));
+
+        var grunnlag = List.of(RsSummertSkattegrunnlag.Grunnlag.builder()
+                .tekniskNavn(regel.getTekniskNavn())
+                .build());
+        var request = new RsDollyBestillingRequest();
+        request.setSigrunstubSummertSkattegrunnlag(List.of(RsSummertSkattegrunnlag.builder()
+                .inntektsaar(inntektsaar)
+                .grunnlag(grunnlag)
+                .kildeskattPaaLoennGrunnlag(grunnlag)
+                .svalbardGrunnlag(grunnlag)
+                .build()));
+        return request;
     }
 }

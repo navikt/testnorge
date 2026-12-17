@@ -7,9 +7,11 @@ import no.nav.dolly.bestilling.inntektstub.command.InntektstubDeleteCommand;
 import no.nav.dolly.bestilling.inntektstub.command.InntektstubDeleteMonthCommand;
 import no.nav.dolly.bestilling.inntektstub.command.InntektstubGetCommand;
 import no.nav.dolly.bestilling.inntektstub.command.InntektstubPostCommand;
+import no.nav.dolly.bestilling.inntektstub.command.InntektstubValideringCommand;
 import no.nav.dolly.bestilling.inntektstub.domain.DeleteMonthDTO;
 import no.nav.dolly.bestilling.inntektstub.domain.ResponseDTO;
 import no.nav.dolly.bestilling.inntektstub.domain.Inntektsinformasjon;
+import no.nav.dolly.bestilling.inntektstub.domain.ValideringRequest;
 import no.nav.dolly.config.Consumers;
 import no.nav.dolly.metrics.Timed;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;
@@ -22,6 +24,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 
 import static no.nav.dolly.util.JacksonExchangeStrategyUtil.getJacksonStrategy;
 
@@ -100,6 +103,12 @@ public class InntektstubConsumer extends ConsumerStatus {
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new InntektstubDeleteMonthCommand(webClient,
                         slettMaaned, token.getTokenValue()).call());
+    }
+
+    public Mono<Map<String, List<String>>> validerInntekter(ValideringRequest request) {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token -> new InntektstubValideringCommand(webClient, request, token.getTokenValue()).call());
     }
 
     @Override

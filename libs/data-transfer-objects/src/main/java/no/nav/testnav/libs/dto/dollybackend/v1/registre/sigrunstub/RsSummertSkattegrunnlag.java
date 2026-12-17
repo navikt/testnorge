@@ -9,7 +9,10 @@ import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.spesifisering
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+
+import static java.util.Objects.isNull;
 
 @Data
 @Builder
@@ -27,6 +30,30 @@ public class RsSummertSkattegrunnlag {
     private String stadie;
     private List<Grunnlag> svalbardGrunnlag;
 
+    public List<Grunnlag> getGrunnlag() {
+
+        if (isNull(grunnlag)) {
+            grunnlag = new ArrayList<>();
+        }
+        return grunnlag;
+    }
+
+    public List<Grunnlag> getKildeskattPaaLoennGrunnlag() {
+
+        if (isNull(kildeskattPaaLoennGrunnlag)) {
+            kildeskattPaaLoennGrunnlag = new ArrayList<>();
+        }
+        return kildeskattPaaLoennGrunnlag;
+    }
+
+    public List<Grunnlag> getSvalbardGrunnlag() {
+
+        if (isNull(svalbardGrunnlag)) {
+            svalbardGrunnlag = new ArrayList<>();
+        }
+        return svalbardGrunnlag;
+    }
+
     @Data
     @Builder
     @NoArgsConstructor
@@ -40,5 +67,13 @@ public class RsSummertSkattegrunnlag {
         private List<Spesifisering> spesifisering;
         @Schema(description = "verdi fra kodeverk \"Summert skattegrunnlag\"")
         private String tekniskNavn;
+
+        public List<Spesifisering> getSpesifisering() {
+
+            if (isNull(spesifisering)) {
+                spesifisering = new ArrayList<>();
+            }
+            return spesifisering;
+        }
     }
 }

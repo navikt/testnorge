@@ -73,8 +73,14 @@ public class RsDollyBestilling {
     private List<RsAareg> aareg;
     private List<RsPensjonsgivendeForFolketrygden> sigrunstubPensjonsgivende;
     private List<RsSummertSkattegrunnlag> sigrunstubSummertSkattegrunnlag;
+
+    /**
+     * @deprecated Use inntekter instead
+     */
+    @Deprecated(forRemoval = false)
     private InntektMultiplierWrapper inntektstub;
     private List<RsInntekter> inntekter;
+
     private Arenadata arenaforvalter;
     private RsUdiPerson udistub;
     private PensjonData pensjonforvalter;

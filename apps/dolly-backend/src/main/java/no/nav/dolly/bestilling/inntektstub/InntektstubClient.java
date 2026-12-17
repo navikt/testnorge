@@ -5,28 +5,38 @@ import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
 import no.nav.dolly.bestilling.ClientRegister;
 import no.nav.dolly.bestilling.inntektstub.domain.Inntektsinformasjon;
+import no.nav.dolly.bestilling.inntektstub.domain.ValideringRequest;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
+import no.nav.dolly.exceptions.DollyFunctionalException;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.service.TransactionHelperService;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.InntektMultiplierWrapper;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.RsInntekt;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.inntektstub.RsInntektsinformasjon;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
+import org.springframework.beans.PropertyAccessorFactory;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
+import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
-import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.INNTK;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.getInfoVenter;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.INNTK;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.truncate;
 
@@ -37,6 +47,7 @@ public class InntektstubClient implements ClientRegister {
 
     private static final DateTimeFormatter YEAR_MONTH_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM");
     private static final int MAX_STATUS_LEN = 200;
+    private static final String PERIODE = "periode";
 
     private final InntektstubConsumer inntektstubConsumer;
     private final MapperFacade mapperFacade;
@@ -88,7 +99,7 @@ public class InntektstubClient implements ClientRegister {
                         .map(periode -> {
                             var context = MappingContextUtils.getMappingContext();
                             context.setProperty("ident", dollyPerson.getIdent());
-                            context.setProperty("periode", periode);
+                            context.setProperty(PERIODE, periode);
                             return mapperFacade.map(inntekt, Inntektsinformasjon.class, context);
                         }))
                 .toList();
@@ -107,7 +118,7 @@ public class InntektstubClient implements ClientRegister {
                             .map(yearMonth -> {
                                 var context = MappingContextUtils.getMappingContext();
                                 context.setProperty("ident", dollyPerson.getIdent());
-                                context.setProperty("periode", yearMonth);
+                                context.setProperty(PERIODE, yearMonth);
                                 return mapperFacade.map(inntekter, Inntektsinformasjon.class, context);
                             });
                 })
@@ -180,5 +191,89 @@ public class InntektstubClient implements ClientRegister {
 
         inntektstubConsumer.deleteInntekter(identer)
                 .subscribe(_ -> log.info("Slettet identer fra Inntektstub"));
+    }
+
+    @Override
+    public Set<String> getBestillingsfelter() {
+        return Set.of("inntekter", "inntektstub");
+    }
+
+    @Override
+    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+
+        return Flux.defer(() -> {
+                    if (!bestilling.getInntekter().isEmpty()) {
+                        return Flux.fromIterable(bestilling.getInntekter())
+                                .index()
+                                .concatMap(entry -> {
+                                    var inntekter = entry.getT2();
+                                    var sti = "inntekter[%d].inntektsliste".formatted(entry.getT1());
+                                    if (inntekter.getPerioder().isEmpty()) {
+                                        return Flux.error(new DollyFunctionalException(
+                                                "Du må oppgi minst én periode for inntekter[%d].".formatted(entry.getT1())));
+                                    }
+                                    return Flux.fromIterable(inntekter.getPerioder())
+                                            .concatMap(periode -> validerInntektsliste(inntekter.getInntektsliste(), periode, sti));
+                                });
+                    }
+                    if (isNull(bestilling.getInntektstub())) {
+                        return Flux.<String>empty();
+                    }
+                    return Flux.fromIterable(bestilling.getInntektstub().getInntektsinformasjon())
+                            .index()
+                            .concatMap(entry -> validerInntektsinformasjon(entry.getT2(), entry.getT1()));
+                })
+                .distinct()
+                .collect(Collectors.joining("\n"))
+                .filter(StringUtils::isNotBlank);
+    }
+
+    private Flux<String> validerInntektsinformasjon(RsInntektsinformasjon inntekter, long index) {
+
+        var sti = "inntektstub.inntektsinformasjon[%d]".formatted(index);
+        var antallMaaneder = nonNull(inntekter.getAntallMaaneder()) ? inntekter.getAntallMaaneder() : 1;
+        if (antallMaaneder < 1) {
+            return Flux.error(new DollyFunctionalException("%s.antallMaaneder må være minst 1.".formatted(sti)));
+        }
+
+        YearMonth sisteMaaned;
+        try {
+            sisteMaaned = YearMonth.parse(Objects.toString(inntekter.getSisteAarMaaned(), ""), YEAR_MONTH_FORMAT);
+        } catch (DateTimeParseException exception) {
+            return Flux.error(new DollyFunctionalException(
+                    "%s.sisteAarMaaned må ha formatet yyyy-MM.".formatted(sti), exception));
+        }
+        return Flux.fromStream(LongStream.range(0, antallMaaneder).mapToObj(sisteMaaned::minusMonths))
+                .concatMap(periode -> validerInntektsliste(inntekter.getInntektsliste(), periode, sti + ".inntektsliste"));
+    }
+
+    private Flux<String> validerInntektsliste(List<RsInntekt> inntekter, YearMonth periode, String sti) {
+
+        return Flux.fromIterable(inntekter)
+                .index()
+                .concatMap(entry -> {
+                    var context = MappingContextUtils.getMappingContext();
+                    context.setProperty(PERIODE, periode);
+                    var request = mapperFacade.map(entry.getT2(), ValideringRequest.class, context);
+                    return inntektstubConsumer.validerInntekter(request)
+                            .flatMapIterable(gyldigeVerdier -> finnValideringsfeil(request, gyldigeVerdier,
+                                    "%s[%d]".formatted(sti, entry.getT1())));
+                });
+    }
+
+    private List<String> finnValideringsfeil(ValideringRequest request, Map<String, List<String>> gyldigeVerdier, String sti) {
+
+        var properties = PropertyAccessorFactory.forBeanPropertyAccess(request);
+        return gyldigeVerdier.entrySet().stream()
+                .filter(entry -> {
+                    var verdi = Objects.toString(properties.getPropertyValue(entry.getKey()), null);
+                    if (isBlank(verdi) || "<TOM>".equals(verdi)) {
+                        return !entry.getValue().contains("<TOM>");
+                    }
+                    return !entry.getValue().contains("<UTFYLT>") && !entry.getValue().contains(verdi);
+                })
+                .map(entry -> "Ugyldig eller manglende verdi for %s.%s (%s)."
+                        .formatted(sti, entry.getKey(), request.getMaaned()))
+                .toList();
     }
 }
