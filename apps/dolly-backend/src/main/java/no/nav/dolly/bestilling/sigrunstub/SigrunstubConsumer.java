@@ -5,12 +5,14 @@ import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.bestilling.ConsumerStatus;
 import no.nav.dolly.bestilling.sigrunstub.command.SigrunstubPensjonsgivendeDeleteCommand;
 import no.nav.dolly.bestilling.sigrunstub.command.SigrunstubSummertSkattgrunnlagDeleteCommand;
+import no.nav.dolly.bestilling.sigrunstub.command.SigurunstubGetVeilledningCommand;
 import no.nav.dolly.bestilling.sigrunstub.command.SigurunstubPostImportCommand;
 import no.nav.dolly.bestilling.sigrunstub.command.SigurunstubPostSummertSkattegrunnlagCommand;
 import no.nav.dolly.bestilling.sigrunstub.command.SigurunstubPutCommand;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubPensjonsgivendeInntektRequest;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubResponse;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubSummertskattegrunnlagRequest;
+import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubVeilledningDTO;
 import no.nav.dolly.config.Consumers;
 import no.nav.dolly.metrics.Timed;
 import no.nav.testnav.libs.securitycore.domain.ServerProperties;
@@ -134,6 +136,13 @@ public class SigrunstubConsumer extends ConsumerStatus {
         return tokenService.exchange(serverProperties)
                 .flatMap(token ->
                         new SigurunstubPostImportCommand(webClient, IMPORT_CHECK_SUMMERT_SKATTEGRUNNLAG_URL, ident, token.getTokenValue()).call());
+    }
+
+    public Mono<SigrunstubVeilledningDTO> getVeiledning() {
+
+        return tokenService.exchange(serverProperties)
+                .flatMap(token ->
+                        new SigurunstubGetVeilledningCommand(webClient, token.getTokenValue()).call());
     }
 
     @Override

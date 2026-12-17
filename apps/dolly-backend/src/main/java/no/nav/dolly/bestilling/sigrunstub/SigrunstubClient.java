@@ -8,21 +8,29 @@ import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubPensjonsgivendeInntektRe
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubResponse;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubSummertskattegrunnlagRequest;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubSummertskattegrunnlagRequest.Summertskattegrunnlag;
+import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubVeilledningDTO;
+import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubVeilledningDTO.VeiledningRegel;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.service.TransactionHelperService;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.sigrunstub.RsSummertSkattegrunnlag;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
 import static no.nav.dolly.util.TestnorgeIdentUtility.isTestnorgeIdent;
+import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.apache.commons.lang3.StringUtils.isNumeric;
 
 @Log4j2
 @Service
@@ -151,5 +159,93 @@ public class SigrunstubClient implements ClientRegister {
                                 .map(status -> "Inntektsår: %s, feilmelding: %s".formatted(
                                         status.getInntektsaar(), status.getMessage()))
                                 .collect(Collectors.joining(", "))));
+    }
+
+    @Override
+    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+
+        if (!bestilling.getSigrunstubSummertSkattegrunnlag().isEmpty()) {
+
+            return sigrunStubConsumer.getVeiledning()
+                    .map(SigrunstubVeilledningDTO::getVeiledningRegel)
+                    .flatMapMany(Flux::fromIterable)
+                    .collectMap(VeiledningRegel::getTekniskNavn)
+                    .map(regler -> bestilling.getSigrunstubSummertSkattegrunnlag().stream()
+                            .map(skattegrunnlag -> validateSkattegrunnlag(regler, skattegrunnlag))
+                            .collect(Collectors.joining()));
+        } else {
+            return Mono.empty();
+        }
+    }
+
+    private String validateSkattegrunnlag(Map<String, VeiledningRegel> regler, RsSummertSkattegrunnlag skattegrunnlag) {
+
+        var inntektsaar = getInntektsaar(skattegrunnlag);
+        var builder = new StringBuilder();
+        if (isBlank(skattegrunnlag.getInntektsaar())) {
+            builder.append("Inntektsår er ikke satt %n");
+        } else if (inntektsaar <= 0) {
+            builder.append("Inntektsår %s er ikke et gyldig årstall %n".formatted(skattegrunnlag.getInntektsaar()));
+        }
+
+        builder.append(validateGrunnlag(regler, inntektsaar, skattegrunnlag.getGrunnlag(), "fastland"));
+        builder.append(validateGrunnlag(regler, inntektsaar, skattegrunnlag.getKildeskattPaaLoennGrunnlag(), "kildeskattPaaLoenn"));
+        builder.append(validateGrunnlag(regler, inntektsaar, skattegrunnlag.getSvalbardGrunnlag(), "svalbard"));
+        return builder.toString();
+    }
+
+    private String validateGrunnlag(Map<String, VeiledningRegel> regler, int inntektsaar,
+                                    List<RsSummertSkattegrunnlag.Grunnlag> grunnlag, String oppgjoerstype) {
+
+        var builder = new StringBuilder();
+
+        grunnlag.forEach(grunnlag1 -> {
+            var regel = regler.get(grunnlag1.getTekniskNavn());
+            if (isNull(regel)) {
+                builder.append("Fant ingen veiledningsregel for grunnlag %s og oppgjørstype %s %n".formatted(
+                        grunnlag1.getTekniskNavn(), oppgjoerstype));
+            }
+            if (nonNull(regel)) {
+                if (inntektsaar > 0 &&
+                    (inntektsaar < regel.getFradato().getYear() ||
+                     inntektsaar > regel.getTildato().getYear())) {
+                    builder.append("Inntektsår %s for grunnlag %s er utenfor gyldig periode for oppgjørstype %s %n".formatted(
+                            inntektsaar, grunnlag1.getTekniskNavn(), oppgjoerstype));
+                }
+                if (!regel.getOppgjoerstype().contains(oppgjoerstype)) {
+                    builder.append("Oppgjørstype %s for grunnlag %s er ikke støttet %n".formatted(
+                            oppgjoerstype, grunnlag1.getTekniskNavn()));
+                }
+                grunnlag1.getSpesifisering()
+                        .forEach(spesifisering -> {
+                            if (!regel.getSpesifikasjonstype().contains(spesifisering.getType())) {
+                                builder.append("Spesifikasjonstype %s for grunnlag %s er ikke støttet %n".formatted(
+                                        spesifisering.getType(), grunnlag1.getTekniskNavn()));
+                            }
+                        });
+                if (regel.getKategori().equals("-") && isNotBlank(grunnlag1.getKategori()) ||
+                    !regel.getKategori().equals("-") && !regel.getKategori().equals(grunnlag1.getKategori())) {
+
+                    builder.append("Kategori %s for grunnlag %s er ikke støttet %n".formatted(
+                            grunnlag1.getKategori(), grunnlag1.getTekniskNavn()));
+                }
+
+            }
+        });
+
+        return builder.toString();
+    }
+
+    private int getInntektsaar(RsSummertSkattegrunnlag skattegrunnlag) {
+
+        if (!isNumeric(skattegrunnlag.getInntektsaar())) {
+            return 0;
+        }
+
+        try {
+            return Integer.parseInt(skattegrunnlag.getInntektsaar());
+        } catch (NumberFormatException _) {
+            return 0;
+        }
     }
 }
