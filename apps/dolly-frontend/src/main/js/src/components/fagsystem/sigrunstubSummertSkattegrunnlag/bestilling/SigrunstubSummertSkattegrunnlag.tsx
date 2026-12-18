@@ -51,12 +51,7 @@ const GrunnlagVisning = ({ grunnlag, key }) => {
 			<TitleValue title="Kategori" value={grunnlag.kategori} kodeverk={kategoriKodeverk} />
 			<TitleValue title="Andel fra barn" value={grunnlag.andelOverfoertFraBarn} />
 			<EkspanderbarVisning vis={grunnlag.spesifisering?.length > 0} header="SPESIFISERING">
-				<DollyFieldArray
-					header="Spesifisering"
-					data={grunnlag.spesifisering}
-					nested
-					whiteBackground
-				>
+				<DollyFieldArray data={grunnlag.spesifisering} nested whiteBackground>
 					{(spesifisering, idy) => (
 						<SpesifiseringVisning spesifisering={spesifisering} key={'spesifisering' + key + idy} />
 					)}

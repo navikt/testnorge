@@ -37,20 +37,18 @@ export const Bestillingsvisning = ({ bestilling }: any) => {
 
 	const bestillingMaxHeight = window.innerHeight * 0.3
 
-	useEffect(() => {
-		const element = document.querySelector('.bestilling-data > div')
-		if (element) {
-			const contentHeight = element.scrollHeight
-			setShowVisMerButton(contentHeight > bestillingMaxHeight)
-		}
-	}, [bestillingMaxHeight])
-
-	const contentRef = useRef<HTMLDivElement>(null)
+	const innholdRef = useRef<HTMLDivElement>(null)
 
 	useEffect(() => {
-		if (contentRef.current) {
-			setShowVisMerButton(contentRef.current.scrollHeight > bestillingMaxHeight)
+		const innhold = innholdRef.current
+		if (!innhold) {
+			return
 		}
+		const resizeObserver = new ResizeObserver(() =>
+			setShowVisMerButton(innhold.scrollHeight > bestillingMaxHeight),
+		)
+		resizeObserver.observe(innhold)
+		return () => resizeObserver.disconnect()
 	}, [bestillingMaxHeight])
 
 	const erOrganisasjon = _.has(bestilling, 'organisasjon')
@@ -58,15 +56,14 @@ export const Bestillingsvisning = ({ bestilling }: any) => {
 	return (
 		<div className="bestilling-data" style={{ paddingBottom: showVisMerButton ? '30px' : 0 }}>
 			<VergemaalOppsummeringAdvarsel vergemaalListe={bestilling?.pdldata?.person?.vergemaal} />
-			<div
-				ref={contentRef}
-				style={visMer ? undefined : { maxHeight: bestillingMaxHeight, overflowY: 'hidden' }}
-			>
-				{erOrganisasjon ? (
-					<BestillingsdataOrganisasjon bestilling={bestilling.organisasjon} />
-				) : (
-					<Bestillingsdata bestilling={bestilling} visKdiMeldingTittel />
-				)}
+			<div style={visMer ? undefined : { maxHeight: bestillingMaxHeight, overflowY: 'hidden' }}>
+				<div ref={innholdRef}>
+					{erOrganisasjon ? (
+						<BestillingsdataOrganisasjon bestilling={bestilling.organisasjon} />
+					) : (
+						<Bestillingsdata bestilling={bestilling} visKdiMeldingTittel />
+					)}
+				</div>
 			</div>
 			{showVisMerButton &&
 				(visMer ? (
