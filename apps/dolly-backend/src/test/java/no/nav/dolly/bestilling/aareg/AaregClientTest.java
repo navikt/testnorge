@@ -136,10 +136,10 @@ class AaregClientTest {
         stubKodeverk();
 
         assertValidationErrors(bestilling(Set.of(ENV), new RsAareg()),
-                "Arbeidsforhold mangler ansettelsesPeriode.fom",
-                "Arbeidsforhold mangler arbeidsgiver",
-                "Arbeidsforhold mangler arbeidsforholdstype",
-                "Arbeidsforhold mangler arbeidsavtale");
+                "Arbeidsforhold mangler ansettelsesPeriode.fom.",
+                "Arbeidsforhold mangler arbeidsgiver.",
+                "Arbeidsforhold mangler arbeidsforholdstype.",
+                "Arbeidsforhold mangler arbeidsavtale.");
         verifyNoInteractions(organisasjonConsumer);
     }
 
@@ -153,12 +153,12 @@ class AaregClientTest {
                 .fartsomraade("ukjentOmraade").skipsregister("ukjentRegister").skipstype("ukjentSkip").build()));
 
         assertValidationErrors(bestilling(Set.of(ENV), arbeidsforhold),
-                "Arbeidsgiver mangler orgnummer",
-                "Arbeidsforholdstype ukjentType finnes ikke i kodeverk \"Arbeidsforholdstyper\"",
-                "Yrke ukjentYrke finnes ikke i kodeverket Yrker.",
-                "Fartsområde ukjentOmraade finnes ikke i kodeverket Fartsområder.",
-                "Skipsregister ukjentRegister finnes ikke i kodeverket Skipsregistre.",
-                "Skipstype ukjentSkip finnes ikke i kodeverket Skipstyper.");
+                "Arbeidsgiver mangler orgnummer.",
+                "Arbeidsforholdstype ukjentType finnes ikke i kodeverk \"Arbeidsforholdstyper\".",
+                "Yrke ukjentYrke finnes ikke i kodeverket \"Yrker\".",
+                "Fartsområde ukjentOmraade finnes ikke i kodeverket \"Fartsområder\".",
+                "Skipsregister ukjentRegister finnes ikke i kodeverket \"Skipsregistre\".",
+                "Skipstype ukjentSkip finnes ikke i kodeverket \"Skipstyper\".");
         verifyNoInteractions(organisasjonConsumer);
     }
 
@@ -171,15 +171,15 @@ class AaregClientTest {
         arbeidsforhold.setArbeidsavtale(RsArbeidsavtale.builder().build());
 
         assertValidationErrors(bestilling(Set.of(ENV), arbeidsforhold),
-                "Arbeidsforhold mangler yrke",
-                "Maritimt arbeidsforhold mangler fartøy");
+                "Arbeidsforhold mangler yrke.",
+                "Maritimt arbeidsforhold mangler fartøy.");
 
         arbeidsforhold.setFartoy(List.of(RsFartoy.builder().build()));
         assertValidationErrors(bestilling(Set.of(ENV), arbeidsforhold),
-                "Arbeidsforhold mangler yrke",
-                "Arbeidsforhold mangler fartøy.fartsområde",
-                "Arbeidsforhold mangler fartøy.skipsregister",
-                "Arbeidsforhold mangler fartøy.skipstype");
+                "Arbeidsforhold mangler yrke.",
+                "Arbeidsforhold mangler fartøy.fartsområde.",
+                "Arbeidsforhold mangler fartøy.skipsregister.",
+                "Arbeidsforhold mangler fartøy.skipstype.");
         verifyNoInteractions(organisasjonConsumer);
     }
 
@@ -193,9 +193,9 @@ class AaregClientTest {
 
         assertValidationErrors(bestilling(Set.of("q1", "q2"),
                         arbeidsforholdMedOrganisasjon(ukjentOrgnummer), arbeidsforholdMedOrganisasjon(ORGNUMMER)),
-                "Arbeidsgiver med orgnummer 333333333 finnes ikke i noen miljøer",
-                "Arbeidsgiver med orgnummer 222222222 finnes ikke i miljøene [q2]",
-                "Arbeidsgiver med orgnummer 222222222 mangler enhetstype i miljø q1");
+                "Arbeidsgiver med orgnummer 333333333 finnes ikke i noen miljøer.",
+                "Arbeidsgiver med orgnummer 222222222 finnes ikke i miljøene [q2].",
+                "Arbeidsgiver med orgnummer 222222222 mangler enhetstype i miljø q1.");
     }
 
     @Test

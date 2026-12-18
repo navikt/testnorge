@@ -137,43 +137,43 @@ public class AaregClient implements ValidationClientRegister {
                     var kodeverkIFellesKodeverk = tuple.getT2();
                     bestilling.getAareg().forEach(aareg -> {
                         if (isNull(aareg.getAnsettelsesPeriode()) || isNull(aareg.getAnsettelsesPeriode().getFom())) {
-                            status.append("Arbeidsforhold mangler ansettelsesPeriode.fom%n".formatted());
+                            status.append("Arbeidsforhold mangler ansettelsesPeriode.fom.%n".formatted());
                         }
                         if (isNull(aareg.getArbeidsgiver())) {
-                            status.append("Arbeidsforhold mangler arbeidsgiver%n".formatted());
+                            status.append("Arbeidsforhold mangler arbeidsgiver.%n".formatted());
                         } else if (aareg.getArbeidsgiver() instanceof RsOrganisasjon org && isBlank(org.getOrgnummer())) {
-                            status.append("Arbeidsgiver mangler orgnummer%n".formatted());
+                            status.append("Arbeidsgiver mangler orgnummer.%n".formatted());
                         }
                         if (isNull(aareg.getArbeidsforholdstype())) {
-                            status.append("Arbeidsforhold mangler arbeidsforholdstype%n".formatted());
+                            status.append("Arbeidsforhold mangler arbeidsforholdstype.%n".formatted());
                         } else if (!kodeverkIFellesKodeverk.get("Arbeidsforholdstyper").containsKey(aareg.getArbeidsforholdstype())) {
-                            status.append("Arbeidsforholdstype %s finnes ikke i kodeverk \"Arbeidsforholdstyper\"%n".formatted(aareg.getArbeidsforholdstype()));
+                            status.append("Arbeidsforholdstype %s finnes ikke i kodeverk \"Arbeidsforholdstyper\".%n".formatted(aareg.getArbeidsforholdstype()));
                         }
                         if (isNull(aareg.getArbeidsavtale())) {
-                            status.append("Arbeidsforhold mangler arbeidsavtale%n".formatted());
+                            status.append("Arbeidsforhold mangler arbeidsavtale.%n".formatted());
                         } else if (isNull(aareg.getArbeidsavtale().getYrke())) {
-                            status.append("Arbeidsforhold mangler yrke%n".formatted());
+                            status.append("Arbeidsforhold mangler yrke.%n".formatted());
                         } else if (!kodeverkIFellesKodeverk.get("Yrker").containsKey(aareg.getArbeidsavtale().getYrke())) {
-                            status.append("Yrke %s finnes ikke i kodeverket Yrker.%n".formatted(aareg.getArbeidsavtale().getYrke()));
+                            status.append("Yrke %s finnes ikke i kodeverket \"Yrker\".%n".formatted(aareg.getArbeidsavtale().getYrke()));
                         }
                         if ("maritimtArbeidsforhold".equals(aareg.getArbeidsforholdstype()) && aareg.getFartoy().isEmpty()) {
-                            status.append("Maritimt arbeidsforhold mangler fartøy%n".formatted());
+                            status.append("Maritimt arbeidsforhold mangler fartøy.%n".formatted());
                         }
                         aareg.getFartoy().forEach(fartoy -> {
                             if (isNull(fartoy.getFartsomraade())) {
-                                status.append("Arbeidsforhold mangler fartøy.fartsområde%n".formatted());
+                                status.append("Arbeidsforhold mangler fartøy.fartsområde.%n".formatted());
                             } else if (!kodeverkIFellesKodeverk.get("Fartsområder").containsKey(fartoy.getFartsomraade())) {
-                                status.append("Fartsområde %s finnes ikke i kodeverket Fartsområder.%n".formatted(fartoy.getFartsomraade()));
+                                status.append("Fartsområde %s finnes ikke i kodeverket \"Fartsområder\".%n".formatted(fartoy.getFartsomraade()));
                             }
                             if (isNull(fartoy.getSkipsregister())) {
-                                status.append("Arbeidsforhold mangler fartøy.skipsregister%n".formatted());
+                                status.append("Arbeidsforhold mangler fartøy.skipsregister.%n".formatted());
                             } else if (!kodeverkIFellesKodeverk.get("Skipsregistre").containsKey(fartoy.getSkipsregister())) {
-                                status.append("Skipsregister %s finnes ikke i kodeverket Skipsregistre.%n".formatted(fartoy.getSkipsregister()));
+                                status.append("Skipsregister %s finnes ikke i kodeverket \"Skipsregistre\".%n".formatted(fartoy.getSkipsregister()));
                             }
                             if (isNull(fartoy.getSkipstype())) {
-                                status.append("Arbeidsforhold mangler fartøy.skipstype%n".formatted());
+                                status.append("Arbeidsforhold mangler fartøy.skipstype.%n".formatted());
                             } else if (!kodeverkIFellesKodeverk.get("Skipstyper").containsKey(fartoy.getSkipstype())) {
-                                status.append("Skipstype %s finnes ikke i kodeverket Skipstyper.%n".formatted(fartoy.getSkipstype()));
+                                status.append("Skipstype %s finnes ikke i kodeverket \"Skipstyper\".%n".formatted(fartoy.getSkipstype()));
                             }
                         });
                     });
@@ -188,7 +188,7 @@ public class AaregClient implements ValidationClientRegister {
                                      Set<String> miljoer, StringBuilder status) {
 
         if (organisasjonPerMiljoe.isEmpty()) {
-            status.append("Arbeidsgiver med orgnummer %s finnes ikke i noen miljøer%n".formatted(orgnummer));
+            status.append("Arbeidsgiver med orgnummer %s finnes ikke i noen miljøer.%n".formatted(orgnummer));
             return;
         }
 
@@ -196,7 +196,7 @@ public class AaregClient implements ValidationClientRegister {
                 .filter(miljoe -> !organisasjonPerMiljoe.containsKey(miljoe))
                 .toList();
         if (!ikkeTreffMiljoer.isEmpty()) {
-            status.append("Arbeidsgiver med orgnummer %s finnes ikke i miljøene [%s]%n"
+            status.append("Arbeidsgiver med orgnummer %s finnes ikke i miljøene [%s].%n"
                     .formatted(orgnummer, String.join(", ", ikkeTreffMiljoer)));
         }
 
@@ -205,7 +205,7 @@ public class AaregClient implements ValidationClientRegister {
             if (nonNull(organisasjon)) {
                 var enhetstype = organisasjon.getEnhetstype();
                 if (isBlank(enhetstype)) {
-                    status.append("Arbeidsgiver med orgnummer %s mangler enhetstype i miljø %s%n"
+                    status.append("Arbeidsgiver med orgnummer %s mangler enhetstype i miljø %s.%n"
                             .formatted(orgnummer, miljoe));
                 } else if (!GYLDIGE_ENHETSTYPER.contains(enhetstype)) {
                     status.append("Arbeidsgiver med orgnummer %s har enhetstype %s i miljø %s. Forventet BEDR eller AAFY.%n"

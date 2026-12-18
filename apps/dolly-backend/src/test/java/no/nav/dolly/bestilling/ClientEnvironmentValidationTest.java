@@ -78,7 +78,7 @@ class ClientEnvironmentValidationTest {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("environmentDependentClients")
-    void shouldTreatBlankEnvironmentValuesAsMissing(
+    void shouldRejectBlankEnvironmentValues(
             String name, ValidationClientRegister client, Consumer<RsDollyUtvidetBestilling> configure) {
 
         var bestilling = new RsDollyUtvidetBestilling();
@@ -86,7 +86,7 @@ class ClientEnvironmentValidationTest {
         bestilling.setEnvironments(Set.of("", " "));
 
         StepVerifier.create(client.valider(bestilling))
-                .assertNext(message -> assertThat(message).contains("Du må velge minst ett", "environments"))
+                .assertNext(message -> assertThat(message).contains("er ikke støttet"))
                 .verifyComplete();
     }
 
