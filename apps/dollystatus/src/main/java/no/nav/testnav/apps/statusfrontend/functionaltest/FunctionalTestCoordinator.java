@@ -939,10 +939,7 @@ public class FunctionalTestCoordinator {
     }
 
     private void logFailure(ActiveRun run, FunctionalTestKey key, String phase, Throwable throwable) {
-        var failure = throwable;
-        while (Exceptions.isRetryExhausted(failure) && nonNull(failure.getCause())) {
-            failure = failure.getCause();
-        }
+        var failure = FunctionalTestFailureDetails.unwrap(throwable);
         var httpStatus = failure instanceof WebClientResponseException responseException
                 ? responseException.getStatusCode().value()
                 : null;
@@ -953,7 +950,7 @@ public class FunctionalTestCoordinator {
                 ? responseException.getReason()
                 : null;
         log.warn(
-                "Funksjonstest feilet: runId={}, systemId={}, miljo={}, fase={}, feiltype={}, aarsakstype={}, httpStatus={}, responsfeil={}",
+                "Funksjonstest feilet: runId={}, systemId={}, miljo={}, fase={}, feiltype={}, aarsakstype={}, httpStatus={}, responsfeil={}, kall={}",
                 run.runId().value(),
                 key.systemId().value(),
                 key.environment(),
@@ -961,7 +958,8 @@ public class FunctionalTestCoordinator {
                 failure.getClass().getSimpleName(),
                 causeType,
                 httpStatus,
-                responseFailure);
+                responseFailure,
+                FunctionalTestFailureDetails.request(failure));
     }
 
     private boolean isRetryableCleanupFailure(Throwable throwable) {

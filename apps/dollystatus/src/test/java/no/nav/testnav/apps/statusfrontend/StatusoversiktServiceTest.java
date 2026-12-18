@@ -110,6 +110,8 @@ class StatusoversiktServiceTest {
                     assertThat(response.status()).isEqualTo(Status.ADVARSEL);
                     assertThat(response.problemer()).extracting(Problem::navn)
                             .containsExactly("Arena", "PDL", "Sigrun");
+                    assertThat(response.problemer()).extracting(Problem::miljo)
+                            .containsExactly("Q1", "Q1", null);
                 })
                 .verifyComplete();
     }

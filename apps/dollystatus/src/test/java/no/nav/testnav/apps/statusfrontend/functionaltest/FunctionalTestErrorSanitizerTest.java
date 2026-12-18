@@ -6,6 +6,10 @@ import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestErr
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
+import reactor.core.Exceptions;
+
+import java.util.concurrent.TimeoutException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -22,6 +26,30 @@ class FunctionalTestErrorSanitizerTest {
         assertThat(error.message())
                 .isEqualTo("Testdata kunne ikke opprettes.")
                 .doesNotContain("12345678901");
+    }
+
+    @Test
+    void shouldIncludePhaseAndHttpStatusForServerErrors() {
+        var failure = WebClientResponseException.create(
+                500, "Internal Server Error", null, null, null);
+
+        var error = FunctionalTestErrorSanitizer.sanitize(
+                FunctionalTestErrorSanitizer.FailurePhase.CREATE,
+                Exceptions.retryExhausted("retries", failure));
+
+        assertThat(error.category()).isEqualTo(FunctionalTestErrorCategory.DOWNSTREAM_SERVER);
+        assertThat(error.message())
+                .isEqualTo("Testdata kunne ikke opprettes. Fagsystemet returnerte en teknisk feil (HTTP 500).");
+    }
+
+    @Test
+    void shouldIncludePhaseForTimeouts() {
+        var error = FunctionalTestErrorSanitizer.sanitize(
+                FunctionalTestErrorSanitizer.FailurePhase.PREFLIGHT,
+                new TimeoutException());
+
+        assertThat(error.message())
+                .isEqualTo("Forhåndskontrollen feilet. Fagsystemet svarte ikke innen tidsfristen.");
     }
 
     @ParameterizedTest

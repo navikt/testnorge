@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.testnav.apps.statusfrontend.config.SlackProperties;
 import no.nav.testnav.apps.statusfrontend.functionaltest.FunctionalTestResultListener;
+import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestEnvironment;
 import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestRunState;
 import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestRunStatus;
 import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestStatus;
@@ -87,13 +88,18 @@ public class SlackNotifier implements FunctionalTestResultListener {
         var category = isNull(status.error())
                 ? "TEKNISK_STATUS"
                 : status.error().category().name();
-        return ":red_circle: *%s (%s) er rød*\nFeilkategori: %s\nTid: %s\nKjøring: %s\n<%s|Åpne Dollystatus>"
+        return ":red_circle: *%s er rød*\nFeilkategori: %s\nTid: %s\nKjøring: %s\n<%s|Åpne Dollystatus>"
                 .formatted(
-                        status.displayName().value(),
-                        status.environment(),
+                        displayName(status),
                         category,
                         status.completedAt(),
                         status.runId().value(),
                         properties.getStatusPageUrl());
+    }
+
+    private static String displayName(FunctionalTestStatus status) {
+        return status.environment() == FunctionalTestEnvironment.GLOBAL
+                ? status.displayName().value()
+                : "%s (%s)".formatted(status.displayName().value(), status.environment());
     }
 }

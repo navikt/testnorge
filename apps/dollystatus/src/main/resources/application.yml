@@ -109,7 +109,7 @@ functional-test:
     poll-interval: 2s
     poll-timeout: 2m
   nom:
-    enabled: true
+    enabled: false
     request-timeout: 30s
     poll-interval: 2s
     poll-timeout: 2m

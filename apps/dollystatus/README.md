@@ -47,6 +47,8 @@ KRR-opprydding henter kontaktoppføringene for testidenten via `POST /api/v2/per
 
 Etter oppretting krever KRR-testen nøyaktig én kontaktoppføring med brukbar ID og forventede kontaktdata. Dermed kan testen gjentas selv om kontaktdata ligger igjen etter sletting, uten at duplikater eller gamle data med `id: null` gir godkjent verifisering.
 
+NOM-testen er midlertidig slått av (`functional-test.nom.enabled: false`). Siden 17.12.2026 svarer NOM med HTTP 500 når `opprettRessurs` skal reaktivere en avsluttet ressurs på testidenten. Vanlige Dolly-bestillinger på nye identer virker.
+
 NOM bruker startdato to dager tilbake og sluttdato i går, slik at testen kan gjentas samme dag. Ved gjenoppretting godtas også startdatoen fra preflight, men bare på samme ressurs-ID og med forventet person og navn. En eksisterende aktiv ressurs avsluttes først. Oppryddingen kontrollerer sluttdato og ressurs-ID før testen fortsetter.
 
 NOM kan avvise opprettelsen med HTTP 409 hvis en organisasjonstilknytning fortsatt er aktiv, selv om ressursens sluttdato har passert. Da slår Dolly-status opp ressursen på nytt. Hvis den fortsatt er den samme avsluttede testressursen fra forhåndskontrollen, avslutter Dolly-status den på nytt, verifiserer oppryddingen og prøver opprettelsen én gang til.
