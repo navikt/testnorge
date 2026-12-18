@@ -66,6 +66,11 @@ const StyledMiljoeKnapp = styled.button<{ $rolle: 'accent' | 'success' | 'danger
 		background: ${({ $rolle }) => `var(--ax-bg-${$rolle}-strong-hover)`};
 	}
 
+	& .aksel-loader.aksel-loader--xsmall {
+		width: 1em;
+		height: 1em;
+	}
+
 	&:focus-visible {
 		outline: 3px solid var(--ax-border-focus);
 		outline-offset: 2px;
