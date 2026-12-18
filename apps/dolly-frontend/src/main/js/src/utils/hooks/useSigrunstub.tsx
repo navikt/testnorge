@@ -1,6 +1,7 @@
 import useSWR from 'swr'
 import { fetcher } from '@/api'
 import useSWRImmutable from 'swr/immutable'
+import { VeiledningRegel } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/veiledning'
 
 const getSigrunstubBaseUrl = () => `/testnav-dolly-proxy/sigrunstub/api`
 
@@ -61,13 +62,13 @@ export const useSummertSkattegrunnlag = (ident, harSummertSkattegrunnlag, retryC
 }
 
 export const useSummertSkattegrunnlagVeiledning = () => {
-	const { data, isLoading, error } = useSWRImmutable<any, Error>(
+	const { data, isLoading, error } = useSWRImmutable<{ veiledningRegel: VeiledningRegel[] }, Error>(
 		[`${getSigrunstubBaseUrl()}/v2/summertskattegrunnlag/veiledning`, { 'Nav-Call-Id': 'dolly' }],
 		([url, headers]) => fetcher(url, headers),
 	)
 
 	return {
-		veiledning: data,
+		veiledningRegler: data?.veiledningRegel ?? [],
 		loading: isLoading,
 		error: error,
 	}

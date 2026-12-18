@@ -14,27 +14,27 @@ import {
 	kategoriKodeverk,
 	tekniskNavnKodeverk,
 } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/GrunnlagArrayForm'
+import {
+	getSpesifiseringFelter,
+	getSpesifiseringFeltLabel,
+} from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/spesifiseringTyper'
 import { EkspanderbarVisning } from '@/components/bestilling/sammendrag/partials/EkspanderbarVisning'
 
 const SpesifiseringVisning = ({ spesifisering, key }) => {
 	return (
 		<React.Fragment key={key}>
 			<TitleValue title="Type" value={codeToNorskLabel(spesifisering.type)} />
-			<TitleValue
-				title="År for førstegangsreg."
-				value={spesifisering.aarForFoerstegangsregistrering}
-			/>
-			<TitleValue title="Antatt markedsverdi" value={spesifisering.antattMarkedsverdi} />
-			<TitleValue title="Antatt verdi som nytt" value={spesifisering.antattVerdiSomNytt} />
-			<TitleValue title="Beløp" value={spesifisering.beloep} />
-			<TitleValue title="Eierandel" value={spesifisering.eierandel} />
-			<TitleValue title="Fabrikatnavn" value={spesifisering.fabrikatnavn} />
-			<TitleValue title="Formuesverdi" value={spesifisering.formuesverdi} />
-			<TitleValue
-				title="Formuesverdi for formuesandel"
-				value={spesifisering.formuesverdiForFormuesandel}
-			/>
-			<TitleValue title="Registreringsnummer" value={spesifisering.registreringsnummer} />
+			{getSpesifiseringFelter(spesifisering.type).map((felt) => (
+				<TitleValue
+					key={felt.navn}
+					title={getSpesifiseringFeltLabel(felt)}
+					value={
+						felt.type === 'boolean'
+							? oversettBoolean(spesifisering[felt.navn])
+							: spesifisering[felt.navn]
+					}
+				/>
+			))}
 		</React.Fragment>
 	)
 }

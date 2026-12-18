@@ -2,7 +2,7 @@ import { Vis } from '@/components/bestillingsveileder/VisAttributt'
 import Panel from '@/components/ui/panel/Panel'
 import { erForsteEllerTest, usePanelError } from '@/components/ui/form/formUtils'
 import { FormDollyFieldArray } from '@/components/ui/form/fieldArray/DollyFieldArray'
-import React, { useEffect } from 'react'
+import React from 'react'
 import { ErrorBoundary } from '@/components/ui/appError/ErrorBoundary'
 import { useFormContext } from 'react-hook-form'
 import { validation } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/validation'
@@ -12,6 +12,12 @@ import { getYearRangeOptions } from '@/utils/DataFormatter'
 import { FormCheckbox } from '@/components/ui/form/inputs/checbox/Checkbox'
 import { DollyDatepicker } from '@/components/ui/form/inputs/datepicker/Datepicker'
 import { useSummertSkattegrunnlagVeiledning } from '@/utils/hooks/useSigrunstub'
+import {InfoCard} from '@navikt/ds-react'
+import {
+	getGyldigeRegler,
+	grunnlagListerMedOppgjoerstype,
+} from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/veiledning'
+import {ExclamationmarkTriangleIcon} from "@navikt/aksel-icons";
 
 export const getInitialSummertSkattegrunnlag = () => {
 	return {
@@ -36,36 +42,39 @@ export const getInitialGrunnlag = () => {
 	}
 }
 
-export const getInitialKjoeretoey = () => {
-	return {
-		type: 'Kjoeretoey',
-		aarForFoerstegangsregistrering: '',
-		antattMarkedsverdi: null,
-		antattVerdiSomNytt: null,
-		beloep: 0,
-		eierandel: null,
-		fabrikatnavn: '',
-		formuesverdi: null,
-		formuesverdiForFormuesandel: null,
-		registreringsnummer: '',
-	}
-}
-
 export const sigrunstubSummertSkattegrunnlagAttributt = 'sigrunstubSummertSkattegrunnlag'
 export const stadieKodeverk = 'Skattegrunnlag stadie'
 
 export const SigrunstubSummertSkattegrunnlagForm = () => {
 	const formMethods = useFormContext()
-	const { veiledning, error: veiledningError } = useSummertSkattegrunnlagVeiledning()
 
-	useEffect(() => {
-		if (veiledning) {
-			console.log('Summert skattegrunnlag veiledning: ', veiledning)
+	const {
+		veiledningRegler,
+		loading: veiledningLoading,
+		error: veiledningError,
+	} = useSummertSkattegrunnlagVeiledning()
+
+	const nullstillUgyldigeGrunnlag = (path: string, inntektsaar?: number | string | null) => {
+		if (veiledningRegler.length === 0) {
+			return
 		}
-		if (veiledningError) {
-			console.error('Feil ved henting av summert skattegrunnlag veiledning: ', veiledningError)
-		}
-	}, [veiledning, veiledningError])
+		grunnlagListerMedOppgjoerstype.forEach(({ navn, oppgjoerstype }) => {
+			const gyldigeTekniskeNavn = getGyldigeRegler(
+				veiledningRegler,
+				oppgjoerstype,
+				inntektsaar,
+			).map((regel) => regel.tekniskNavn)
+			const grunnlagListe = formMethods.getValues(`${path}.${navn}`) ?? []
+			grunnlagListe.forEach((grunnlag: { tekniskNavn?: string }, idx: number) => {
+				if (grunnlag?.tekniskNavn && !gyldigeTekniskeNavn.includes(grunnlag.tekniskNavn)) {
+					const grunnlagPath = `${path}.${navn}.${idx}`
+					formMethods.setValue(`${grunnlagPath}.tekniskNavn`, '')
+					formMethods.setValue(`${grunnlagPath}.kategori`, '')
+					formMethods.setValue(`${grunnlagPath}.spesifisering`, [])
+				}
+			})
+		})
+	}
 
 	return (
 		<Vis attributt={sigrunstubSummertSkattegrunnlagAttributt}>
@@ -78,13 +87,22 @@ export const SigrunstubSummertSkattegrunnlagForm = () => {
 				])}
 			>
 				<ErrorBoundary>
+					{veiledningError && (
+						<InfoCard data-color="warning" size="small" style={{ marginBottom: '15px' }}>
+							<InfoCard.Message icon={<ExclamationmarkTriangleIcon aria-hidden />}>
+							Kunne ikke hente gyldige kombinasjoner fra Sigrunstub. Prøv å laste siden på nytt.
+							</InfoCard.Message>
+						</InfoCard>
+					)}
 					<FormDollyFieldArray
 						name={sigrunstubSummertSkattegrunnlagAttributt}
 						header="Summert skattegrunnlag"
 						newEntry={getInitialSummertSkattegrunnlag()}
 						canBeEmpty={false}
 					>
-						{(path: any) => {
+						{(path: string) => {
+							const inntektsaar = formMethods.watch(`${path}.inntektsaar`)
+							const grunnlagProps = { inntektsaar, veiledningRegler, veiledningLoading }
 							return (
 								<>
 									<div className="flexbox--flex-wrap">
@@ -97,6 +115,9 @@ export const SigrunstubSummertSkattegrunnlagForm = () => {
 											label="Inntektsår"
 											options={getYearRangeOptions(2017, new Date().getFullYear())}
 											isClearable={false}
+											afterChange={(selected: { value: number } | null) =>
+												nullstillUgyldigeGrunnlag(path, selected?.value)
+											}
 										/>
 										<DollyDatepicker
 											name={`${path}.ajourholdstidspunkt`}
@@ -115,14 +136,26 @@ export const SigrunstubSummertSkattegrunnlagForm = () => {
 										<FormCheckbox name={`${path}.skjermet`} label="Skjermet" />
 									</div>
 
-									<GrunnlagArrayForm path={`${path}.grunnlag`} header="Grunnlag" />
+									<GrunnlagArrayForm
+										path={`${path}.grunnlag`}
+										header="Grunnlag"
+										oppgjoerstype="fastland"
+										{...grunnlagProps}
+									/>
 
 									<GrunnlagArrayForm
 										path={`${path}.kildeskattPaaLoennGrunnlag`}
 										header="Kildeskatt på lønnsgrunnlag"
+										oppgjoerstype="kildeskattPaaLoenn"
+										{...grunnlagProps}
 									/>
 
-									<GrunnlagArrayForm path={`${path}.svalbardGrunnlag`} header="Svalbard grunnlag" />
+									<GrunnlagArrayForm
+										path={`${path}.svalbardGrunnlag`}
+										header="Svalbard grunnlag"
+										oppgjoerstype="svalbard"
+										{...grunnlagProps}
+									/>
 								</>
 							)
 						}}

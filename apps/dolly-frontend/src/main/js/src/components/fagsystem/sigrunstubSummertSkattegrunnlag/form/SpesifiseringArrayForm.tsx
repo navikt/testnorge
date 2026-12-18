@@ -1,69 +1,85 @@
-import { getInitialKjoeretoey } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/Form'
+import { useFormContext } from 'react-hook-form'
+import * as _ from 'lodash-es'
 import { FormDollyFieldArray } from '@/components/ui/form/fieldArray/DollyFieldArray'
 import { FormSelect } from '@/components/ui/form/inputs/select/Select'
 import { FormTextInput } from '@/components/ui/form/inputs/textInput/TextInput'
-import { Hjelpetekst } from '@/components/hjelpetekst/Hjelpetekst'
+import { FormCheckbox } from '@/components/ui/form/inputs/checbox/Checkbox'
+import { codeToNorskLabel } from '@/utils/DataFormatter'
+import {
+	getInitialSpesifisering,
+	getSpesifiseringFelter,
+	getSpesifiseringFeltLabel,
+	SpesifiseringFelt,
+} from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/spesifiseringTyper'
 
-export const SpesifiseringArrayForm = ({ path }) => (
-	<FormDollyFieldArray
-		name={path}
-		header="Spesifisering"
-		newEntry={getInitialKjoeretoey()}
-		canBeEmpty={true}
-		whiteBackground={true}
-		nested
-	>
-		{(kjoeretoeyPath, idx) => (
-			<div className="flexbox--flex-wrap sigrun-form" key={idx}>
-				<FormSelect
-					name={`${kjoeretoeyPath}.type`}
-					size={'large'}
-					label="Type"
-					value={'Kjoeretoey'}
-					isDisabled={true}
-					options={[
-						// { value: 'EiendelerOgFasteEiendommer', label: 'Eiendeler og faste eiendommer' },
-						{ value: 'Kjoeretoey', label: 'Kjøretøy' }, //Kun kjøretøy som er støttet foreløpig
-						// { value: 'Spesifisering', label: 'Spesifisering' },
-					]}
-				/>
-				<div style={{ marginLeft: '-25px', marginRight: '20px', paddingTop: '30px' }}>
-					<Hjelpetekst> Foreløpig er det kun støtte for kjøretøy. </Hjelpetekst>
-				</div>
-				<FormTextInput
-					name={`${kjoeretoeyPath}.aarForFoerstegangsregistrering`}
-					label="År for førstegangsreg."
-					type={'number'}
-				/>
-				<FormTextInput
-					name={`${kjoeretoeyPath}.antattMarkedsverdi`}
-					label="Antatt markedsverdi"
-					type="number"
-				/>
-				<FormTextInput
-					name={`${kjoeretoeyPath}.antattVerdiSomNytt`}
-					label="Antatt verdi som nytt"
-					type="number"
-				/>
-				<FormTextInput name={`${kjoeretoeyPath}.beloep`} label="Beløp" type={'number'} />
-				<FormTextInput
-					name={`${kjoeretoeyPath}.eierandel`}
-					label="Eierandel beløp"
-					type={'number'}
-				/>
-				<FormTextInput name={`${kjoeretoeyPath}.fabrikatnavn`} label="Fabrikatnavn" />
-				<FormTextInput
-					name={`${kjoeretoeyPath}.formuesverdi`}
-					label="Formuesverdi"
-					type={'number'}
-				/>
-				<FormTextInput
-					name={`${kjoeretoeyPath}.formuesverdiForFormuesandel`}
-					label="Formuesverdi for formuesandel"
-					type={'number'}
-				/>
-				<FormTextInput name={`${kjoeretoeyPath}.registreringsnummer`} label="Registreringsnummer" />
-			</div>
-		)}
-	</FormDollyFieldArray>
-)
+interface SpesifiseringFeltInputProps {
+	path: string
+	felt: SpesifiseringFelt
+}
+
+const SpesifiseringFeltInput = ({ path, felt }: SpesifiseringFeltInputProps) => {
+	const name = `${path}.${felt.navn}`
+	const label = getSpesifiseringFeltLabel(felt)
+
+	if (felt.type === 'boolean') {
+		return <FormCheckbox name={name} label={label} />
+	}
+	if (felt.type === 'heltall' || felt.type === 'desimal') {
+		return <FormTextInput name={name} label={label} type="number" />
+	}
+	return <FormTextInput name={name} label={label} />
+}
+
+interface SpesifiseringArrayFormProps {
+	path: string
+	gyldigeTyper: Array<string>
+}
+
+export const SpesifiseringArrayForm = ({ path, gyldigeTyper }: SpesifiseringArrayFormProps) => {
+	const formMethods = useFormContext()
+
+	const typeOptions = gyldigeTyper.map((type) => ({ value: type, label: codeToNorskLabel(type) }))
+	const standardType = gyldigeTyper.length === 1 ? gyldigeTyper[0] : ''
+
+	const byttType = (spesifiseringPath: string, nyType: string) => {
+		const naavaerendeVerdier = formMethods.getValues(spesifiseringPath) ?? {}
+		const initialVerdier = getInitialSpesifisering(nyType)
+		formMethods.setValue(spesifiseringPath, {
+			...initialVerdier,
+			..._.pick(naavaerendeVerdier, Object.keys(initialVerdier)),
+			type: nyType,
+		})
+	}
+
+	return (
+		<FormDollyFieldArray
+			name={path}
+			header="Spesifisering"
+			newEntry={getInitialSpesifisering(standardType)}
+			canBeEmpty={true}
+			whiteBackground={true}
+			nested
+		>
+			{(spesifiseringPath: string, idx: number) => {
+				const type = formMethods.watch(`${spesifiseringPath}.type`)
+				return (
+					<div className="flexbox--flex-wrap sigrun-form" key={idx}>
+						<FormSelect
+							name={`${spesifiseringPath}.type`}
+							size={'xxlarge'}
+							label="Type"
+							options={typeOptions}
+							isClearable={false}
+							afterChange={(selected: { value: string } | null) =>
+								byttType(spesifiseringPath, selected?.value ?? '')
+							}
+						/>
+						{getSpesifiseringFelter(type).map((felt) => (
+							<SpesifiseringFeltInput key={felt.navn} path={spesifiseringPath} felt={felt} />
+						))}
+					</div>
+				)
+			}}
+		</FormDollyFieldArray>
+	)
+}
