@@ -65,7 +65,7 @@ const PdlMiljoeKnapp = ({ ident, hentQ1, label }: PdlMiljoeKnappProps) => {
 			overlayStyle={{ opacity: 1 }}
 			// Data maa hentes paa nytt hver gang i tilfelle endringer gjort direkte paa person
 			destroyTooltipOnHide={{ keepParent: false }}
-			externalTrigger={['hover', 'focus']}
+			externalShowOnFocus
 			externalOnVisibleChange={(visible: boolean) => visible && setHarApnet(true)}
 		>
 			<MiljoeKnapp label={label} status={status} />

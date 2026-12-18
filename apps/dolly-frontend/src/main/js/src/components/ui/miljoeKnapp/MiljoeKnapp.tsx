@@ -1,13 +1,14 @@
 import * as React from 'react'
+import styled from 'styled-components'
 import { Loader } from '@navikt/ds-react'
 import { CheckmarkCircleFillIcon, XMarkOctagonFillIcon } from '@navikt/aksel-icons'
-import './MiljoeKnapp.less'
 
 export type MiljoeStatus = 'ikkeHentet' | 'laster' | 'funnet' | 'feil'
 
 export interface MiljoeKnappProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	label: string
 	status: MiljoeStatus
+	ref?: React.Ref<HTMLButtonElement>
 }
 
 const statustekster: Record<MiljoeStatus, string> = {
@@ -17,28 +18,56 @@ const statustekster: Record<MiljoeStatus, string> = {
 	feil: 'ingen data eller feil ved henting',
 }
 
-export const MiljoeKnapp = React.forwardRef<HTMLButtonElement, MiljoeKnappProps>(
-	({ label, status, className, ...props }, ref) => {
-		const statusindikator = {
-			ikkeHentet: null,
-			laster: <Loader size="xsmall" variant="inverted" title="Laster" />,
-			funnet: <CheckmarkCircleFillIcon aria-hidden />,
-			feil: <XMarkOctagonFillIcon aria-hidden />,
-		}[status]
+const fargerolle: Record<MiljoeStatus, 'accent' | 'success' | 'danger'> = {
+	ikkeHentet: 'accent',
+	laster: 'accent',
+	funnet: 'success',
+	feil: 'danger',
+}
 
-		return (
-			<button
-				{...props}
-				ref={ref}
-				type="button"
-				className={`miljoe-knapp miljoe-knapp--${status}${className ? ` ${className}` : ''}`}
-				aria-label={`${label}, ${statustekster[status]}`}
-			>
-				{label}
-				{statusindikator}
-			</button>
-		)
-	},
-)
+export const MiljoeKnapp = ({ label, status, className, ref, ...props }: MiljoeKnappProps) => {
+	const statusindikator = {
+		ikkeHentet: null,
+		laster: <Loader size="xsmall" variant="inverted" title="Laster" />,
+		funnet: <CheckmarkCircleFillIcon aria-hidden />,
+		feil: <XMarkOctagonFillIcon aria-hidden />,
+	}[status]
 
-MiljoeKnapp.displayName = 'MiljoeKnapp'
+	return (
+		<StyledMiljoeKnapp
+			{...props}
+			ref={ref}
+			type="button"
+			$rolle={fargerolle[status]}
+			className={`miljoe-knapp miljoe-knapp--${status}${className ? ` ${className}` : ''}`}
+			aria-label={`${label}, ${statustekster[status]}`}
+		>
+			{label}
+			{statusindikator}
+		</StyledMiljoeKnapp>
+	)
+}
+
+const StyledMiljoeKnapp = styled.button<{ $rolle: 'accent' | 'success' | 'danger' }>`
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	cursor: pointer;
+	border-radius: 4px;
+	padding: 2px 6px;
+	font-family: inherit;
+	font-size: 0.8rem;
+	margin-right: 10px;
+	border: 1px solid ${({ $rolle }) => `var(--ax-border-${$rolle}-strong)`};
+	background: ${({ $rolle }) => `var(--ax-bg-${$rolle}-strong)`};
+	color: ${({ $rolle }) => `var(--ax-text-${$rolle}-contrast)`};
+
+	&:hover {
+		background: ${({ $rolle }) => `var(--ax-bg-${$rolle}-strong-hover)`};
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--ax-border-focus);
+		outline-offset: 2px;
+	}
+`

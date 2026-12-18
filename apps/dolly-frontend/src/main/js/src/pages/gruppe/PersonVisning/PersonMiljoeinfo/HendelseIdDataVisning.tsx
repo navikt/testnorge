@@ -204,8 +204,10 @@ type HendelseTooltipProps = {
 const HendelseTooltip = ({ triggerText, ident, relatertIdent }: HendelseTooltipProps) => {
 	const [isStickyOpen, setIsStickyOpen] = React.useState(false)
 	const [isTooltipOpen, setIsTooltipOpen] = React.useState(false)
-	const { loading, error } = useHendelseId(ident, relatertIdent)
-	const status: MiljoeStatus = loading ? 'laster' : error ? 'feil' : 'funnet'
+	const { data, loading, error } = useHendelseId(ident, relatertIdent)
+	const typed = data as HendelseData | undefined
+	const harData = relatertIdent ? Array.isArray(typed?.ordrer) : Boolean(typed?.hovedperson)
+	const status: MiljoeStatus = loading ? 'laster' : error || !harData ? 'feil' : 'funnet'
 
 	const handleVisibleChange = (visible: boolean) => {
 		setIsTooltipOpen(visible)
@@ -229,7 +231,8 @@ const HendelseTooltip = ({ triggerText, ident, relatertIdent }: HendelseTooltipP
 					onCategoryOpened={handleCategoryOpened}
 				/>
 			}
-			externalTrigger={isStickyOpen ? ['click'] : ['hover', 'focus']}
+			externalTrigger={isStickyOpen ? ['click'] : ['hover']}
+			externalShowOnFocus={!isStickyOpen}
 			externalPopupVisible={isTooltipOpen}
 			externalOnVisibleChange={handleVisibleChange}
 			align={{ offset: [0, -10] }}

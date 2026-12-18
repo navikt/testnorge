@@ -56,7 +56,7 @@ export const TpsDataVisning = ({ data }: TpsData) => {
 						}}
 						key={idx}
 						overlayStyle={{ opacity: 1 }}
-						externalTrigger={['hover', 'focus']}
+						externalShowOnFocus
 					>
 						<MiljoeKnapp
 							label={miljoe.miljoe.toUpperCase()}
