@@ -35,6 +35,8 @@ public class InstdataConsumer extends ConsumerStatus {
     private final TokenExchange tokenService;
     private final ServerProperties serverProperties;
 
+    private static final MiljoerResponse miljoerResponseCache = new MiljoerResponse();
+
     public InstdataConsumer(
             TokenExchange tokenService,
             Consumers consumers,
@@ -51,8 +53,15 @@ public class InstdataConsumer extends ConsumerStatus {
     @Timed(name = "providers", tags = {"operation", "inst_getMiljoer"})
     public Mono<MiljoerResponse> getMiljoer() {
 
+        if (!miljoerResponseCache.getInstitusjonsoppholdEnvironments().isEmpty() && !miljoerResponseCache.getKdiEnvironments().isEmpty()) {
+            return Mono.just(miljoerResponseCache);
+        }
         return tokenService.exchange(serverProperties)
-                .flatMap(token -> new InstdataGetMiljoerCommand(webClient, token.getTokenValue()).call());
+                .flatMap(token -> new InstdataGetMiljoerCommand(webClient, token.getTokenValue()).call())
+                .doOnNext(miljoerResponse -> {
+                        miljoerResponseCache.setInstitusjonsoppholdEnvironments(miljoerResponse.getInstitusjonsoppholdEnvironments());
+                        miljoerResponseCache.setKdiEnvironments(miljoerResponse.getKdiEnvironments());
+                });
     }
 
     @Timed(name = "providers", tags = {"operation", "inst_getInstdata"})

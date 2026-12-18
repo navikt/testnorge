@@ -13,6 +13,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.Callable;
 
 @Slf4j
@@ -45,13 +46,13 @@ public class InstdataPostCommand implements Callable<Mono<InstdataResponse>> {
                 .map(resultat -> InstdataResponse.builder()
                         .personident(instdata.getNorskident())
                         .status(HttpStatus.valueOf(resultat.getStatusCode().value()))
-                        .environments(List.of(miljoe))
+                        .environments(Set.of(miljoe))
                         .institusjonsopphold(resultat.getBody())
                         .build())
                 .doOnError(WebClientError.logTo(log))
                 .retryWhen(WebClientError.is5xxException())
                 .onErrorResume(throwable ->
                         InstdataResponse.of(WebClientError.describe(throwable),
-                        instdata.getNorskident(), List.of(miljoe)));
+                        instdata.getNorskident(), Set.of(miljoe)));
     }
 }

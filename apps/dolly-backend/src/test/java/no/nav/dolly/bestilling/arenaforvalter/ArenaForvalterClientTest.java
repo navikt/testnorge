@@ -85,7 +85,7 @@ class ArenaForvalterClientTest {
         when(applicationConfig.getClientTimeout()).thenReturn(30L);
 
         BestillingProgress progress = new BestillingProgress();
-        when(arenaForvalterConsumer.getEnvironments()).thenReturn(Flux.just(ENV));
+        when(arenaForvalterConsumer.getEnvironments()).thenReturn(Mono.just(singleton(ENV)));
         when(arenaForvalterConsumer.getArenaBruker(anyString(), anyString()))
                 .thenReturn(Mono.just(ArenaStatusResponse.builder()
                         .status(HttpStatus.OK)
@@ -118,7 +118,7 @@ class ArenaForvalterClientTest {
         when(applicationConfig.getClientTimeout()).thenReturn(30L);
 
         var progress = new BestillingProgress();
-        when(arenaForvalterConsumer.getEnvironments()).thenReturn(Flux.just(ENV));
+        when(arenaForvalterConsumer.getEnvironments()).thenReturn(Mono.just(singleton(ENV)));
 
         var request = new RsDollyBestillingRequest();
         request.setArenaforvalter(Arenadata.builder().build());
@@ -157,7 +157,7 @@ class ArenaForvalterClientTest {
         var request = new RsDollyBestillingRequest();
         request.setArenaforvalter(Arenadata.builder().build());
         request.setEnvironments(singleton(ENV));
-        when(arenaForvalterConsumer.getEnvironments()).thenReturn(Flux.just(ENV));
+        when(arenaForvalterConsumer.getEnvironments()).thenReturn(Mono.just(singleton(ENV)));
         when(transactionHelperService.persister(any(), any(), any(), any())).thenReturn(Mono.just(progress));
 
         StepVerifier.create(arenaForvalterClient.gjenopprett(request, DollyPerson.builder().ident(IDENT)
@@ -174,7 +174,7 @@ class ArenaForvalterClientTest {
         var request = new RsDollyBestillingRequest();
         request.setArenaforvalter(Arenadata.builder().build());
         request.setEnvironments(singleton("t3"));
-        when(arenaForvalterConsumer.getEnvironments()).thenReturn(Flux.just(ENV));
+        when(arenaForvalterConsumer.getEnvironments()).thenReturn(Mono.just(singleton(ENV)));
         when(transactionHelperService.persister(any(), any(), any(), any())).thenReturn(Mono.just(progress));
 
         StepVerifier.create(arenaForvalterClient.gjenopprett(request, DollyPerson.builder().ident(IDENT).build(),

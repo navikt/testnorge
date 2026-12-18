@@ -9,9 +9,10 @@ import org.apache.commons.collections4.map.HashedMap;
 import org.springframework.http.HttpStatus;
 import reactor.core.publisher.Mono;
 
-import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static java.util.Objects.isNull;
 
@@ -26,9 +27,9 @@ public class InstdataResponse {
 
     private String personident;
     private Map<String, List<InstdataDTO>> institusjonsopphold;
-    private List<String> environments;
+    private Set<String> environments;
 
-    public static Mono<InstdataResponse> of(WebClientError.Description description, String ident, List<String> miljoer) {
+    public static Mono<InstdataResponse> of(WebClientError.Description description, String ident, Set<String> miljoer) {
 
         return Mono.just(InstdataResponse
                 .builder()
@@ -39,10 +40,10 @@ public class InstdataResponse {
                 .build());
     }
 
-    public List<String> getEnvironments() {
+    public Set<String> getEnvironments() {
 
         if (isNull(environments)) {
-            environments = new ArrayList<>();
+            environments = new HashSet<>();
         }
         return environments;
     }

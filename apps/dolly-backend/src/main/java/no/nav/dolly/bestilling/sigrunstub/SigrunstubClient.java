@@ -3,7 +3,7 @@ package no.nav.dolly.bestilling.sigrunstub;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import ma.glasnost.orika.MapperFacade;
-import no.nav.dolly.bestilling.ClientRegister;
+import no.nav.dolly.bestilling.ValidationClientRegister;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubPensjonsgivendeInntektRequest;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubResponse;
 import no.nav.dolly.bestilling.sigrunstub.dto.SigrunstubSummertskattegrunnlagRequest;
@@ -23,6 +23,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -35,7 +36,7 @@ import static org.apache.commons.lang3.StringUtils.isNumeric;
 @Log4j2
 @Service
 @RequiredArgsConstructor
-public class SigrunstubClient implements ClientRegister {
+public class SigrunstubClient implements ValidationClientRegister {
 
     private static final String IDENT = "ident";
     private static final String SIGRUNSTUB_SUMMERT = "SIGRUN_SUMMERT:%s";
@@ -162,7 +163,13 @@ public class SigrunstubClient implements ClientRegister {
     }
 
     @Override
-    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+    public Set<String> getBestillingsfelter() {
+        return Set.of("sigrunstubPensjonsgivende",
+                "sigrunstubSummertSkattegrunnlag");
+    }
+
+    @Override
+    public Mono<String> valider(RsDollyUtvidetBestilling bestilling) {
 
         if (!bestilling.getSigrunstubSummertSkattegrunnlag().isEmpty()) {
 

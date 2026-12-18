@@ -3,24 +3,30 @@ package no.nav.dolly.bestilling.aareg;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
-import no.nav.dolly.bestilling.ClientRegister;
+import no.nav.dolly.bestilling.ValidationClientRegister;
 import no.nav.dolly.bestilling.aareg.domain.ArbeidsforholdRespons;
+import no.nav.dolly.bestilling.organisasjonforvalter.OrganisasjonConsumer;
+import no.nav.dolly.bestilling.organisasjonforvalter.domain.OrganisasjonFraMiljoeDTO;
 import no.nav.dolly.config.ApplicationConfig;
+import no.nav.dolly.consumer.kodeverk.KodeverkConsumer;
 import no.nav.dolly.domain.jpa.BestillingProgress;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
-import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAareg;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.service.TransactionHelperService;
 import no.nav.testnav.libs.dto.aareg.v1.Arbeidsforhold;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsAareg;
+import no.nav.testnav.libs.dto.dollybackend.v1.registre.aareg.RsOrganisasjon;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
@@ -38,30 +44,26 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class AaregClient implements ClientRegister {
+public class AaregClient implements ValidationClientRegister {
 
     public static final Set<String> MILJOER_SUPPORTED = Set.of("q1", "q2", "q4");
     public static final String IDENT = "Ident";
     private static final String SYSTEM = "AAREG";
+    private static final Set<String> GYLDIGE_ENHETSTYPER = Set.of("BEDR", "AAFY");
 
     private final AaregConsumer aaregConsumer;
     private final ApplicationConfig applicationConfig;
     private final ErrorStatusDecoder errorStatusDecoder;
+    private final KodeverkConsumer kodeverkConsumer;
     private final MapperFacade mapperFacade;
+    private final OrganisasjonConsumer organisasjonConsumer;
     private final TransactionHelperService transactionHelperService;
-
-    @Override
-    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
-        return validateEnvironments(bestilling,
-                bestilling.getAareg().stream().anyMatch(aareg -> nonNull(aareg.getArbeidsgiver())),
-                "arbeidsforhold i Aareg");
-    }
 
     @Override
     public Mono<BestillingProgress> gjenopprett(RsDollyUtvidetBestilling bestilling, DollyPerson dollyPerson, BestillingProgress progress) {
 
         if (bestilling.getAareg().isEmpty() ||
-                bestilling.getAareg().stream().noneMatch(aareg -> nonNull(aareg.getArbeidsgiver()))) {
+            bestilling.getAareg().stream().noneMatch(aareg -> nonNull(aareg.getArbeidsgiver()))) {
 
             return Mono.empty();
         }
@@ -92,6 +94,125 @@ public class AaregClient implements ClientRegister {
     public void release(List<String> identer) {
 
         // Sletting av arbeidsforhold er pt ikke støttet
+    }
+
+    @Override
+    public Set<String> getBestillingsfelter() {
+        return Set.of("aareg");
+    }
+
+    @Override
+    public Mono<String> valider(RsDollyUtvidetBestilling bestilling) {
+
+        if (bestilling.getAareg().isEmpty()) {
+            return Mono.empty();
+        }
+
+        var miljoeErrStatus = validateEnvironments(bestilling, true, MILJOER_SUPPORTED, "arbeidsforhold i Aareg");
+
+        if (!miljoeErrStatus.isEmpty()) {
+            return Mono.just(miljoeErrStatus);
+        }
+
+        var organisasjoner = bestilling.getAareg().stream()
+                .map(aareg -> aareg.getArbeidsgiver() instanceof RsOrganisasjon org ? org.getOrgnummer() : null)
+                .filter(StringUtils::isNotBlank)
+                .distinct()
+                .toList();
+
+        var kodeverk = Set.of("Arbeidsforholdstyper", "Yrker", "Fartsområder", "Skipsregistre", "Skipstyper");
+
+        return Mono.zip(
+                        Flux.fromIterable(organisasjoner)
+                                .flatMap(orgnummer -> organisasjonConsumer.hentOrganisasjonFraMiljoe(orgnummer)
+                                        .map(perMiljoe -> Map.entry(orgnummer, perMiljoe)))
+                                .collectMap(Map.Entry::getKey, Map.Entry::getValue),
+                        Flux.fromIterable(kodeverk)
+                                .flatMap(kverk -> kodeverkConsumer.getKodeverkByName(kverk)
+                                        .map(kodeverkMap -> Map.entry(kverk, kodeverkMap)))
+                                .collectMap(Map.Entry::getKey, Map.Entry::getValue))
+                .map(tuple -> {
+                    var status = new StringBuilder();
+                    var organisasjonerFraMiljoe = tuple.getT1();
+                    var kodeverkIFellesKodeverk = tuple.getT2();
+                    bestilling.getAareg().forEach(aareg -> {
+                        if (isNull(aareg.getAnsettelsesPeriode()) || isNull(aareg.getAnsettelsesPeriode().getFom())) {
+                            status.append("Arbeidsforhold mangler ansettelsesPeriode.fom%n".formatted());
+                        }
+                        if (isNull(aareg.getArbeidsgiver())) {
+                            status.append("Arbeidsforhold mangler arbeidsgiver%n".formatted());
+                        } else if (aareg.getArbeidsgiver() instanceof RsOrganisasjon org && isBlank(org.getOrgnummer())) {
+                            status.append("Arbeidsgiver mangler orgnummer%n".formatted());
+                        }
+                        if (isNull(aareg.getArbeidsforholdstype())) {
+                            status.append("Arbeidsforhold mangler arbeidsforholdstype%n".formatted());
+                        } else if (!kodeverkIFellesKodeverk.get("Arbeidsforholdstyper").containsKey(aareg.getArbeidsforholdstype())) {
+                            status.append("Arbeidsforholdstype %s finnes ikke i kodeverk \"Arbeidsforholdstyper\"%n".formatted(aareg.getArbeidsforholdstype()));
+                        }
+                        if (isNull(aareg.getArbeidsavtale())) {
+                            status.append("Arbeidsforhold mangler arbeidsavtale%n".formatted());
+                        } else if (isNull(aareg.getArbeidsavtale().getYrke())) {
+                            status.append("Arbeidsforhold mangler yrke%n".formatted());
+                        } else if (!kodeverkIFellesKodeverk.get("Yrker").containsKey(aareg.getArbeidsavtale().getYrke())) {
+                            status.append("Yrke %s finnes ikke i kodeverket Yrker.%n".formatted(aareg.getArbeidsavtale().getYrke()));
+                        }
+                        if ("maritimtArbeidsforhold".equals(aareg.getArbeidsforholdstype()) && aareg.getFartoy().isEmpty()) {
+                            status.append("Maritimt arbeidsforhold mangler fartøy%n".formatted());
+                        }
+                        aareg.getFartoy().forEach(fartoy -> {
+                            if (isNull(fartoy.getFartsomraade())) {
+                                status.append("Arbeidsforhold mangler fartøy.fartsområde%n".formatted());
+                            } else if (!kodeverkIFellesKodeverk.get("Fartsområder").containsKey(fartoy.getFartsomraade())) {
+                                status.append("Fartsområde %s finnes ikke i kodeverket Fartsområder.%n".formatted(fartoy.getFartsomraade()));
+                            }
+                            if (isNull(fartoy.getSkipsregister())) {
+                                status.append("Arbeidsforhold mangler fartøy.skipsregister%n".formatted());
+                            } else if (!kodeverkIFellesKodeverk.get("Skipsregistre").containsKey(fartoy.getSkipsregister())) {
+                                status.append("Skipsregister %s finnes ikke i kodeverket Skipsregistre.%n".formatted(fartoy.getSkipsregister()));
+                            }
+                            if (isNull(fartoy.getSkipstype())) {
+                                status.append("Arbeidsforhold mangler fartøy.skipstype%n".formatted());
+                            } else if (!kodeverkIFellesKodeverk.get("Skipstyper").containsKey(fartoy.getSkipstype())) {
+                                status.append("Skipstype %s finnes ikke i kodeverket Skipstyper.%n".formatted(fartoy.getSkipstype()));
+                            }
+                        });
+                    });
+                    organisasjoner.forEach(orgnummer -> validerArbeidsgiver(orgnummer,
+                            organisasjonerFraMiljoe.getOrDefault(orgnummer, Map.of()), bestilling.getEnvironments(), status));
+                    return status.toString();
+                })
+                .filter(status -> !status.isEmpty());
+    }
+
+    private void validerArbeidsgiver(String orgnummer, Map<String, OrganisasjonFraMiljoeDTO> organisasjonPerMiljoe,
+                                     Set<String> miljoer, StringBuilder status) {
+
+        if (organisasjonPerMiljoe.isEmpty()) {
+            status.append("Arbeidsgiver med orgnummer %s finnes ikke i noen miljøer%n".formatted(orgnummer));
+            return;
+        }
+
+        var ikkeTreffMiljoer = miljoer.stream()
+                .filter(miljoe -> !organisasjonPerMiljoe.containsKey(miljoe))
+                .toList();
+        if (!ikkeTreffMiljoer.isEmpty()) {
+            status.append("Arbeidsgiver med orgnummer %s finnes ikke i miljøene [%s]%n"
+                    .formatted(orgnummer, String.join(", ", ikkeTreffMiljoer)));
+        }
+
+        for (var miljoe : miljoer) {
+            var organisasjon = organisasjonPerMiljoe.get(miljoe);
+            if (nonNull(organisasjon)) {
+                var enhetstype = organisasjon.getEnhetstype();
+                if (isBlank(enhetstype)) {
+                    status.append("Arbeidsgiver med orgnummer %s mangler enhetstype i miljø %s%n"
+                            .formatted(orgnummer, miljoe));
+                } else if (!GYLDIGE_ENHETSTYPER.contains(enhetstype)) {
+                    status.append("Arbeidsgiver med orgnummer %s har enhetstype %s i miljø %s. Forventet BEDR eller AAFY.%n"
+                            .formatted(orgnummer, enhetstype, miljoe));
+                }
+            }
+        }
     }
 
     private Mono<BestillingProgress> oppdaterStatus(BestillingProgress progress, String status) {

@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
+import java.util.Set;
 
 @Data
 @Builder
@@ -16,5 +16,5 @@ public class InstdataRequest {
     private String personident;
     private String norskident;
     private String environment;
-    private List<String> environments;
+    private Set<String> environments;
 }

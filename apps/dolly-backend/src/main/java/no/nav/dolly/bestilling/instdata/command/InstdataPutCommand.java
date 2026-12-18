@@ -12,6 +12,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.Callable;
 
 @Slf4j
@@ -44,7 +45,7 @@ public class InstdataPutCommand implements Callable<Mono<InstdataResponse>> {
                 .map(resultat ->
                         InstdataResponse.builder()
                         .status(HttpStatus.valueOf(resultat.getStatusCode().value()))
-                        .environments(List.of(miljoe))
+                        .environments(Set.of(miljoe))
                         .institusjonsopphold(Map.of(miljoe, List.of(InstdataDTO.builder()
                                         .oppholdId(instdata.getOppholdId())
                                 .build())))
@@ -58,13 +59,13 @@ public class InstdataPutCommand implements Callable<Mono<InstdataResponse>> {
                             .formatted(instdata.getOppholdId()))) {
                         return Mono.just(InstdataResponse.builder()
                                 .status(HttpStatus.OK)
-                                .environments(List.of(miljoe))
+                                .environments(Set.of(miljoe))
                                 .build());
                     } else {
                         return Mono.just(InstdataResponse.builder()
                                 .status(error.getStatus())
                                 .feilmelding(error.getMessage())
-                                .environments(List.of(miljoe))
+                                .environments(Set.of(miljoe))
                                 .build());
                     }
                 });

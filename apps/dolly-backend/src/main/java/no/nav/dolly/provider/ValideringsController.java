@@ -1,7 +1,7 @@
 package no.nav.dolly.provider;
 
 import lombok.RequiredArgsConstructor;
-import no.nav.dolly.bestilling.service.ValidationService;
+import no.nav.dolly.bestilling.service.ValidatorService;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,11 +18,11 @@ import reactor.core.publisher.Mono;
 @RequiredArgsConstructor
 public class ValideringsController {
 
-    private final ValidationService validationService;
+    private final ValidatorService validationService;
 
     @PostMapping
     public Mono<Void> validerInntekter(@RequestBody RsDollyUtvidetBestilling request) {
 
-        return validationService.validate(request);
+        return validationService.valider(request);
     }
 }

@@ -139,7 +139,7 @@ class SigrunstubClientTest {
 
         var request = validationRequest(inntektsaar);
 
-        StepVerifier.create(sigrunStubClient.validate(request))
+        StepVerifier.create(sigrunStubClient.valider(request))
                 .assertNext(message -> {
                     assertThat(message).containsOnlyOnce("Inntektsår")
                             .doesNotContain("utenfor gyldig periode");
@@ -153,7 +153,7 @@ class SigrunstubClientTest {
     @ValueSource(strings = {"2020", "2024", "2025"})
     void shouldAcceptIncomeYearsWithinInclusiveRuleBounds(String inntektsaar) {
 
-        StepVerifier.create(sigrunStubClient.validate(validationRequest(inntektsaar)))
+        StepVerifier.create(sigrunStubClient.valider(validationRequest(inntektsaar)))
                 .expectNext("")
                 .verifyComplete();
     }
@@ -162,7 +162,7 @@ class SigrunstubClientTest {
     @ValueSource(strings = {"2019", "2026"})
     void shouldValidateIncomeYearRangeForAllGroundLists(String inntektsaar) {
 
-        StepVerifier.create(sigrunStubClient.validate(validationRequest(inntektsaar)))
+        StepVerifier.create(sigrunStubClient.valider(validationRequest(inntektsaar)))
                 .assertNext(message -> assertThat(message)
                         .contains("Inntektsår " + inntektsaar, "utenfor gyldig periode",
                                 "oppgjørstype fastland", "oppgjørstype kildeskattPaaLoenn", "oppgjørstype svalbard")

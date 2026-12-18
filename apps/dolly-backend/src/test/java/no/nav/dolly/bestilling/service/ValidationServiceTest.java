@@ -1,6 +1,6 @@
 package no.nav.dolly.bestilling.service;
 
-import no.nav.dolly.bestilling.ClientRegister;
+import no.nav.dolly.bestilling.ValidationClientRegister;
 import no.nav.dolly.exceptions.DollyFunctionalException;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import org.junit.jupiter.api.Test;
@@ -8,6 +8,7 @@ import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
@@ -15,31 +16,33 @@ import static org.mockito.Mockito.when;
 
 class ValidationServiceTest {
 
-    private final ClientRegister firstRegister = mock(ClientRegister.class);
-    private final ClientRegister secondRegister = mock(ClientRegister.class);
-    private final ValidationService service = new ValidationService(List.of(firstRegister, secondRegister));
+    private final ValidationClientRegister firstRegister = mock(ValidationClientRegister.class);
+    private final ValidationClientRegister secondRegister = mock(ValidationClientRegister.class);
+    private final ValidatorService service = new ValidatorService(List.of(firstRegister, secondRegister));
     private final RsDollyUtvidetBestilling bestilling = new RsDollyUtvidetBestilling();
 
     @Test
     void shouldCompleteWithoutValidationErrors() {
 
-        when(firstRegister.validate(bestilling)).thenReturn(Mono.empty());
-        when(secondRegister.validate(bestilling)).thenReturn(Mono.just(" "));
+        when(firstRegister.valider(bestilling)).thenReturn(Mono.empty());
+        when(secondRegister.valider(bestilling)).thenReturn(Mono.just(" "));
 
-        StepVerifier.create(service.validate(bestilling)).verifyComplete();
+        StepVerifier.create(service.valider(bestilling)).verifyComplete();
     }
 
     @Test
     void shouldRejectBestillingWithAllRegisterValidationErrors() {
 
-        when(firstRegister.validate(bestilling)).thenReturn(Mono.just("Ugyldig fordel"));
-        when(secondRegister.validate(bestilling)).thenReturn(Mono.just("Mangler beskrivelse"));
+        when(firstRegister.valider(bestilling)).thenReturn(Mono.just("Ugyldig fordel"));
+        when(secondRegister.valider(bestilling)).thenReturn(Mono.just("Mangler beskrivelse"));
+        when(firstRegister.getBestillingsfelter()).thenReturn(Set.of("inntekt"));
+        when(secondRegister.getBestillingsfelter()).thenReturn(Set.of("dokarkiv"));
 
-        StepVerifier.create(service.validate(bestilling))
+        StepVerifier.create(service.valider(bestilling))
                 .expectErrorSatisfies(error -> assertThat(error)
                         .isInstanceOf(DollyFunctionalException.class)
-                        .hasMessageContaining("Ugyldig fordel")
-                        .hasMessageContaining("Mangler beskrivelse"))
+                        .hasMessageContaining("inntekt: Ugyldig fordel")
+                        .hasMessageContaining("dokarkiv: Mangler beskrivelse"))
                 .verify();
     }
 
@@ -47,9 +50,9 @@ class ValidationServiceTest {
     void shouldPropagateValidationEndpointFailures() {
 
         var failure = new IllegalStateException("Inntektstub er utilgjengelig");
-        when(firstRegister.validate(bestilling)).thenReturn(Mono.error(failure));
+        when(firstRegister.valider(bestilling)).thenReturn(Mono.error(failure));
 
-        StepVerifier.create(service.validate(bestilling))
+        StepVerifier.create(service.valider(bestilling))
                 .expectErrorSatisfies(error -> assertThat(error).isSameAs(failure))
                 .verify();
     }

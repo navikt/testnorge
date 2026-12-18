@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
+import java.util.HashMap;
 import java.util.Map;
 
 @Service
@@ -19,6 +20,8 @@ public class KodeverkConsumer {
     private final TokenExchange tokenService;
     private final WebClient webClient;
     private final ServerProperties serverProperties;
+
+    private static final Map<String, Map<String, String>> kodeverkCache = new HashMap<>();
 
     public KodeverkConsumer(
             TokenExchange tokenService,
@@ -35,10 +38,15 @@ public class KodeverkConsumer {
 
     public Mono<Map<String, String>> getKodeverkByName(String kodeverk) {
 
+        if (kodeverkCache.containsKey(kodeverk)) {
+            return Mono.just(kodeverkCache.get(kodeverk));
+        }
+
         return tokenService.exchange(serverProperties)
                 .flatMap(token -> new KodeverkGetCommand(webClient, kodeverk, token.getTokenValue()).call())
                 .doOnNext(response -> log.info("Hentet kodeverk {}, status {} melding {}",
                         response.getKodeverknavn(), response.getStatus(), response.getMessage()))
-                .map(KodeverkDTO::getKodeverk);
+                .map(KodeverkDTO::getKodeverk)
+                .doOnNext(kodeverkMap -> kodeverkCache.put(kodeverk, kodeverkMap));
     }
 }

@@ -11,7 +11,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import reactor.core.publisher.Mono;
 
-import java.util.List;
+import java.util.Set;
 import java.util.concurrent.Callable;
 
 @RequiredArgsConstructor
@@ -22,7 +22,7 @@ public class InstdataDeleteCommand implements Callable<Mono<InstdataResponse>> {
 
     private final WebClient webClient;
     private final String ident;
-    private final List<String> miljoer;
+    private final Set<String> miljoer;
     private final String token;
 
     @Override

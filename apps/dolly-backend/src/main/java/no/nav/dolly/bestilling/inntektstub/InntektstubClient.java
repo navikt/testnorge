@@ -3,7 +3,7 @@ package no.nav.dolly.bestilling.inntektstub;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
-import no.nav.dolly.bestilling.ClientRegister;
+import no.nav.dolly.bestilling.ValidationClientRegister;
 import no.nav.dolly.bestilling.inntektstub.domain.Inntektsinformasjon;
 import no.nav.dolly.bestilling.inntektstub.domain.ValideringRequest;
 import no.nav.dolly.domain.jpa.BestillingProgress;
@@ -43,7 +43,7 @@ import static org.apache.commons.lang3.StringUtils.truncate;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class InntektstubClient implements ClientRegister {
+public class InntektstubClient implements ValidationClientRegister {
 
     private static final DateTimeFormatter YEAR_MONTH_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM");
     private static final int MAX_STATUS_LEN = 200;
@@ -195,11 +195,12 @@ public class InntektstubClient implements ClientRegister {
 
     @Override
     public Set<String> getBestillingsfelter() {
-        return Set.of("inntekter", "inntektstub");
+        return Set.of("inntekter",
+                "inntektstub");
     }
 
     @Override
-    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+    public Mono<String> valider(RsDollyUtvidetBestilling bestilling) {
 
         return Flux.defer(() -> {
                     if (!bestilling.getInntekter().isEmpty()) {

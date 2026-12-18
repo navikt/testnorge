@@ -2,12 +2,14 @@ package no.nav.dolly.bestilling.organisasjonforvalter;
 
 import lombok.extern.slf4j.Slf4j;
 import no.nav.dolly.bestilling.organisasjonforvalter.command.GetOrganisasjonCommand;
+import no.nav.dolly.bestilling.organisasjonforvalter.command.GetOrganisasjonFraMiljoeCommand;
 import no.nav.dolly.bestilling.organisasjonforvalter.domain.BestillingRequest;
 import no.nav.dolly.bestilling.organisasjonforvalter.domain.BestillingResponse;
 import no.nav.dolly.bestilling.organisasjonforvalter.domain.DeployRequest;
 import no.nav.dolly.bestilling.organisasjonforvalter.domain.DeployResponse;
 import no.nav.dolly.bestilling.organisasjonforvalter.domain.OrganisasjonDeployStatus;
 import no.nav.dolly.bestilling.organisasjonforvalter.domain.OrganisasjonDetaljer;
+import no.nav.dolly.bestilling.organisasjonforvalter.domain.OrganisasjonFraMiljoeDTO;
 import no.nav.dolly.config.Consumers;
 import no.nav.dolly.metrics.Timed;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
@@ -21,7 +23,9 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static java.lang.String.format;
@@ -41,6 +45,8 @@ public class OrganisasjonConsumer {
     private final TokenExchange tokenService;
     private final WebClient webClient;
     private final ServerProperties serverProperties;
+
+    private static final Map<String, Map<String, OrganisasjonFraMiljoeDTO>> orgCache = new HashMap<>();
 
     public OrganisasjonConsumer(
             TokenExchange tokenService,
@@ -112,6 +118,18 @@ public class OrganisasjonConsumer {
         log.info("Organisasjon deploy sendt, callId: {}, consumerId: {}", navCallId, CONSUMER);
 
         return sendDeployOrganisasjonRequest(request, navCallId);
+    }
+
+    public Mono<Map<String, OrganisasjonFraMiljoeDTO>> hentOrganisasjonFraMiljoe(String orgnummer) {
+
+        if (orgCache.containsKey(orgnummer)) {
+            return Mono.just(orgCache.get(orgnummer));
+        } else {
+            return tokenService.exchange(serverProperties)
+                    .flatMapMany(token -> new GetOrganisasjonFraMiljoeCommand(webClient, orgnummer, token.getTokenValue()).call())
+                    .next()
+                    .doOnNext(result -> orgCache.put(orgnummer, result));
+        }
     }
 
     private Mono<DeployResponse> sendDeployOrganisasjonRequest(DeployRequest deployRequest, String callId) {

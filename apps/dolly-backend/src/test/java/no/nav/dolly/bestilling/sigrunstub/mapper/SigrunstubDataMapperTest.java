@@ -253,9 +253,9 @@ class SigrunstubDataMapperTest {
         assertThat(result.getSkatteoppgjoersdato()).isNull();
         assertThat(result.getSkjermet()).isNull();
         assertThat(result.getStadie()).isNull();
-        assertThat(result.getGrunnlag()).isNull();
-        assertThat(result.getKildeskattPaaLoennGrunnlag()).isNull();
-        assertThat(result.getSvalbardGrunnlag()).isNull();
+        assertThat(result.getGrunnlag()).isEmpty();
+        assertThat(result.getKildeskattPaaLoennGrunnlag()).isEmpty();
+        assertThat(result.getSvalbardGrunnlag()).isEmpty();
     }
 
     private static RsSummertSkattegrunnlag.Grunnlag grunnlag(

@@ -32,7 +32,9 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Duration;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static no.nav.dolly.util.JacksonExchangeStrategyUtil.getJacksonStrategy;
 
@@ -43,6 +45,8 @@ public class ArenaForvalterConsumer extends ConsumerStatus {
     private final WebClient webClient;
     private final ServerProperties serverProperties;
     private final TokenExchange tokenExchange;
+
+    private static final Set<String> miljoerCache = new HashSet<>();
 
     public ArenaForvalterConsumer(
             Consumers consumers,
@@ -64,6 +68,7 @@ public class ArenaForvalterConsumer extends ConsumerStatus {
 
         return tokenExchange.exchange(serverProperties)
                 .flatMapMany(token -> new ArenaForvalterGetMiljoeCommand(webClient, token.getTokenValue()).call()
+                        .flatMapMany(Flux::fromIterable)
                         .flatMap(miljoe -> Flux.fromIterable(identer)
                                 .delayElements(Duration.ofMillis(100))
                                 .flatMap(ident -> new ArenaForvalterDeleteCommand(webClient, ident, null, miljoe,
@@ -119,10 +124,14 @@ public class ArenaForvalterConsumer extends ConsumerStatus {
     }
 
     @Timed(name = "providers", tags = {"operation", "arena_getEnvironments"})
-    public Flux<String> getEnvironments() {
+    public Mono<Set<String>> getEnvironments() {
 
+        if (!miljoerCache.isEmpty()) {
+            return Mono.just(miljoerCache);
+        }
         return tokenExchange.exchange(serverProperties)
-                .flatMapMany(token -> new ArenaForvalterGetMiljoeCommand(webClient, token.getTokenValue()).call());
+                .flatMap(token -> new ArenaForvalterGetMiljoeCommand(webClient, token.getTokenValue()).call())
+                .doOnNext(miljoerCache::addAll);
     }
 
     @Timed(name = "providers", tags = {"operation", "arena_getEnvironments"})

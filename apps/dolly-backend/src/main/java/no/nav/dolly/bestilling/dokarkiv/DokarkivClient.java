@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
 import ma.glasnost.orika.MappingContext;
-import no.nav.dolly.bestilling.ClientRegister;
+import no.nav.dolly.bestilling.ValidationClientRegister;
 import no.nav.dolly.bestilling.dokarkiv.domain.DokarkivRequest;
 import no.nav.dolly.bestilling.dokarkiv.domain.DokarkivResponse;
 import no.nav.dolly.bestilling.dokarkiv.domain.JoarkTransaksjon;
@@ -14,12 +14,12 @@ import no.nav.dolly.consumer.dokumentarkiv.SafConsumer;
 import no.nav.dolly.domain.PdlPersonBolk;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.jpa.TransaksjonMapping;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.service.DokumentService;
 import no.nav.dolly.service.TransactionHelperService;
 import no.nav.dolly.service.TransaksjonMappingService;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.dokarkiv.RsDokarkiv;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
 import org.apache.commons.lang3.BooleanUtils;
@@ -39,10 +39,10 @@ import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
-import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.DOKARKIV;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.encodeStatus;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.getInfoVenter;
 import static no.nav.dolly.util.EnvironmentValidationUtil.validateEnvironments;
+import static no.nav.testnav.libs.dto.dollybackend.v1.systemtype.SystemTyper.DOKARKIV;
 import static org.apache.commons.lang3.BooleanUtils.isFalse;
 import static org.apache.commons.lang3.BooleanUtils.isTrue;
 import static org.apache.commons.lang3.StringUtils.isBlank;
@@ -52,10 +52,11 @@ import static org.apache.commons.lang3.exception.ExceptionUtils.getThrowableList
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class DokarkivClient implements ClientRegister {
+public class DokarkivClient implements ValidationClientRegister {
 
     private static final int CHUNK_SIZE = 500_000;
     private static final Duration OPERATION_TIMEOUT = Duration.ofMinutes(2);
+    private static final Set<String> DOKARKIV_MILJOER = Set.of("q1", "q2", "q4");
 
     private final DokarkivConsumer dokarkivConsumer;
     private final DokumentService dokumentService;
@@ -68,8 +69,15 @@ public class DokarkivClient implements ClientRegister {
     private final TransaksjonMappingService transaksjonMappingService;
 
     @Override
-    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
-        return validateEnvironments(bestilling, !bestilling.getDokarkiv().isEmpty(), "dokumenter i Dokarkiv");
+    public Set<String> getBestillingsfelter() {
+        return Set.of("dokarkiv");
+    }
+
+    @Override
+    public Mono<String> valider(RsDollyUtvidetBestilling bestilling) {
+
+        return Mono.just(validateEnvironments(bestilling, !bestilling.getDokarkiv().isEmpty(),
+                DOKARKIV_MILJOER, "dokumenter i Dokarkiv"));
     }
 
     @Override

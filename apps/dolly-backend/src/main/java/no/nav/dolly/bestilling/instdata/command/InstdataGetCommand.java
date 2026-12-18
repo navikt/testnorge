@@ -2,9 +2,9 @@ package no.nav.dolly.bestilling.instdata.command;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import no.nav.dolly.bestilling.instdata.domain.InstdataDTO;
 import no.nav.dolly.bestilling.instdata.domain.InstdataRequest;
 import no.nav.dolly.bestilling.instdata.domain.InstdataResponse;
-import no.nav.dolly.bestilling.instdata.domain.InstdataDTO;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
 import no.nav.testnav.libs.reactivecore.web.WebClientHeader;
 import org.springframework.core.ParameterizedTypeReference;
@@ -15,6 +15,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.Callable;
 
 @Slf4j
@@ -38,7 +39,7 @@ public class InstdataGetCommand implements Callable<Mono<InstdataResponse>> {
                 .headers(WebClientHeader.bearer(token))
                 .bodyValue(InstdataRequest.builder()
                         .personident(ident)
-                        .environments(List.of(miljoe))
+                        .environments(Set.of(miljoe))
                         .build())
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<Map<String, List<InstdataDTO>>>() {
@@ -46,12 +47,12 @@ public class InstdataGetCommand implements Callable<Mono<InstdataResponse>> {
                 .map(resultat -> InstdataResponse.builder()
                         .status(HttpStatus.OK)
                         .personident(ident)
-                        .environments(List.of(miljoe))
+                        .environments(Set.of(miljoe))
                         .institusjonsopphold(resultat)
                         .build())
                 .doOnError(error -> log.error("Henting av institusjonsopphold feilet", error))
                 .retryWhen(WebClientError.is5xxException())
                 .onErrorResume(throwable -> InstdataResponse.of(WebClientError.describe(throwable),
-                        ident, List.of(miljoe)));
+                        ident, Set.of(miljoe)));
     }
 }

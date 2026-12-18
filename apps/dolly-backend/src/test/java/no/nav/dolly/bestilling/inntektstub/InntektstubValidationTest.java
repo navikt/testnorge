@@ -43,7 +43,7 @@ class InntektstubValidationTest {
     @Test
     void shouldSkipEndpointWhenNoIncomeIsRequested() {
 
-        StepVerifier.create(client.validate(new RsDollyUtvidetBestilling())).verifyComplete();
+        StepVerifier.create(client.valider(new RsDollyUtvidetBestilling())).verifyComplete();
 
         verifyNoInteractions(consumer);
     }
@@ -62,7 +62,7 @@ class InntektstubValidationTest {
                 "antall", List.of("<UTFYLT>"),
                 "fordel", List.of("<TOM>", "kontantytelse"))));
 
-        var validation = client.validate(bestilling);
+        var validation = client.valider(bestilling);
         verifyNoInteractions(consumer);
         StepVerifier.create(validation).verifyComplete();
 
@@ -103,8 +103,8 @@ class InntektstubValidationTest {
                 "beskrivelse", List.of("fastloenn", "alderspensjon"),
                 "tilleggsinformasjonstype", List.of("<TOM>", "AldersUfoereEtterlatteAvtalefestetOgKrigspensjon"))));
 
-        StepVerifier.create(client.validate(modernBestilling)).verifyComplete();
-        StepVerifier.create(client.validate(legacyBestilling)).verifyComplete();
+        StepVerifier.create(client.valider(modernBestilling)).verifyComplete();
+        StepVerifier.create(client.valider(legacyBestilling)).verifyComplete();
 
         var captor = ArgumentCaptor.forClass(ValideringRequest.class);
         verify(consumer, times(12)).validerInntekter(captor.capture());
@@ -127,7 +127,7 @@ class InntektstubValidationTest {
         var bestilling = legacyBestilling("2025-01", antallMaaneder);
         when(consumer.validerInntekter(any())).thenReturn(Mono.just(Map.of("beskrivelse", List.of("fastloenn"))));
 
-        StepVerifier.create(client.validate(bestilling)).verifyComplete();
+        StepVerifier.create(client.valider(bestilling)).verifyComplete();
 
         var captor = ArgumentCaptor.forClass(ValideringRequest.class);
         verify(consumer, times(isNull(antallMaaneder) ? 1 : antallMaaneder)).validerInntekter(captor.capture());
@@ -148,7 +148,7 @@ class InntektstubValidationTest {
                 "antall", List.of("<UTFYLT>"),
                 "skatteOgAvgiftsregel", List.of("<TOM>", "<UTFYLT>"))));
 
-        StepVerifier.create(client.validate(bestilling))
+        StepVerifier.create(client.valider(bestilling))
                 .assertNext(feil -> assertThat(feil)
                         .contains(sti + ".inntektsliste[0].beskrivelse (2025-01)")
                         .contains(sti + ".inntektsliste[0].fordel (2025-01)")
@@ -162,7 +162,7 @@ class InntektstubValidationTest {
 
         when(consumer.validerInntekter(any())).thenReturn(Mono.just(Map.of("beskrivelse", List.of("fastloenn"))));
 
-        StepVerifier.create(client.validate(bestilling(inntekt(null), legacy)))
+        StepVerifier.create(client.valider(bestilling(inntekt(null), legacy)))
                 .assertNext(feil -> assertThat(feil).contains(".beskrivelse (2025-01)"))
                 .verifyComplete();
     }
@@ -174,7 +174,7 @@ class InntektstubValidationTest {
         when(consumer.validerInntekter(any())).thenReturn(Mono.just(Map.of(
                 "inngaarIGrunnlagForTrekk", List.of("true"))));
 
-        StepVerifier.create(client.validate(bestilling(inntekt("fastloenn"), legacy)))
+        StepVerifier.create(client.valider(bestilling(inntekt("fastloenn"), legacy)))
                 .assertNext(feil -> assertThat(feil).contains(".inngaarIGrunnlagForTrekk"))
                 .verifyComplete();
     }
@@ -186,7 +186,7 @@ class InntektstubValidationTest {
         var failure = new IllegalStateException("Inntektstub er utilgjengelig");
         when(consumer.validerInntekter(any())).thenReturn(Mono.error(failure));
 
-        StepVerifier.create(client.validate(bestilling(inntekt("fastloenn"), legacy)))
+        StepVerifier.create(client.valider(bestilling(inntekt("fastloenn"), legacy)))
                 .expectErrorSatisfies(error -> assertThat(error).isSameAs(failure))
                 .verify();
     }
@@ -197,7 +197,7 @@ class InntektstubValidationTest {
         var bestilling = new RsDollyUtvidetBestilling();
         bestilling.setInntekter(List.of(RsInntekter.builder().inntektsliste(List.of(inntekt("fastloenn"))).build()));
 
-        StepVerifier.create(client.validate(bestilling))
+        StepVerifier.create(client.valider(bestilling))
                 .expectErrorSatisfies(error -> assertThat(error)
                         .isInstanceOf(DollyFunctionalException.class)
                         .hasMessageContaining("periode"))
@@ -209,7 +209,7 @@ class InntektstubValidationTest {
     @ValueSource(strings = {"", "2025-13", "ugyldig"})
     void shouldRejectInvalidLegacyMonth(String sisteMaaned) {
 
-        StepVerifier.create(client.validate(legacyBestilling(sisteMaaned, 1)))
+        StepVerifier.create(client.valider(legacyBestilling(sisteMaaned, 1)))
                 .expectErrorSatisfies(error -> assertThat(error)
                         .isInstanceOf(DollyFunctionalException.class)
                         .hasMessageContaining("sisteAarMaaned"))
@@ -221,7 +221,7 @@ class InntektstubValidationTest {
     @ValueSource(ints = {0, -1})
     void shouldRejectNonPositiveLegacyMonthCount(int antallMaaneder) {
 
-        StepVerifier.create(client.validate(legacyBestilling("2025-01", antallMaaneder)))
+        StepVerifier.create(client.valider(legacyBestilling("2025-01", antallMaaneder)))
                 .expectErrorSatisfies(error -> assertThat(error)
                         .isInstanceOf(DollyFunctionalException.class)
                         .hasMessageContaining("antallMaaneder"))

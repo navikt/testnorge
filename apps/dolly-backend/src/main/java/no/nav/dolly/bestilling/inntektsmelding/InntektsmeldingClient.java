@@ -3,7 +3,7 @@ package no.nav.dolly.bestilling.inntektsmelding;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
-import no.nav.dolly.bestilling.ClientRegister;
+import no.nav.dolly.bestilling.ValidationClientRegister;
 import no.nav.dolly.bestilling.inntektsmelding.domain.InntektsmeldingResponse;
 import no.nav.dolly.bestilling.inntektsmelding.domain.TransaksjonMappingDTO;
 import no.nav.dolly.bestilling.inntektsmelding.dto.TransaksjonmappingIdDTO;
@@ -50,9 +50,10 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class InntektsmeldingClient implements ClientRegister {
+public class InntektsmeldingClient implements ValidationClientRegister {
 
     private static final String STATUS_FMT = "%s:%s";
+    private static final Set<String> TILGJENGELIGE_MILJOER = Set.of("q1", "q2", "q4");
 
     private final ApplicationConfig applicationConfig;
     private final ErrorStatusDecoder errorStatusDecoder;
@@ -64,8 +65,13 @@ public class InntektsmeldingClient implements ClientRegister {
     private final TransaksjonMappingService transaksjonMappingService;
 
     @Override
-    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
-        return validateEnvironments(bestilling, bestilling.isExistInntekstsmelding(), "inntektsmeldinger");
+    public Set<String> getBestillingsfelter() {
+        return Set.of("inntektsmelding");
+    }
+
+    @Override
+    public Mono<String> valider(RsDollyUtvidetBestilling bestilling) {
+        return Mono.just(validateEnvironments(bestilling, bestilling.isExistInntekstsmelding(), TILGJENGELIGE_MILJOER, "inntektsmeldinger"));
     }
 
     @Override

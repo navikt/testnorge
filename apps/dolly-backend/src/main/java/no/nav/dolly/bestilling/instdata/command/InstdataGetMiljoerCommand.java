@@ -8,8 +8,7 @@ import no.nav.testnav.libs.reactivecore.web.WebClientHeader;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
-import java.time.Duration;
-import java.util.List;
+import java.util.Set;
 import java.util.concurrent.Callable;
 
 @RequiredArgsConstructor
@@ -34,11 +33,10 @@ public class InstdataGetMiljoerCommand implements Callable<Mono<MiljoerResponse>
                 .bodyToMono(MiljoerResponse.class)
                 .doOnError(WebClientError.logTo(log))
                 .retryWhen(WebClientError.is5xxException())
-                .onErrorResume(error ->
+                .onErrorResume(_ ->
                         Mono.just(MiljoerResponse.builder()
-                                .institusjonsoppholdEnvironments(List.of("q1", "q2"))
-                                .kdiEnvironments(List.of("q2"))
-                                .build()))
-                .cache(Duration.ofSeconds(60));
+                                .institusjonsoppholdEnvironments(Set.of("q1", "q2"))
+                                .kdiEnvironments(Set.of("q2"))
+                                .build()));
     }
 }

@@ -3,15 +3,29 @@ package no.nav.dolly.util;
 import lombok.experimental.UtilityClass;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import org.apache.commons.lang3.StringUtils;
-import reactor.core.publisher.Mono;
+
+import java.util.Set;
 
 @UtilityClass
 public class EnvironmentValidationUtil {
 
-    public static Mono<String> validateEnvironments(RsDollyUtvidetBestilling bestilling, boolean requested, String system) {
+    public static String validateEnvironments(RsDollyUtvidetBestilling bestilling, boolean requested,
+                                                    Set<String> miljoer, String system) {
+
         if (requested && bestilling.getEnvironments().stream().noneMatch(StringUtils::isNotBlank)) {
-            return Mono.just("Du må velge minst ett miljø i environments for å bestille %s.".formatted(system));
+            return "Du må velge minst ett av miljøene [%s] i environments for å bestille %s. %n"
+                    .formatted(String.join(", ", miljoer), system);
         }
-        return Mono.empty();
+
+        var ugyldigeMiljoerIBestillingen = bestilling.getEnvironments().stream()
+                .filter(env -> !miljoer.contains(env))
+                .toList();
+
+        if (!ugyldigeMiljoerIBestillingen.isEmpty()) {
+            return "Miljø(ene) [%s] er ikke støttet ved bestilling av %s. %n"
+                    .formatted(ugyldigeMiljoerIBestillingen, system);
+        }
+
+        return "";
     }
 }

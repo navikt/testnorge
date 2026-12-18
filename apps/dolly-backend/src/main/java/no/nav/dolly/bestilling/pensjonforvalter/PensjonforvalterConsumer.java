@@ -52,6 +52,7 @@ import reactor.netty.resources.ConnectionProvider;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Duration;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -64,6 +65,8 @@ public class PensjonforvalterConsumer extends ConsumerStatus {
     private final TokenExchange tokenService;
     private final WebClient webClient;
     private final ServerProperties serverProperties;
+
+    private static final Set<String> miljoerCache = new HashSet<>();
 
     public PensjonforvalterConsumer(
             TokenExchange tokenService,
@@ -93,8 +96,15 @@ public class PensjonforvalterConsumer extends ConsumerStatus {
     @Timed(name = "providers", tags = {"operation", "pen_getMiljoer"})
     public Mono<Set<String>> getMiljoer() {
 
+        if (!miljoerCache.isEmpty()) {
+            return Mono.just(miljoerCache);
+        }
         return tokenService.exchange(serverProperties)
-                .flatMap(token -> new HentMiljoerCommand(webClient, token.getTokenValue()).call());
+                .flatMap(token -> new HentMiljoerCommand(webClient, token.getTokenValue()).call())
+                .doOnNext(miljoer -> {
+                    miljoerCache.clear();
+                    miljoerCache.addAll(miljoer);
+                });
     }
 
     @Timed(name = "providers", tags = {"operation", "popp_lagreInntekt"})

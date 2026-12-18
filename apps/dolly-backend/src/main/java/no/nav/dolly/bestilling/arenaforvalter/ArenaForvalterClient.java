@@ -2,7 +2,7 @@ package no.nav.dolly.bestilling.arenaforvalter;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import no.nav.dolly.bestilling.ClientRegister;
+import no.nav.dolly.bestilling.ValidationClientRegister;
 import no.nav.dolly.bestilling.arenaforvalter.service.ArenaAap115Service;
 import no.nav.dolly.bestilling.arenaforvalter.service.ArenaAapService;
 import no.nav.dolly.bestilling.arenaforvalter.service.ArenaBrukerService;
@@ -11,11 +11,11 @@ import no.nav.dolly.bestilling.arenaforvalter.service.ArenaStansYtelseService;
 import no.nav.dolly.bestilling.arenaforvalter.utils.ArenaEksisterendeVedtakUtil;
 import no.nav.dolly.config.ApplicationConfig;
 import no.nav.dolly.domain.jpa.BestillingProgress;
+import no.nav.dolly.domain.resultset.dolly.DollyPerson;
+import no.nav.dolly.service.TransactionHelperService;
+import no.nav.dolly.util.IdentTypeUtil;
 import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.testnav.libs.dto.dollybackend.v1.registre.arena.Arenadata;
-import no.nav.dolly.domain.resultset.dolly.DollyPerson;
-import no.nav.dolly.util.IdentTypeUtil;
-import no.nav.dolly.service.TransactionHelperService;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
@@ -24,6 +24,7 @@ import reactor.core.publisher.Mono;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.nonNull;
@@ -39,7 +40,7 @@ import static no.nav.dolly.util.EnvironmentValidationUtil.validateEnvironments;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class ArenaForvalterClient implements ClientRegister {
+public class ArenaForvalterClient implements ValidationClientRegister {
 
     private static final String NOT_SUPPORTED = "Avvik: Arena har sluttet å støtte ikke-syntetiske identer.";
     private static final String MILJOE_FMT = "%s$BRUKER= %s";
@@ -55,8 +56,16 @@ public class ArenaForvalterClient implements ClientRegister {
     private final TransactionHelperService transactionHelperService;
 
     @Override
-    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
-        return validateEnvironments(bestilling, nonNull(bestilling.getArenaforvalter()), "Arena-data");
+    public Set<String> getBestillingsfelter() {
+        return Set.of("arenaforvalter");
+    }
+
+    @Override
+    public Mono<String> valider(RsDollyUtvidetBestilling bestilling) {
+
+        return arenaForvalterConsumer.getEnvironments()
+                .map(miljoer -> validateEnvironments(bestilling, nonNull(bestilling.getArenaforvalter()),
+                        miljoer, "Arena-data"));
     }
 
     @Override
@@ -66,8 +75,9 @@ public class ArenaForvalterClient implements ClientRegister {
                 .filter(best -> nonNull(best.getArenaforvalter()))
                 .map(RsDollyUtvidetBestilling::getArenaforvalter)
                 .flatMap(ordre -> arenaForvalterConsumer.getEnvironments()
-                        .filter(env -> bestilling.getEnvironments().contains(env))
-                        .collectList()
+                        .map(miljoer -> miljoer.stream()
+                                .filter(bestilling.getEnvironments()::contains)
+                                .collect(Collectors.toSet()))
                         .flatMap(miljoer -> oppdaterStatus(progress, miljoer.stream()
                                 .map(miljo -> String.format(MILJOE_FMT, miljo, getInfoVenter(SYSTEM)))
                                 .collect(Collectors.joining(",")))
@@ -78,7 +88,7 @@ public class ArenaForvalterClient implements ClientRegister {
                                 .flatMap(status -> oppdaterStatus(progress, status))));
     }
 
-    private Mono<String> doArenaOpprett(Arenadata arenadata, String ident, List<String> miljoer) {
+    private Mono<String> doArenaOpprett(Arenadata arenadata, String ident, Set<String> miljoer) {
 
         return Flux.fromIterable(miljoer)
                 .flatMap(miljoe -> {

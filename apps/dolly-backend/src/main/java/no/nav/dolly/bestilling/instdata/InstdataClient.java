@@ -3,20 +3,20 @@ package no.nav.dolly.bestilling.instdata;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import ma.glasnost.orika.MapperFacade;
-import no.nav.dolly.bestilling.ClientRegister;
+import no.nav.dolly.bestilling.ValidationClientRegister;
 import no.nav.dolly.bestilling.instdata.domain.InstdataDTO;
 import no.nav.dolly.bestilling.instdata.domain.InstdataKdiDTO;
 import no.nav.dolly.bestilling.instdata.domain.InstdataResponse;
 import no.nav.dolly.bestilling.instdata.service.InstKdiHendelseService;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.jpa.TransaksjonMapping;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.errorhandling.ErrorStatusDecoder;
 import no.nav.dolly.mapper.MappingContextUtils;
 import no.nav.dolly.repository.BestillingRepository;
 import no.nav.dolly.repository.TransaksjonMappingRepository;
 import no.nav.dolly.service.TransactionHelperService;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -48,7 +48,7 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class InstdataClient implements ClientRegister {
+public class InstdataClient implements ValidationClientRegister {
 
     private static final String IDENT = "ident";
     private static final String INST2 = "INST2";
@@ -66,10 +66,23 @@ public class InstdataClient implements ClientRegister {
     private final BestillingRepository bestillingRepository;
 
     @Override
-    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
-        return validateEnvironments(bestilling,
-                !bestilling.getInstdata().isEmpty() || nonNull(bestilling.getInstdataKdi()),
-                "institusjonsopphold eller fengselsopphold");
+    public Set<String> getBestillingsfelter() {
+        return Set.of("instdata", "instdataKdi");
+    }
+
+    @Override
+    public Mono<String> valider(RsDollyUtvidetBestilling bestilling) {
+
+        return instdataConsumer.getMiljoer()
+                .map(miljoer ->
+                        validateEnvironments(bestilling,
+                                !bestilling.getInstdata().isEmpty(),
+                                miljoer.getInstitusjonsoppholdEnvironments(),
+                                "institusjonsopphold") +
+                        validateEnvironments(bestilling,
+                                nonNull(bestilling.getInstdataKdi()),
+                                miljoer.getKdiEnvironments(),
+                                "fengselsopphold"));
     }
 
     @Override

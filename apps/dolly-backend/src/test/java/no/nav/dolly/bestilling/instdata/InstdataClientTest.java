@@ -113,7 +113,7 @@ class InstdataClientTest {
         var dollyPerson = DollyPerson.builder().ident(IDENT).isOpprett(true).build();
 
         when(instdataConsumer.getMiljoer()).thenReturn(Mono.just(MiljoerResponse.builder()
-                .institusjonsoppholdEnvironments(List.of("q2"))
+                .institusjonsoppholdEnvironments(singleton("q2"))
                 .build()));
         when(mapperFacade.mapAsList(anyList(), eq(InstdataDTO.class), any(MappingContext.class))).thenReturn(List.of(InstdataDTO.builder()
                 .norskident(IDENT)
@@ -146,7 +146,7 @@ class InstdataClientTest {
         var dollyPerson = DollyPerson.builder().ident(IDENT).build();
 
         when(instdataConsumer.getMiljoer()).thenReturn(Mono.just(MiljoerResponse.builder()
-                .institusjonsoppholdEnvironments(List.of("q2"))
+                .institusjonsoppholdEnvironments(singleton("q2"))
                 .build()));
         when(mapperFacade.mapAsList(anyList(), eq(InstdataDTO.class), any(MappingContext.class))).thenReturn(List.of(InstdataDTO.builder()
                 .norskident(IDENT)
@@ -191,7 +191,7 @@ class InstdataClientTest {
         var dollyPerson = DollyPerson.builder().ident(IDENT).build();
 
         when(instdataConsumer.getMiljoer()).thenReturn(Mono.just(MiljoerResponse.builder()
-                .institusjonsoppholdEnvironments(List.of("q2"))
+                .institusjonsoppholdEnvironments(singleton("q2"))
                 .build()));
         when(mapperFacade.mapAsList(anyList(), eq(InstdataDTO.class), any(MappingContext.class))).thenReturn(List.of());
         when(transactionHelperService.persister(any(), any(), any(), any())).thenReturn(Mono.just(progress));
@@ -218,7 +218,7 @@ class InstdataClientTest {
         var dollyPerson = DollyPerson.builder().ident(IDENT).isOpprett(!isLeggTil).isLeggTil(isLeggTil).build();
 
         when(instdataConsumer.getMiljoer()).thenReturn(Mono.just(MiljoerResponse.builder()
-                .institusjonsoppholdEnvironments(List.of(ENVIRONMENT))
+                .institusjonsoppholdEnvironments(singleton(ENVIRONMENT))
                 .build()));
         when(mapperFacade.mapAsList(anyList(), eq(InstdataDTO.class), any(MappingContext.class))).thenReturn(List.of(InstdataDTO.builder()
                 .norskident(IDENT)
@@ -267,7 +267,7 @@ class InstdataClientTest {
                 .build();
 
         when(instdataConsumer.getMiljoer()).thenReturn(Mono.just(MiljoerResponse.builder()
-                .institusjonsoppholdEnvironments(List.of(ENVIRONMENT))
+                .institusjonsoppholdEnvironments(singleton(ENVIRONMENT))
                 .build()));
         when(mapperFacade.mapAsList(anyList(), eq(InstdataDTO.class), any(MappingContext.class))).thenReturn(List.of(InstdataDTO.builder()
                 .norskident(IDENT)
@@ -308,7 +308,7 @@ class InstdataClientTest {
                 .transaksjonId("[\"old-id\"]")
                 .build();
         when(instdataConsumer.getMiljoer()).thenReturn(Mono.just(MiljoerResponse.builder()
-                .institusjonsoppholdEnvironments(List.of(ENVIRONMENT))
+                .institusjonsoppholdEnvironments(singleton(ENVIRONMENT))
                 .build()));
         when(mapperFacade.mapAsList(anyList(), eq(InstdataDTO.class), any(MappingContext.class)))
                 .thenReturn(List.of(InstdataDTO.builder().norskident(IDENT).build()));
@@ -348,7 +348,7 @@ class InstdataClientTest {
         var progress = new BestillingProgress();
         var dollyPerson = DollyPerson.builder().ident(IDENT).isOpprett(true).build();
         when(instdataConsumer.getMiljoer()).thenReturn(Mono.just(MiljoerResponse.builder()
-                .institusjonsoppholdEnvironments(List.of(ENVIRONMENT))
+                .institusjonsoppholdEnvironments(singleton(ENVIRONMENT))
                 .build()));
         when(mapperFacade.mapAsList(anyList(), eq(InstdataDTO.class), any(MappingContext.class)))
                 .thenReturn(List.of(InstdataDTO.builder().norskident(IDENT).build()));

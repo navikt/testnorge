@@ -5,8 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import static java.util.Objects.isNull;
 
@@ -16,21 +16,21 @@ import static java.util.Objects.isNull;
 @AllArgsConstructor
 public class MiljoerResponse {
 
-    private List<String> institusjonsoppholdEnvironments;
-    private List<String> kdiEnvironments;
+    private Set<String> institusjonsoppholdEnvironments;
+    private Set<String> kdiEnvironments;
 
-    public List<String> getInstitusjonsoppholdEnvironments() {
+    public Set<String> getInstitusjonsoppholdEnvironments() {
 
         if (isNull(institusjonsoppholdEnvironments)) {
-            institusjonsoppholdEnvironments = new ArrayList<>();
+            institusjonsoppholdEnvironments = new HashSet<>();
         }
         return institusjonsoppholdEnvironments;
     }
 
-    public List<String> getKdiEnvironments() {
+    public Set<String> getKdiEnvironments() {
 
         if (isNull(kdiEnvironments)) {
-            kdiEnvironments = new ArrayList<>();
+            kdiEnvironments = new HashSet<>();
         }
         return kdiEnvironments;
     }

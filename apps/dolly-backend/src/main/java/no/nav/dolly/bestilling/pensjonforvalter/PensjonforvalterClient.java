@@ -2,7 +2,7 @@ package no.nav.dolly.bestilling.pensjonforvalter;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import no.nav.dolly.bestilling.ClientRegister;
+import no.nav.dolly.bestilling.ValidationClientRegister;
 import no.nav.dolly.bestilling.pensjonforvalter.service.PensjonPdlPersonService;
 import no.nav.dolly.bestilling.pensjonforvalter.service.PensjonPensjonsdataService;
 import no.nav.dolly.bestilling.pensjonforvalter.service.PensjonPersondataService;
@@ -10,10 +10,10 @@ import no.nav.dolly.bestilling.pensjonforvalter.service.PensjonVedtakService;
 import no.nav.dolly.config.ApplicationConfig;
 import no.nav.dolly.domain.jpa.BestillingProgress;
 import no.nav.dolly.domain.resultset.IdentType;
-import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.dolly.domain.resultset.dolly.DollyPerson;
 import no.nav.dolly.service.TransactionHelperService;
 import no.nav.dolly.util.IdentTypeUtil;
+import no.nav.testnav.libs.dto.dollybackend.v1.RsDollyUtvidetBestilling;
 import no.nav.testnav.libs.reactivecore.web.WebClientError;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -25,6 +25,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
 import static no.nav.dolly.bestilling.pensjonforvalter.utils.PensjonforvalterUtils.ANNET;
 import static no.nav.dolly.bestilling.pensjonforvalter.utils.PensjonforvalterUtils.PENSJON_FORVALTER;
 import static no.nav.dolly.bestilling.pensjonforvalter.utils.PensjonforvalterUtils.SEP;
@@ -32,12 +33,11 @@ import static no.nav.dolly.bestilling.pensjonforvalter.utils.PensjonforvalterUti
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.encodeStatus;
 import static no.nav.dolly.errorhandling.ErrorStatusDecoder.getInfoVenter;
 import static no.nav.dolly.util.EnvironmentValidationUtil.validateEnvironments;
-import static java.util.Objects.isNull;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class PensjonforvalterClient implements ClientRegister {
+public class PensjonforvalterClient implements ValidationClientRegister {
 
     private final ApplicationConfig applicationConfig;
     private final PensjonPdlPersonService pensjonPdlPersonService;
@@ -48,16 +48,23 @@ public class PensjonforvalterClient implements ClientRegister {
     private final TransactionHelperService transactionHelperService;
 
     @Override
-    public Mono<String> validate(RsDollyUtvidetBestilling bestilling) {
+    public Set<String> getBestillingsfelter() {
+        return Set.of("pensjonforvalter");
+    }
+
+    @Override
+    public Mono<String> valider(RsDollyUtvidetBestilling bestilling) {
         var pensjon = bestilling.getPensjonforvalter();
         if (isNull(pensjon)) {
             return Mono.empty();
         }
-        return validateEnvironments(bestilling,
-                pensjon.hasInntekt() || pensjon.hasGenerertInntekt() || pensjon.hasTp() ||
+
+        return pensjonforvalterConsumer.getMiljoer()
+                .map(miljoer -> validateEnvironments(bestilling,
+                        pensjon.hasInntekt() || pensjon.hasGenerertInntekt() || pensjon.hasTp() ||
                         pensjon.hasPensjonsavtale() || pensjon.hasAlderspensjon() || pensjon.hasNyUttaksgrad() ||
                         pensjon.hasUforetrygd() || pensjon.hasAfpOffentlig(),
-                "pensjonsdata");
+                        miljoer, "pensjonsdata"));
     }
 
     @Override
@@ -73,30 +80,30 @@ public class PensjonforvalterClient implements ClientRegister {
 
         return oppdaterStatus(dollyPerson, progress, prepInitStatus(bestilteMiljoer.get()))
                 .then(Flux.from(pensjonforvalterConsumer.getMiljoer())
-                .flatMap(tilgjengeligeMiljoer -> {
-                    bestilteMiljoer.set(bestilteMiljoer.get().stream()
-                            .filter(tilgjengeligeMiljoer::contains)
-                            .collect(Collectors.toSet()));
-                    return Flux.just(bestilling)
-                            .flatMap(bestilling1 -> pensjonPdlPersonService.getUtvidetPersondata(dollyPerson.getIdent())
-                                    .flatMapMany(utvidetPersondata ->
-                                            Flux.concat(
-                                                    pensjonPersondataService.lagrePersondata(dollyPerson.getIdent(),
-                                                            utvidetPersondata, bestilling,
-                                                            tilgjengeligeMiljoer, dollyPerson.isOpprettEndre()),
-                                                    pensjonPensjonsdataService.lagrePensjonsdata(bestilling1,
-                                                            dollyPerson.getIdent(), bestilteMiljoer.get()),
-                                                    pensjonVedtakService.lagrePensjonVedtak(bestilling1,
-                                                            dollyPerson.getIdent(), utvidetPersondata,
-                                                            bestilteMiljoer.get(), dollyPerson.isOpprettEndre())
-                                            )))
+                        .flatMap(tilgjengeligeMiljoer -> {
+                            bestilteMiljoer.set(bestilteMiljoer.get().stream()
+                                    .filter(tilgjengeligeMiljoer::contains)
+                                    .collect(Collectors.toSet()));
+                            return Flux.just(bestilling)
+                                    .flatMap(bestilling1 -> pensjonPdlPersonService.getUtvidetPersondata(dollyPerson.getIdent())
+                                            .flatMapMany(utvidetPersondata ->
+                                                    Flux.concat(
+                                                            pensjonPersondataService.lagrePersondata(dollyPerson.getIdent(),
+                                                                    utvidetPersondata, bestilling,
+                                                                    tilgjengeligeMiljoer, dollyPerson.isOpprettEndre()),
+                                                            pensjonPensjonsdataService.lagrePensjonsdata(bestilling1,
+                                                                    dollyPerson.getIdent(), bestilteMiljoer.get()),
+                                                            pensjonVedtakService.lagrePensjonVedtak(bestilling1,
+                                                                    dollyPerson.getIdent(), utvidetPersondata,
+                                                                    bestilteMiljoer.get(), dollyPerson.isOpprettEndre())
+                                                    )))
 
-                            .timeout(Duration.ofSeconds(applicationConfig.getClientTimeout()))
-                            .onErrorResume(error -> getErrors(tilgjengeligeMiljoer, error));
+                                    .timeout(Duration.ofSeconds(applicationConfig.getClientTimeout()))
+                                    .onErrorResume(error -> getErrors(tilgjengeligeMiljoer, error));
 
-                })
-                .collect(Collectors.joining(SEP))
-                .flatMap(status2 -> oppdaterStatus(dollyPerson, progress, status2)));
+                        })
+                        .collect(Collectors.joining(SEP))
+                        .flatMap(status2 -> oppdaterStatus(dollyPerson, progress, status2)));
     }
 
     private Flux<String> getErrors(Set<String> miljoer, Throwable throwable) {
@@ -121,9 +128,9 @@ public class PensjonforvalterClient implements ClientRegister {
     private String prepInitStatus(Set<String> miljoer) {
 
         return PENSJON_FORVALTER +
-                miljoer.stream()
-                        .map(miljo -> String.format("%s:%s", miljo, getInfoVenter(SYSTEM)))
-                        .collect(Collectors.joining(","));
+               miljoer.stream()
+                       .map(miljo -> String.format("%s:%s", miljo, getInfoVenter(SYSTEM)))
+                       .collect(Collectors.joining(","));
     }
 
     private Mono<BestillingProgress> oppdaterStatus(DollyPerson dollyPerson, BestillingProgress progress, String status) {
