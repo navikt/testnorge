@@ -18,7 +18,7 @@ const StyledIcon = styled(Icon)`
 
 type TextInputProps = {
 	name: string
-	label?: string
+	label?: React.ReactNode
 	info?: string
 	title?: string
 	placeholder?: string

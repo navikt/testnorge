@@ -5,7 +5,7 @@ import { FormDollyFieldArray } from '@/components/ui/form/fieldArray/DollyFieldA
 import { getInitialGrunnlag } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/Form'
 import { SpesifiseringArrayForm } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/SpesifiseringArrayForm'
 import { FormSelect } from '@/components/ui/form/inputs/select/Select'
-import { formatTruncatedOptionLabel } from '@/components/ui/form/inputs/select/TruncatedOptionLabel'
+import { formatTruncatedOptionLabel } from '@/components/ui/truncatedText/TruncatedText'
 import { FormTextInput } from '@/components/ui/form/inputs/textInput/TextInput'
 import { useKodeverk } from '@/utils/hooks/useKodeverk'
 import { codeToNorskLabel } from '@/utils/DataFormatter'

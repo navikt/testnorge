@@ -1,16 +1,24 @@
 import { useFormContext } from 'react-hook-form'
 import * as _ from 'lodash-es'
+import styled from 'styled-components'
 import { FormDollyFieldArray } from '@/components/ui/form/fieldArray/DollyFieldArray'
 import { FormSelect } from '@/components/ui/form/inputs/select/Select'
 import { FormTextInput } from '@/components/ui/form/inputs/textInput/TextInput'
 import { FormCheckbox } from '@/components/ui/form/inputs/checbox/Checkbox'
 import { codeToNorskLabel } from '@/utils/DataFormatter'
+import { TruncatedText } from '@/components/ui/truncatedText/TruncatedText'
 import {
 	getInitialSpesifisering,
 	getSpesifiseringFelter,
 	getSpesifiseringFeltLabel,
 	SpesifiseringFelt,
 } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/spesifiseringTyper'
+
+const CheckboxRad = styled.div`
+	display: flex;
+	flex-wrap: wrap;
+	width: 100%;
+`
 
 interface SpesifiseringFeltInputProps {
 	path: string
@@ -24,10 +32,11 @@ const SpesifiseringFeltInput = ({ path, felt }: SpesifiseringFeltInputProps) => 
 	if (felt.type === 'boolean') {
 		return <FormCheckbox name={name} label={label} />
 	}
+	const avkortetLabel = <TruncatedText text={label} />
 	if (felt.type === 'heltall' || felt.type === 'desimal') {
-		return <FormTextInput name={name} label={label} type="number" />
+		return <FormTextInput name={name} label={avkortetLabel} type="number" size="medium" />
 	}
-	return <FormTextInput name={name} label={label} />
+	return <FormTextInput name={name} label={avkortetLabel} size="medium" />
 }
 
 interface SpesifiseringArrayFormProps {
@@ -62,6 +71,9 @@ export const SpesifiseringArrayForm = ({ path, gyldigeTyper }: SpesifiseringArra
 		>
 			{(spesifiseringPath: string, idx: number) => {
 				const type = formMethods.watch(`${spesifiseringPath}.type`)
+				const felter = getSpesifiseringFelter(type)
+				const inputFelter = felter.filter((felt) => felt.type !== 'boolean')
+				const checkboxFelter = felter.filter((felt) => felt.type === 'boolean')
 				return (
 					<div className="flexbox--flex-wrap sigrun-form" key={idx}>
 						<FormSelect
@@ -74,9 +86,16 @@ export const SpesifiseringArrayForm = ({ path, gyldigeTyper }: SpesifiseringArra
 								byttType(spesifiseringPath, selected?.value ?? '')
 							}
 						/>
-						{getSpesifiseringFelter(type).map((felt) => (
+						{inputFelter.map((felt) => (
 							<SpesifiseringFeltInput key={felt.navn} path={spesifiseringPath} felt={felt} />
 						))}
+						{checkboxFelter.length > 0 && (
+							<CheckboxRad>
+								{checkboxFelter.map((felt) => (
+									<SpesifiseringFeltInput key={felt.navn} path={spesifiseringPath} felt={felt} />
+								))}
+							</CheckboxRad>
+						)}
 					</div>
 				)
 			}}

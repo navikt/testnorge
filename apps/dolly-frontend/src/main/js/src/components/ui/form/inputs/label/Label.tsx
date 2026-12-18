@@ -18,7 +18,7 @@ const StyledLabel = styled.label`
 type LabelProps = {
 	name: string
 	fieldName?: string
-	label: string
+	label: React.ReactNode
 	info?: string
 	containerClass?: string
 	children: React.ReactNode
