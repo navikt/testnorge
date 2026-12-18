@@ -1,9 +1,11 @@
 import { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
+import styled from 'styled-components'
 import { FormDollyFieldArray } from '@/components/ui/form/fieldArray/DollyFieldArray'
 import { getInitialGrunnlag } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/Form'
 import { SpesifiseringArrayForm } from '@/components/fagsystem/sigrunstubSummertSkattegrunnlag/form/SpesifiseringArrayForm'
 import { FormSelect } from '@/components/ui/form/inputs/select/Select'
+import { formatTruncatedOptionLabel } from '@/components/ui/form/inputs/select/TruncatedOptionLabel'
 import { FormTextInput } from '@/components/ui/form/inputs/textInput/TextInput'
 import { useKodeverk } from '@/utils/hooks/useKodeverk'
 import { codeToNorskLabel } from '@/utils/DataFormatter'
@@ -17,13 +19,27 @@ import {
 export const tekniskNavnKodeverk = 'Summert skattegrunnlag'
 export const kategoriKodeverk = 'Summert skattegrunnlag - kategori'
 
+const TekniskNavnWrapper = styled.div`
+	width: 100%;
+	padding-right: 40px;
+	box-sizing: border-box;
+
+	.dolly-form-input {
+		margin-right: 0;
+	}
+`
+
 type Option = { value: string; label: string }
 
 const getLabel = (kodeverk: Array<Option>, verdi: string) =>
 	kodeverk.find((kode) => kode.value === verdi)?.label ?? codeToNorskLabel(verdi) ?? verdi
 
-const getKategoriLabel = (kodeverk: Array<Option>, kategori: string) =>
-	!kategori || kategori === '-' ? 'Ingen kategori' : getLabel(kodeverk, kategori)
+const getKategoriLabel = (kodeverk: Array<Option>, kategori: string) => {
+	if (!kategori) {
+		return 'Ingen kategori'
+	}
+	return kategori === '-' ? kategori : getLabel(kodeverk, kategori)
+}
 
 interface GrunnlagArrayFormProps {
 	path: string
@@ -92,23 +108,25 @@ export const GrunnlagArrayForm = ({
 
 				return (
 					<div className="flexbox--flex-wrap sigrun-form" key={idx}>
-						<FormSelect
-							name={`${grunnlagPath}.tekniskNavn`}
-							size="xxxlarge"
-							label="Teknisk navn"
-							options={tekniskNavnOptions}
-							isLoading={veiledningLoading}
-							isClearable={false}
-							afterChange={(selected: Option | null) =>
-								velgTekniskNavn(grunnlagPath, selected?.value ?? '')
-							}
-						/>
+						<TekniskNavnWrapper>
+							<FormSelect
+								name={`${grunnlagPath}.tekniskNavn`}
+								size="fullWidth"
+								label="Teknisk navn"
+								options={tekniskNavnOptions}
+								formatOptionLabel={formatTruncatedOptionLabel}
+								isLoading={veiledningLoading}
+								isClearable={false}
+								afterChange={(selected: Option | null) =>
+									velgTekniskNavn(grunnlagPath, selected?.value ?? '')
+								}
+							/>
+						</TekniskNavnWrapper>
 						<FormSelect
 							name={`${grunnlagPath}.kategori`}
 							size={'large'}
 							label="Kategori"
 							options={kategoriOptions}
-							isDisabled={true}
 							isClearable={false}
 						/>
 						<FormTextInput

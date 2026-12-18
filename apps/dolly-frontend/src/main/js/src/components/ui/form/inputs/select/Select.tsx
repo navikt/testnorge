@@ -51,6 +51,7 @@ type SelectProps = {
 	afterChange?: any
 	isInDialog?: boolean
 	title?: string | null
+	formatOptionLabel?: (option: any) => React.ReactNode
 }
 
 export const Select = ({
