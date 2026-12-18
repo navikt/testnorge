@@ -3,6 +3,7 @@ package no.nav.testnav.apps.statusfrontend.functionaltest;
 import no.nav.testnav.apps.statusfrontend.api.model.StatusoversiktResponse;
 import no.nav.testnav.apps.statusfrontend.api.model.StatusoversiktResponse.Problem;
 import no.nav.testnav.apps.statusfrontend.api.model.StatusoversiktResponse.Status;
+import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestEnvironment;
 import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestKey;
 import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestState;
 import no.nav.testnav.apps.statusfrontend.functionaltest.model.FunctionalTestStatus;
@@ -158,7 +159,7 @@ public class StatusoversiktService {
         return new Problem(
                 status.systemId().value(),
                 status.displayName().value(),
-                status.environment().name(),
+                status.environment() == FunctionalTestEnvironment.GLOBAL ? null : status.environment().name(),
                 status.state().name(),
                 message(status),
                 nonNull(status.completedAt()) ? status.completedAt() : status.startedAt());

@@ -3,6 +3,7 @@ package no.nav.testnav.apps.statusfrontend.fagsystem.pdl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import no.nav.testnav.apps.statusfrontend.config.FunctionalTestProperties.PdlFunctionalTestProperties;
+import no.nav.testnav.apps.statusfrontend.functionaltest.FunctionalTestFailureDetails;
 import no.nav.testnav.apps.statusfrontend.functionaltest.PdlTestLifecycle;
 import no.nav.testnav.apps.statusfrontend.functionaltest.model.CleanupExpectation;
 import no.nav.testnav.apps.statusfrontend.functionaltest.model.DisplayName;
@@ -138,11 +139,12 @@ public class PdlFunctionalTestLifecycle implements PdlTestLifecycle<PdlPreflight
     }
 
     private void logFailure(String operation, Throwable throwable) {
-        if (throwable instanceof WebClientResponseException responseException) {
+        if (FunctionalTestFailureDetails.unwrap(throwable) instanceof WebClientResponseException responseException) {
             log.warn(
-                    "PDL-livssyklusen feilet i operasjonen {} med HTTP-status {}.",
+                    "PDL-livssyklusen feilet i operasjonen {} med HTTP-status {}, kall={}.",
                     operation,
-                    responseException.getStatusCode().value());
+                    responseException.getStatusCode().value(),
+                    FunctionalTestFailureDetails.request(responseException));
         } else {
             log.warn(
                     "PDL-livssyklusen feilet i operasjonen {} med feiltypen {}.",

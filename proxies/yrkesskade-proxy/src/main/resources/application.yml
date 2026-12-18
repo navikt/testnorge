@@ -17,7 +17,6 @@ spring:
         webflux:
           httpclient:
             response-timeout: 30s
-            wiretap: true
 
 logging:
   level:

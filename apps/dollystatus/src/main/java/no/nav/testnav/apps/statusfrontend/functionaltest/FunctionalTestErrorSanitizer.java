@@ -25,14 +25,21 @@ import static no.nav.testnav.apps.statusfrontend.functionaltest.model.Functional
 @UtilityClass
 class FunctionalTestErrorSanitizer {
 
-    private static FunctionalTestError sanitizeResponse(int statusCode) {
+    private static FunctionalTestError sanitizeResponse(FailurePhase phase, int statusCode) {
         if (statusCode == HttpStatus.UNAUTHORIZED.value() || statusCode == HttpStatus.FORBIDDEN.value()) {
-            return new FunctionalTestError(AUTHENTICATION, "Fagsystemet avviste tjenestetilgangen.");
+            return new FunctionalTestError(AUTHENTICATION,
+                    withPhase(phase, "Fagsystemet avviste tjenestetilgangen (HTTP %d).".formatted(statusCode)));
         }
         if (statusCode >= 500) {
-            return new FunctionalTestError(DOWNSTREAM_SERVER, "Fagsystemet returnerte en teknisk feil.");
+            return new FunctionalTestError(DOWNSTREAM_SERVER,
+                    withPhase(phase, "Fagsystemet returnerte en teknisk feil (HTTP %d).".formatted(statusCode)));
         }
-        return new FunctionalTestError(DOWNSTREAM_CLIENT, "Fagsystemet avviste forespørselen.");
+        return new FunctionalTestError(DOWNSTREAM_CLIENT,
+                withPhase(phase, "Fagsystemet avviste forespørselen (HTTP %d).".formatted(statusCode)));
+    }
+
+    private static String withPhase(FailurePhase phase, String message) {
+        return messageFor(phase) + " " + message;
     }
 
     private static String messageFor(FailurePhase phase) {
@@ -51,7 +58,8 @@ class FunctionalTestErrorSanitizer {
         CLEANUP
     }
 
-    static FunctionalTestError sanitize(FailurePhase phase, Throwable throwable) {
+    static FunctionalTestError sanitize(FailurePhase phase, Throwable originalThrowable) {
+        var throwable = FunctionalTestFailureDetails.unwrap(originalThrowable);
         if (throwable instanceof FunctionalTestResponseException responseException) {
             return new FunctionalTestError(
                     phase == FailurePhase.CLEANUP ? CLEANUP : INTERNAL,
@@ -71,16 +79,16 @@ class FunctionalTestErrorSanitizer {
                     "Verifiseringen ble ikke ferdig innen tidsfristen.");
         }
         if (throwable instanceof TimeoutException) {
-            return new FunctionalTestError(TIMEOUT, "Fagsystemet svarte ikke innen tidsfristen.");
+            return new FunctionalTestError(TIMEOUT, withPhase(phase, "Fagsystemet svarte ikke innen tidsfristen."));
         }
         if (throwable instanceof WebClientRequestException) {
-            return new FunctionalTestError(NETWORK, "Fagsystemet kunne ikke nås.");
+            return new FunctionalTestError(NETWORK, withPhase(phase, "Fagsystemet kunne ikke nås."));
         }
         if (throwable instanceof WebClientResponseException responseException) {
-            return sanitizeResponse(responseException.getStatusCode().value());
+            return sanitizeResponse(phase, responseException.getStatusCode().value());
         }
         if (throwable instanceof IllegalArgumentException) {
-            return new FunctionalTestError(VALIDATION, "Testdata ble avvist av valideringen.");
+            return new FunctionalTestError(VALIDATION, withPhase(phase, "Testdata ble avvist av valideringen."));
         }
         return new FunctionalTestError(INTERNAL, messageFor(phase));
     }
