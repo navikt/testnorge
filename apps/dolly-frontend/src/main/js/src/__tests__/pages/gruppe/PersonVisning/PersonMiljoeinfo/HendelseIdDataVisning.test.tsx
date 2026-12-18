@@ -89,6 +89,26 @@ describe('HendelseIdDataVisning', () => {
 		expect(screen.getByRole('alert')).toHaveTextContent('Noe gikk galt')
 	})
 
+	it('should show feil status on trigger when hendelse-id request fails', () => {
+		mockUseHendelseId.mockReturnValue({
+			data: undefined,
+			loading: false,
+			error: new Error('Noe gikk galt'),
+		})
+		const { container } = render(<HendelseIdDataVisning ident="12345678901" />)
+		expect(container.querySelector('.miljoe-knapp--feil')).toBeInTheDocument()
+	})
+
+	it('should show funnet status on trigger when data exists', () => {
+		mockUseHendelseId.mockReturnValue({
+			data: makeMainResponse([{ infoElement: 'PDL_NAVN', hendelser: [] }]),
+			loading: false,
+			error: undefined,
+		})
+		const { container } = render(<HendelseIdDataVisning ident="12345678901" />)
+		expect(container.querySelector('.miljoe-knapp--funnet')).toBeInTheDocument()
+	})
+
 	it('should show imported-relation warning when no ordrer exist', async () => {
 		mockUseHendelseId.mockReturnValue({
 			data: makeRelatertResponse([]),

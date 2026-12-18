@@ -16,7 +16,11 @@ export const PdlPersonMiljoeInfo = ({ bankIdBruker, ident, miljoe }: PdlMiljoeVa
 				<SubOverskrift label="PDL" iconKind="vis-tps-data" />
 				<PdlDataVisning ident={ident} bankIdBruker={bankIdBruker} miljoe={miljoe} />
 				<p>
-					<i>Hold pekeren over PDL/miljø for å se dataene som finnes på denne personen i PDL.</i>
+					<i>
+						Hold pekeren over PDL/miljø, eller gå dit med tastaturet, for å hente dataene som finnes
+						på personen i PDL. Blå betyr at dataene ikke er hentet. Etter henting er knappen grønn
+						hvis personen finnes i miljøet, og rød hvis personen ikke finnes eller hentingen feilet.
+					</i>
 				</p>
 			</div>
 		</ErrorBoundary>

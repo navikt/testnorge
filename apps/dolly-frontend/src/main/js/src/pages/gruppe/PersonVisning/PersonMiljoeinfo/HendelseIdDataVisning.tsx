@@ -5,6 +5,7 @@ import { Accordion, CopyButton, InfoCard } from '@navikt/ds-react'
 import { InformationSquareFillIcon } from '@navikt/aksel-icons'
 import Loading from '@/components/ui/loading/Loading'
 import DollyTooltip from '@/components/ui/button/DollyTooltip'
+import { MiljoeKnapp, MiljoeStatus } from '@/components/ui/miljoeKnapp/MiljoeKnapp'
 import { DollyFieldArray } from '@/components/ui/form/fieldArray/DollyFieldArray'
 import { TitleValue } from '@/components/ui/titleValue/TitleValue'
 import { useHendelseId } from '@/utils/hooks/useHendelseId'
@@ -203,6 +204,8 @@ type HendelseTooltipProps = {
 const HendelseTooltip = ({ triggerText, ident, relatertIdent }: HendelseTooltipProps) => {
 	const [isStickyOpen, setIsStickyOpen] = React.useState(false)
 	const [isTooltipOpen, setIsTooltipOpen] = React.useState(false)
+	const { loading, error } = useHendelseId(ident, relatertIdent)
+	const status: MiljoeStatus = loading ? 'laster' : error ? 'feil' : 'funnet'
 
 	const handleVisibleChange = (visible: boolean) => {
 		setIsTooltipOpen(visible)
@@ -226,16 +229,14 @@ const HendelseTooltip = ({ triggerText, ident, relatertIdent }: HendelseTooltipP
 					onCategoryOpened={handleCategoryOpened}
 				/>
 			}
-			externalTrigger={isStickyOpen ? ['click'] : ['hover']}
+			externalTrigger={isStickyOpen ? ['click'] : ['hover', 'focus']}
 			externalPopupVisible={isTooltipOpen}
 			externalOnVisibleChange={handleVisibleChange}
 			align={{ offset: [0, -10] }}
 			overlayStyle={{ opacity: 1 }}
 			destroyTooltipOnHide={{ keepParent: false }}
 		>
-			<button type="button" className="miljoe-knapp hendelse-miljoe-knapp">
-				{triggerText}
-			</button>
+			<MiljoeKnapp label={triggerText} status={status} className="hendelse-miljoe-knapp" />
 		</DollyTooltip>
 	)
 }

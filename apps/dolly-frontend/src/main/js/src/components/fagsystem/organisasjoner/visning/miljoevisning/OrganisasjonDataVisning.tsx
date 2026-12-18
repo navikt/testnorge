@@ -1,13 +1,12 @@
 import React, { useState } from 'react'
 import '@/pages/gruppe/PersonVisning/PersonMiljoeinfo/DataVisning.less'
-// @ts-ignore
-import Tooltip from 'rc-tooltip'
 import 'rc-tooltip/assets/bootstrap_white.css'
 import { Detaljer } from '@/components/fagsystem/organisasjoner/visning/Detaljer'
 import { Enhetstre, OrgTree } from '@/components/enhetstre'
 import SubOverskrift from '@/components/ui/subOverskrift/SubOverskrift'
 import DollyTooltip from '@/components/ui/button/DollyTooltip'
 import { useOrganisasjonMiljoe } from '@/utils/hooks/useOrganisasjonTilgang'
+import { MiljoeKnapp } from '@/components/ui/miljoeKnapp/MiljoeKnapp'
 
 // @ts-ignore
 const getOrganisasjonInfo = (organisasjon, selectedId, setSelectedId) => {
@@ -48,8 +47,9 @@ export const OrganisasjonDataVisning = ({ data }) => {
 						}}
 						key={idx}
 						overlayStyle={{ opacity: 1 }}
+						externalTrigger={['hover', 'focus']}
 					>
-						<div className="miljoe-knapp">{miljoe.toUpperCase()}</div>
+						<MiljoeKnapp label={miljoe.toUpperCase()} status="funnet" />
 					</DollyTooltip>
 				)
 			})}

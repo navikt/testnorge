@@ -1,12 +1,11 @@
 import './DataVisning.less'
-// @ts-ignore
-import Tooltip from 'rc-tooltip'
 import 'rc-tooltip/assets/bootstrap_white.css'
 import DollyTooltip from '@/components/ui/button/DollyTooltip'
 import { ApiFeilmelding } from '@/pages/gruppe/PersonVisning/PersonMiljoeinfo/PdlDataVisning'
 import React from 'react'
 import { TestComponentSelectors } from '#/mocks/Selectors'
 import { TpsfVisning } from '@/components/fagsystem/tpsf/visning/Visning'
+import { MiljoeKnapp } from '@/components/ui/miljoeKnapp/MiljoeKnapp'
 
 type TpsData = {
 	data: Array<Data>
@@ -15,6 +14,7 @@ type TpsData = {
 type Data = {
 	miljoe: string
 	person: object
+	status?: string
 }
 
 export const TpsDataVisning = ({ data }: TpsData) => {
@@ -56,8 +56,12 @@ export const TpsDataVisning = ({ data }: TpsData) => {
 						}}
 						key={idx}
 						overlayStyle={{ opacity: 1 }}
+						externalTrigger={['hover', 'focus']}
 					>
-						<div className="miljoe-knapp">{miljoe.miljoe.toUpperCase()}</div>
+						<MiljoeKnapp
+							label={miljoe.miljoe.toUpperCase()}
+							status={miljoe?.status === 'FEIL' || !miljoe?.person ? 'feil' : 'funnet'}
+						/>
 					</DollyTooltip>
 				)
 			})}

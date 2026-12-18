@@ -67,8 +67,9 @@ export const PersonMiljoeinfo = ({ bankIdBruker, ident, miljoe }: PersonMiljoein
 			{state.value && (
 				<p>
 					<i>
-						Hold pekeren over et miljø for å se dataene som finnes på denne personen i TPS for det
-						aktuelle miljøet. <br />
+						Hold pekeren over et miljø for å se dataene som finnes på personen i TPS i det miljøet.
+						Grønn betyr at personen finnes i miljøet. Rød betyr at personen ikke finnes eller at
+						hentingen feilet. <br />
 						(Q1 og Q2 vil alltid motsvare respektive PDL-miljøer, og visning har nå blitt
 						ekskludert.)
 					</i>
