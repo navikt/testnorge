@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './DataVisning.less'
 import 'rc-tooltip/assets/bootstrap_white.css'
 import Icon from '@/components/ui/icon/Icon'
@@ -7,6 +7,7 @@ import { Ident } from '@/pages/gruppe/PersonVisning/PersonMiljoeinfo/PdlDataType
 import DollyTooltip from '@/components/ui/button/DollyTooltip'
 import { usePdlMiljoeinfo } from '@/utils/hooks/usePdlPerson'
 import { TestComponentSelectors } from '#/mocks/Selectors'
+import { MiljoeKnapp, MiljoeStatus } from '@/components/ui/miljoeKnapp/MiljoeKnapp'
 
 type PdlDataVisningProps = {
 	ident?: Ident | string
@@ -35,6 +36,43 @@ const PdlPersonInfo = ({ ident, hentQ1 = false }) => {
 	return <PdlVisning pdlData={pdlData} loading={loading} miljoeVisning />
 }
 
+interface PdlMiljoeKnappProps {
+	ident: Ident | string
+	hentQ1: boolean
+	label: string
+}
+
+const PdlMiljoeKnapp = ({ ident, hentQ1, label }: PdlMiljoeKnappProps) => {
+	const [harApnet, setHarApnet] = useState(false)
+	const identString = typeof ident === 'string' ? ident : ident?.ident
+	const { pdlData, loading, error } = usePdlMiljoeinfo(identString, hentQ1, harApnet)
+	const status: MiljoeStatus = !harApnet
+		? 'ikkeHentet'
+		: loading
+			? 'laster'
+			: error || !pdlData?.hentPerson
+				? 'feil'
+				: 'funnet'
+
+	return (
+		<DollyTooltip
+			useExternalTooltip={true}
+			testLocator={TestComponentSelectors.HOVER_MILJOE}
+			content={<PdlPersonInfo ident={ident} hentQ1={hentQ1} />}
+			align={{
+				offset: [0, -10],
+			}}
+			overlayStyle={{ opacity: 1 }}
+			// Data maa hentes paa nytt hver gang i tilfelle endringer gjort direkte paa person
+			destroyTooltipOnHide={{ keepParent: false }}
+			externalShowOnFocus
+			externalOnVisibleChange={(visible: boolean) => visible && setHarApnet(true)}
+		>
+			<MiljoeKnapp label={label} status={status} />
+		</DollyTooltip>
+	)
+}
+
 export const PdlDataVisning = ({ ident, bankIdBruker, miljoe }: PdlDataVisningProps) => {
 	if (!ident) {
 		return null
@@ -42,33 +80,9 @@ export const PdlDataVisning = ({ ident, bankIdBruker, miljoe }: PdlDataVisningPr
 
 	return (
 		<div className="flexbox--flex-wrap">
-			<DollyTooltip
-				useExternalTooltip={true}
-				testLocator={TestComponentSelectors.HOVER_MILJOE}
-				content={<PdlPersonInfo ident={ident} />}
-				align={{
-					offset: [0, -10],
-				}}
-				overlayStyle={{ opacity: 1 }}
-				// Data maa hentes paa nytt hver gang i tilfelle endringer gjort direkte paa person
-				destroyTooltipOnHide={{ keepParent: false }}
-			>
-				<div className="miljoe-knapp">PDL</div>
-			</DollyTooltip>
+			<PdlMiljoeKnapp ident={ident} hentQ1={false} label="PDL" />
 			{(!bankIdBruker || miljoe === 'q1') && (
-				<DollyTooltip
-					useExternalTooltip={true}
-					testLocator={TestComponentSelectors.HOVER_MILJOE}
-					content={<PdlPersonInfo ident={ident} hentQ1={true} />}
-					align={{
-						offset: [0, -10],
-					}}
-					overlayStyle={{ opacity: 1 }}
-					// Data maa hentes paa nytt hver gang i tilfelle endringer gjort direkte paa person
-					destroyTooltipOnHide={{ keepParent: false }}
-				>
-					<div className="miljoe-knapp">Q1</div>
-				</DollyTooltip>
+				<PdlMiljoeKnapp ident={ident} hentQ1={true} label="Q1" />
 			)}
 		</div>
 	)

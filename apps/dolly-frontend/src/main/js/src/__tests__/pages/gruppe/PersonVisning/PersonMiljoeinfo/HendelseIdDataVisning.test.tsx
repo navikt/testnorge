@@ -89,6 +89,37 @@ describe('HendelseIdDataVisning', () => {
 		expect(screen.getByRole('alert')).toHaveTextContent('Noe gikk galt')
 	})
 
+	it('should show feil status on trigger when hendelse-id request fails', () => {
+		mockUseHendelseId.mockReturnValue({
+			data: undefined,
+			loading: false,
+			error: new Error('Noe gikk galt'),
+		})
+		const { container } = render(<HendelseIdDataVisning ident="12345678901" />)
+		expect(container.querySelector('.miljoe-knapp--feil')).toBeInTheDocument()
+	})
+
+	it('should show funnet status on trigger when data exists', () => {
+		mockUseHendelseId.mockReturnValue({
+			data: makeMainResponse([{ infoElement: 'PDL_NAVN', hendelser: [] }]),
+			loading: false,
+			error: undefined,
+		})
+		const { container } = render(<HendelseIdDataVisning ident="12345678901" />)
+		expect(container.querySelector('.miljoe-knapp--funnet')).toBeInTheDocument()
+	})
+
+	it('should show feil status on trigger when 404 body is resolved as data', () => {
+		mockUseHendelseId.mockReturnValue({
+			data: { status: 404, message: 'HendelseId for ident 12345678901 ikke funnet' },
+			loading: false,
+			error: undefined,
+		})
+		const { container } = render(<HendelseIdDataVisning ident="12345678901" />)
+		expect(container.querySelector('.miljoe-knapp--feil')).toBeInTheDocument()
+		expect(container.querySelector('.miljoe-knapp--funnet')).not.toBeInTheDocument()
+	})
+
 	it('should show imported-relation warning when no ordrer exist', async () => {
 		mockUseHendelseId.mockReturnValue({
 			data: makeRelatertResponse([]),

@@ -1,16 +1,19 @@
 import React, { useState } from 'react'
 import '@/pages/gruppe/PersonVisning/PersonMiljoeinfo/DataVisning.less'
-// @ts-ignore
-import Tooltip from 'rc-tooltip'
 import 'rc-tooltip/assets/bootstrap_white.css'
 import { Detaljer } from '@/components/fagsystem/organisasjoner/visning/Detaljer'
 import { Enhetstre, OrgTree } from '@/components/enhetstre'
 import SubOverskrift from '@/components/ui/subOverskrift/SubOverskrift'
 import DollyTooltip from '@/components/ui/button/DollyTooltip'
 import { useOrganisasjonMiljoe } from '@/utils/hooks/useOrganisasjonTilgang'
+import { MiljoeKnapp } from '@/components/ui/miljoeKnapp/MiljoeKnapp'
+import { ApiFeilmelding } from '@/pages/gruppe/PersonVisning/PersonMiljoeinfo/PdlDataVisning'
 
 // @ts-ignore
 const getOrganisasjonInfo = (organisasjon, selectedId, setSelectedId) => {
+	if (organisasjon[1]?.error) {
+		return <ApiFeilmelding feil={'Feil ved henting fra EREG: ' + organisasjon[1].error} />
+	}
 	const orgTree = new OrgTree(organisasjon[1], '0')
 	return (
 		<div className="boks">
@@ -38,6 +41,7 @@ export const OrganisasjonDataVisning = ({ data }) => {
 		<div className="flexbox--flex-wrap">
 			{organisasjonListe.map((organisasjoner, idx) => {
 				const miljoe = organisasjoner[0]
+				const harFeil = Boolean((organisasjoner[1] as { error?: string })?.error)
 				if (tilgjengeligMiljoe && tilgjengeligMiljoe !== miljoe) return null
 				return (
 					<DollyTooltip
@@ -48,8 +52,9 @@ export const OrganisasjonDataVisning = ({ data }) => {
 						}}
 						key={idx}
 						overlayStyle={{ opacity: 1 }}
+						externalShowOnFocus
 					>
-						<div className="miljoe-knapp">{miljoe.toUpperCase()}</div>
+						<MiljoeKnapp label={miljoe.toUpperCase()} status={harFeil ? 'feil' : 'funnet'} />
 					</DollyTooltip>
 				)
 			})}

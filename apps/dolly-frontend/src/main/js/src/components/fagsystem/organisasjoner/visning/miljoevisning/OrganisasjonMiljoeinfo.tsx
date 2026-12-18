@@ -24,8 +24,9 @@ export const OrganisasjonMiljoeinfo = (props: { orgnummer: string }) => {
 			{state.value && (
 				<p>
 					<i>
-						Hold pekeren over et miljø for å se dataene som finnes på denne organisasjonen i EREG
-						for det aktuelle miljøet.
+						Hold pekeren over et miljø for å se dataene som finnes på organisasjonen i EREG i det
+						miljøet. Grønn betyr at organisasjonen finnes, og rød at hentingen feilet. Miljøer der
+						organisasjonen ikke finnes, vises ikke.
 					</i>
 				</p>
 			)}

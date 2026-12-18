@@ -20,10 +20,7 @@ export type Folkeregistermetadata = {
 
 export type PdlDataWrapper = {
 	errors: any
-	data: {
-		data: PdlData
-		errors: Array<PdlError>
-	}
+	data: PdlData
 }
 
 export type PdlDataBolk = {

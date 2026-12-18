@@ -11,9 +11,9 @@ const getPersonoppslagUrl = (ident: string, miljoe: string | null) =>
 const getPersonoppslagBolkUrl = (identer: Array<string>) =>
 	`${personServiceUrl}identer?identer=${identer}`
 
-export const usePdlMiljoeinfo = (ident: string, hentQ1 = false) => {
+export const usePdlMiljoeinfo = (ident: string, hentQ1 = false, shouldFetch = true) => {
 	const { data, error, isLoading } = useSWR<PdlDataWrapper, Error>(
-		getPersonoppslagUrl(ident, hentQ1 ? 'Q1' : null),
+		shouldFetch && ident ? getPersonoppslagUrl(ident, hentQ1 ? 'Q1' : null) : null,
 		fetcher,
 	)
 

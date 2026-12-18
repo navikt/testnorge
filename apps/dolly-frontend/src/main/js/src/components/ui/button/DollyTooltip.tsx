@@ -14,6 +14,7 @@ type DollyTooltipProps = TooltipProps & {
 	externalMouseLeaveDelay?: RcTooltipProps['mouseLeaveDelay']
 	externalPopupVisible?: RcTooltipProps['popupVisible']
 	externalOnVisibleChange?: RcTooltipProps['onVisibleChange']
+	externalShowOnFocus?: boolean
 }
 
 const DollyTooltip = ({
@@ -26,21 +27,86 @@ const DollyTooltip = ({
 	externalMouseLeaveDelay,
 	externalPopupVisible,
 	externalOnVisibleChange,
+	externalShowOnFocus = false,
 	...rest
 }: DollyTooltipProps) => {
+	const [internalPopupVisible, setInternalPopupVisible] = React.useState(false)
+	const triggerWrapperRef = React.useRef<HTMLSpanElement>(null)
+	const popupRef = React.useRef<HTMLDivElement>(null)
+	const isControlled = externalPopupVisible !== undefined
+	const popupVisible = isControlled ? externalPopupVisible : internalPopupVisible
+
+	const handleVisibleChange = (visible: boolean) => {
+		if (!isControlled) {
+			setInternalPopupVisible(visible)
+		}
+		externalOnVisibleChange?.(visible)
+	}
+
+	const erInnenforTooltip = (target: EventTarget | null) =>
+		target instanceof Node &&
+		(triggerWrapperRef.current?.contains(target) ||
+			popupRef.current?.closest('.rc-tooltip')?.contains(target))
+
+	const handlePointerDownOutside = React.useEffectEvent((event: PointerEvent) => {
+		if (!erInnenforTooltip(event.target)) {
+			handleVisibleChange(false)
+		}
+	})
+
+	React.useEffect(() => {
+		if (!externalShowOnFocus || !popupVisible) {
+			return
+		}
+		document.addEventListener('pointerdown', handlePointerDownOutside)
+		return () => document.removeEventListener('pointerdown', handlePointerDownOutside)
+	}, [externalShowOnFocus, popupVisible])
+
 	if (!content) {
 		return <>{children}</>
 	}
+
+	const handleBlur = (event: React.FocusEvent) => {
+		const nextTarget = event.relatedTarget
+		if (nextTarget instanceof Element && !erInnenforTooltip(nextTarget)) {
+			handleVisibleChange(false)
+		}
+	}
+
+	const handleKeyDown = (event: React.KeyboardEvent) => {
+		if (event.key === 'Escape') {
+			handleVisibleChange(false)
+		}
+	}
+
+	const triggerProps = externalShowOnFocus
+		? {
+				showAction: ['hover', 'focus'],
+				hideAction: ['hover'],
+				popupVisible,
+				onVisibleChange: handleVisibleChange,
+			}
+		: {
+				trigger: externalTrigger,
+				popupVisible: externalPopupVisible,
+				onVisibleChange: externalOnVisibleChange,
+			}
+
 	return useExternalTooltip ? (
-		<span data-testid={testLocator}>
+		<span
+			ref={triggerWrapperRef}
+			data-testid={testLocator}
+			onBlur={externalShowOnFocus ? handleBlur : undefined}
+			onKeyDown={externalShowOnFocus || isControlled ? handleKeyDown : undefined}
+		>
 			<RcTooltip.default
-				overlay={content}
+				overlay={
+					externalShowOnFocus || isControlled ? <div ref={popupRef}>{content}</div> : content
+				}
 				placement="top"
-				trigger={externalTrigger}
 				mouseEnterDelay={externalMouseEnterDelay}
 				mouseLeaveDelay={externalMouseLeaveDelay}
-				popupVisible={externalPopupVisible}
-				onVisibleChange={externalOnVisibleChange}
+				{...triggerProps}
 				{...rest}
 			>
 				{children}
